@@ -254,5 +254,25 @@
     "lat": 48.1364794,
     "lon": 11.5907123,
     "achou": "Praterinsel, Haidhausen-Süd, Altstadt-Lehel, Au-Haidhausen, München, Bayern, Deutschland"
+  },
+  "mercado-navideno": {
+    "lat": 48.1469549,
+    "lon": 11.5233504,
+    "achou": "Casa Padel Pineapple Park, 195-199, Arnulfstraße, Siedlung Neuhausen, Nymphenburg, Neuhausen-Nymphenburg, München, Bayern, 80634, Deutschland"
+  },
+  "christkindltram": {
+    "lat": 48.1337071,
+    "lon": 11.5676774,
+    "achou": "Sendlinger-Tor-Platz, Hackenviertel, Altstadt-Lehel, München, Bayern, 80336, Deutschland"
+  },
+  "schwedischer-weihnachtsmarkt": {
+    "lat": 48.1128104,
+    "lon": 11.6077967,
+    "achou": "3, Hohenaschauer Straße, Ramersdorf, Ramersdorf-Perlach, München, Bayern, 81669, Deutschland"
+  },
+  "entronizacao-dos-principes-do-fasching": {
+    "lat": 48.1371436,
+    "lon": 11.5753989,
+    "achou": "Marienplatz, Kreuzviertel, Altstadt-Lehel, München, Bayern, 80331, Deutschland"
   }
 }

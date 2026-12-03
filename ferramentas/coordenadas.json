@@ -274,5 +274,15 @@
     "lat": 48.1371436,
     "lon": 11.5753989,
     "achou": "Marienplatz, Kreuzviertel, Altstadt-Lehel, München, Bayern, 80331, Deutschland"
+  },
+  "riem-arcaden-weihnachtszauber": {
+    "lat": 48.1309735,
+    "lon": 11.691176,
+    "achou": "Platz der Menschenrechte, Messestadt Riem, Trudering-Riem, München, Bayern, 81829, Deutschland"
+  },
+  "weihnachtsmarkt-am-kopfbau-riem": {
+    "lat": 48.1295785,
+    "lon": 11.683531,
+    "achou": "1, Werner-Eckert-Straße, Riem, Trudering-Riem, München, Bayern, 81829, Deutschland"
   }
 }

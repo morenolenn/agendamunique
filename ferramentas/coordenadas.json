@@ -284,5 +284,20 @@
     "lat": 48.1295785,
     "lon": 11.683531,
     "achou": "1, Werner-Eckert-Straße, Riem, Trudering-Riem, München, Bayern, 81829, Deutschland"
+  },
+  "k-pop-flohmarkt": {
+    "lat": 48.1473394,
+    "lon": 11.5229744,
+    "achou": "Pineapple Park, Neuhausen-Nymphenburg, München, Bayern, Deutschland"
+  },
+  "riesen-nachtflohmarkt": {
+    "lat": 48.1803634,
+    "lon": 11.5324467,
+    "achou": "Druckhaus Dessauerstraße, 10, Dessauerstraße, Moosach, München, Bayern, 80992, Deutschland"
+  },
+  "desfile-de-fasching-dos-damische-ritter": {
+    "lat": 48.135105,
+    "lon": 11.58204,
+    "achou": "Isartor, Isartorplatz, Graggenauerviertel, Altstadt-Lehel, München, Bayern, 80331, Deutschland"
   }
 }

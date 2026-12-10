@@ -793,12 +793,13 @@
       "2026-12-26",
       "2027-01-02",
       "2027-01-09",
-      "2027-01-16"
+      "2027-01-16",
+      "2027-02-13"
     ],
     "horariosNota": "Horário de inverno, de novembro de 2026 a março de 2027, como o organizador publica. O fim da feira depende do tempo e os objetos comprados têm de ser retirados até as 14h. O calendário do organizador vai até 16 de janeiro de 2027; as datas seguintes ele ainda não publicou.",
     "lat": 48.136594,
     "lon": 11.70638,
-    "calendarioAte": "2027-01-16"
+    "calendarioAte": "2027-02-27"
   },
   "flohmarkt-im-olympiapark": {
     "titulo": "Flohmarkt im Olympiapark: dias, horários e como chegar",
@@ -851,7 +852,15 @@
       "2026-12-25",
       "2026-12-26",
       "2027-01-01",
-      "2027-01-02"
+      "2027-01-02",
+      "2027-01-08",
+      "2027-01-09",
+      "2027-01-15",
+      "2027-01-16",
+      "2027-01-22",
+      "2027-01-23",
+      "2027-01-29",
+      "2027-01-30"
     ],
     "horariosNota": "A feira não acontece em dia de grande evento no Olympiapark, por isso confira o calendário do parque antes de sair.",
     "lat": 48.171366,
@@ -914,7 +923,8 @@
     "semFeira": [
       "2026-12-25",
       "2026-12-26",
-      "2027-01-01"
+      "2027-01-01",
+      "2027-01-02"
     ]
   },
   "neuhauser-weihnachtsmarkt": {

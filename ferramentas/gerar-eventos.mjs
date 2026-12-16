@@ -228,6 +228,7 @@ function pagina(ev, d, coord, vizinhos) {
 <meta property="og:image" content="${SITE}/og.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#a5d86a">
+<meta name="apple-itunes-app" content="app-id=6834726647">
 <style>:root{color-scheme:light}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="/evento/estilo.css">
 </head>

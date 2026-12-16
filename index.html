@@ -29,6 +29,7 @@
 <meta property="og:image:alt" content="Munich Calendar: What's on in Munich? Illustrated Glühwein stall">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#a5d86a">
+<meta name="apple-itunes-app" content="app-id=6834726647">
 <style>:root{color-scheme:light}body{margin:0}[hidden]{display:none!important}</style>
 <style>
 @font-face { font-family: "Bricolage Grotesque"; src: url("/fonts/bricolage-grotesque.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; }
@@ -261,6 +262,14 @@ h2.sec + .month-sep { margin-top: 0; }
 .suggest-card { background: #fff; border-radius: 30px; padding: 24px; display: grid; gap: 14px; justify-items: start; max-width: 640px; }
 .suggest-card p { margin: 0; }
 .suggest-card .hint { color: var(--muted); font-size: 0.875rem; }
+/* App para iPhone: faixa branca com ícone, texto curto e botão da App Store */
+.app-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; margin-top: 28px; padding: 18px 20px; background: #fff; border-radius: 30px; scroll-margin-top: 16px; }
+.app-strip img { flex: none; width: 60px; height: 60px; border-radius: 14px; }
+.app-text { flex: 1 1 0; min-width: 0; }
+.app-text h2 { margin: 0; font: 800 1.25rem/1.15 var(--font-display); letter-spacing: -0.02em; }
+.app-text p { margin: 4px 0 0; color: var(--muted); }
+@media (max-width: 719px) { .app-strip .go { width: 100%; justify-content: space-between; } }
+
 /* Lista de espera da newsletter: cartão verde-limão com campo de e-mail e botão */
 .news-card { background: var(--lime); border-radius: 30px; padding: 24px; display: grid; gap: 14px; max-width: 640px; }
 .news-card p { margin: 0; }
@@ -605,6 +614,7 @@ body { background: var(--page); }
     <nav class="menu-panel" aria-label="Menu">
       <a href="#sugerir" data-suggest data-i18n="navSuggest">Sugira um evento</a>
       <a href="#newsletter" data-i18n="navNews">Newsletter</a>
+      <a href="https://apps.apple.com/app/id6834726647" target="_blank" rel="noopener" data-i18n="navApp">App para iPhone</a>
       <button type="button" data-share="site" data-i18n="navShare">Compartilhe</button>
       <button type="button" data-partner data-i18n="partnerBtn">Seja parceiro</button>
     </nav>
@@ -637,6 +647,14 @@ body { background: var(--page); }
   <div class="updated-row"><span class="updated-chip" id="updated"></span></div>
   <div class="stats" id="stats"></div>
   <section class="now" id="now" aria-live="polite"></section>
+  <aside class="app-strip" id="app" aria-labelledby="app-title">
+    <img src="/apple-touch-icon.png" width="60" height="60" alt="">
+    <div class="app-text">
+      <h2 id="app-title" data-i18n="appTitle">Munich Calendar no iPhone</h2>
+      <p data-i18n="appText">Salve seus favoritos e receba um aviso na véspera da abertura. Grátis e sem cadastro.</p>
+    </div>
+    <a class="go" href="https://apps.apple.com/app/id6834726647" target="_blank" rel="noopener"><span data-i18n="appBtn">Baixar na App Store</span> <i aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3.5 8.5L8 13l4.5-4.5"/></svg></i></a>
+  </aside>
   <hr class="sec-div">
 
   <div class="search" role="search">
@@ -1037,6 +1055,7 @@ var TEXT = {
     missing: "Faltou algum evento?",
     missingText: "Conhece uma feira, um mercado ou um evento de rua que não está aqui? Conta pra gente. Não pedimos nome nem e-mail.",
     sugPh: "Nome do evento, data e local", sugLinkPh: "Link do evento (opcional)", sugSend: "Enviar sugestão", sugOk: "Obrigado! Recebemos sua sugestão.", sugEmpty: "Escreve qual é o evento, por favor.",
+    navApp: "App para iPhone", appTitle: "Munich Calendar no iPhone", appText: "Salve seus favoritos e receba um aviso na véspera da abertura. Grátis e sem cadastro.", appBtn: "Baixar na App Store",
     newsTitle: "Quer receber no seu e-mail?",
     newsText: "Receba a programação toda quinta-feira no seu email.",
     newsLink: "Receber por e-mail", newsHeroLabel: "Receba a programação toda quinta-feira no seu email.", newsHeroHint: "Sem spam. Cancele a newsletter quando quiser.", newsLabel: "Seu e-mail", newsPh: "seu@email.com", newsBtn: "Quero receber",
@@ -1103,6 +1122,7 @@ var TEXT = {
     missing: "Fehlt ein Termin?",
     missingText: "Du kennst einen Markt oder ein Straßenfest, das hier noch fehlt? Sag uns Bescheid. Wir fragen weder nach Namen noch nach E-Mail.",
     sugPh: "Name, Datum und Ort des Events", sugLinkPh: "Link zum Event (optional)", sugSend: "Vorschlag senden", sugOk: "Danke! Dein Vorschlag ist angekommen.", sugEmpty: "Schreib bitte, um welches Event es geht.",
+    navApp: "iPhone-App", appTitle: "Munich Calendar fürs iPhone", appText: "Merk dir deine Favoriten und lass dich am Vortag der Eröffnung erinnern. Kostenlos und ohne Anmeldung.", appBtn: "Im App Store laden",
     newsTitle: "Lieber per E-Mail?",
     newsText: "Das Programm jeden Donnerstag in deinem Postfach.",
     newsLink: "Per E-Mail bekommen", newsHeroLabel: "Das Programm jeden Donnerstag in deinem Postfach.", newsHeroHint: "Kein Spam. Du kannst den Newsletter jederzeit abbestellen.", newsLabel: "Deine E-Mail", newsPh: "deine@email.de", newsBtn: "Eintragen",
@@ -1169,6 +1189,7 @@ var TEXT = {
     missing: "Missing an event?",
     missingText: "Know a market or street festival that isn't listed here? Let us know. We don't ask for your name or email.",
     sugPh: "Event name, date and place", sugLinkPh: "Event link (optional)", sugSend: "Send suggestion", sugOk: "Thanks! We got your suggestion.", sugEmpty: "Please tell us which event.",
+    navApp: "iPhone app", appTitle: "Munich Calendar for iPhone", appText: "Save your favourites and get a reminder the day before they open. Free, no sign-up needed.", appBtn: "Get it on the App Store",
     newsTitle: "Want it in your inbox?",
     newsText: "Get the programme every Thursday in your inbox.",
     newsLink: "Get it by email", newsHeroLabel: "Get the programme every Thursday in your inbox.", newsHeroHint: "No spam. Cancel the newsletter anytime.", newsLabel: "Your email", newsPh: "you@email.com", newsBtn: "Sign me up",

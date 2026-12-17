@@ -145,7 +145,7 @@
   var visitas = document.createElement("script");
   visitas.type = "module";
   visitas.src = "https://static.cloudflareinsights.com/beacon.min.js";
-  visitas.setAttribute("data-cf-beacon", '{"token": "fc814bea30b2451f9221f874394a64c0"}');
+  visitas.setAttribute("data-cf-beacon", '{"token": "55c137e3302c4e7780f28699d1133505"}');
   var cliques = document.createElement("script");
   cliques.src = "/contador.js";
   document.body.append(visitas, cliques);

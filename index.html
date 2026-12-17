@@ -311,7 +311,7 @@ h2.sec + .month-sep { margin-top: 0; }
 .partner-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .sug-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 #sugerir { scroll-margin-top: 16px; }
-/* Newsletter no hero: rótulo curto, pílula branca com o campo e o botão dentro, aviso ou dica embaixo */
+/* Formulário em pílula (faixa .news-top): pílula branca com o campo e o botão dentro, aviso ou dica embaixo */
 .hero-news-label { margin: 28px 0 10px; font-weight: 700; }
 .hero-news { background: #fff; border-radius: 999px; padding: 5px; gap: 6px; flex-wrap: nowrap; max-width: 460px; }
 .hero-news input[type="email"] { border: 0; min-height: 48px; padding: 0 6px 0 16px; flex: 1 1 auto; }
@@ -594,6 +594,22 @@ body { background: var(--page); }
   svg.plane, .go svg { animation: none !important; }
   .card, .chip, .sticker, .pill i, .go i, .act.main i { transition: none; }
 }
+/* Newsletter logo depois do "Neste fim de semana": faixa verde-limão com o selo do envelope, o convite e o campo */
+.news-top { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px 18px; align-items: center; margin-top: 28px; padding: 22px 20px; background: var(--lime); border-radius: 30px; }
+.news-sticker { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 18px; background: var(--yellow); transform: rotate(-6deg); }
+.news-sticker svg { width: 34px; height: 34px; fill: none; stroke: var(--ink); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.news-top-text h2 { margin: 0; font: 800 clamp(1.4rem, 5vw, 1.75rem)/1.08 var(--font-display); letter-spacing: -0.03em; text-wrap: balance; }
+.news-top-text p { margin: 6px 0 0; }
+.news-top-form { grid-column: 1 / -1; min-width: 0; }
+.news-top .hero-news { max-width: none; }
+@media (max-width: 719px) { .news-top-text p { font-size: 1rem; } }
+@media (min-width: 900px) {
+  .news-top { grid-template-columns: auto minmax(0, 1fr) minmax(0, 410px); gap: 24px; padding: 28px 32px; }
+  .news-top-form { grid-column: 3; }
+}
+/* No topo, a Newsletter é o único link com fundo */
+.top a#news-link { background: var(--lime); border-radius: 999px; padding: 8px 16px; }
+.top a#news-link:hover { background: var(--yellow); text-decoration: none; }
 </style>
 </head>
 <body>
@@ -647,6 +663,23 @@ body { background: var(--page); }
   <div class="updated-row"><span class="updated-chip" id="updated"></span></div>
   <div class="stats" id="stats"></div>
   <section class="now" id="now" aria-live="polite"></section>
+  <section class="news-top" id="newsletter" aria-labelledby="news-top-title">
+    <span class="news-sticker" aria-hidden="true"><svg class="mail" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1.6"/><path d="M2.6 4.6 8 8.8l5.4-4.2"/></svg></span>
+    <div class="news-top-text">
+      <h2 id="news-top-title" data-i18n="newsTopTitle">O fim de semana em Munique no seu e-mail</h2>
+      <p data-i18n="newsTopText">Feiras, Flohmärkte e eventos de rua do fim de semana, toda quinta-feira, em português.</p>
+    </div>
+    <div class="news-top-form">
+      <form class="news-form hero-news" id="news-form" novalidate data-msg="news-msg">
+        <label class="vh" for="news-email" data-i18n="newsLabel">Seu e-mail</label>
+        <input id="news-email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="seu@email.com" data-i18n-ph="newsPh">
+        <input class="hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="go" type="submit"><span data-i18n="newsBtn">Quero receber</span> <i aria-hidden="true"><svg class="mail" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1.6"/><path d="M2.6 4.6 8 8.8l5.4-4.2"/></svg></i></button>
+      </form>
+      <p class="news-msg hero-news-msg" id="news-msg" role="status" aria-live="polite"></p>
+      <p class="hero-news-hint" data-i18n="newsTopHint">Grátis. Um e-mail por semana. Cancele quando quiser.</p>
+    </div>
+  </section>
   <aside class="app-strip" id="app" aria-labelledby="app-title">
     <img src="/apple-touch-icon.png" width="60" height="60" alt="">
     <div class="app-text">
@@ -673,17 +706,17 @@ body { background: var(--page); }
 
   <div id="out"></div>
 
-  <section class="news" id="newsletter">
+  <section class="news">
     <h2 class="sec" data-i18n="newsTitle">Quer receber no seu e-mail?</h2>
     <div class="news-card">
       <p data-i18n="newsText">Receba a programação toda quinta-feira no seu email.</p>
-      <form class="news-form" id="news-form" novalidate data-msg="news-msg">
-        <label class="vh" for="news-email" data-i18n="newsLabel">Seu e-mail</label>
-        <input id="news-email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="seu@email.com" data-i18n-ph="newsPh">
+      <form class="news-form" id="news-form-fim" novalidate data-msg="news-msg-fim">
+        <label class="vh" for="news-email-fim" data-i18n="newsLabel">Seu e-mail</label>
+        <input id="news-email-fim" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="seu@email.com" data-i18n-ph="newsPh">
         <input class="hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="go" type="submit"><span data-i18n="newsBtn">Quero receber</span> <i aria-hidden="true"><svg class="mail" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1.6"/><path d="M2.6 4.6 8 8.8l5.4-4.2"/></svg></i></button>
       </form>
-      <p class="news-msg" id="news-msg" role="status" aria-live="polite"></p>
+      <p class="news-msg" id="news-msg-fim" role="status" aria-live="polite"></p>
       <p class="hint" data-i18n="newsHint">Sem spam. Cancele a newsletter quando quiser.</p>
     </div>
   </section>
@@ -1065,6 +1098,7 @@ var TEXT = {
     missingText: "Conhece uma feira, um mercado ou um evento de rua que não está aqui? Conta pra gente. Não pedimos nome nem e-mail.",
     sugPh: "Nome do evento, data e local", sugLinkPh: "Link do evento (opcional)", sugSend: "Enviar sugestão", sugOk: "Obrigado! Recebemos sua sugestão.", sugEmpty: "Escreve qual é o evento, por favor.",
     navApp: "App para iPhone", appTitle: "Munich Calendar no iPhone", appText: "Salve seus favoritos e receba um aviso na véspera da abertura. Grátis e sem cadastro.", appBtn: "Baixar na App Store",
+    newsTopTitle: "O fim de semana em Munique no seu e-mail", newsTopText: "Feiras, Flohmärkte e eventos de rua do fim de semana, toda quinta-feira, em português.", newsTopHint: "Grátis. Um e-mail por semana. Cancele quando quiser.",
     newsTitle: "Quer receber no seu e-mail?",
     newsText: "Receba a programação toda quinta-feira no seu email.",
     newsLink: "Receber por e-mail", newsHeroLabel: "Receba a programação toda quinta-feira no seu email.", newsHeroHint: "Sem spam. Cancele a newsletter quando quiser.", newsLabel: "Seu e-mail", newsPh: "seu@email.com", newsBtn: "Quero receber",
@@ -1074,7 +1108,7 @@ var TEXT = {
     newsAlready: "Esse e-mail já está na lista. Obrigado!",
     newsBad: "Esse e-mail parece incompleto. Confere?",
     newsErr: "Não deu certo agora. Tenta de novo daqui a pouco?",
-    confirmedTitle: "Inscrição confirmada!", confirmedText: "Assim que a primeira newsletter sair, ela chega no seu e-mail. Até lá, a programação está toda aqui.", confirmedBtn: "Ver a programação",
+    confirmedTitle: "Inscrição confirmada!", confirmedText: "A próxima edição chega no seu e-mail na quinta-feira. Até lá, a programação está toda aqui.", confirmedBtn: "Ver a programação",
     confirmBadTitle: "Esse link não funcionou", confirmBadText: "Ele pode ter sido copiado pela metade. Inscreva-se de novo pelo campo no topo da página.", confirmBadBtn: "Inscrever de novo",
     share: "Compartilhar", sms: "Mensagem de texto (SMS)", more: "Mais opções", close: "Fechar",
     copy: "Copiar link", copied: "Link copiado!",
@@ -1132,6 +1166,7 @@ var TEXT = {
     missingText: "Du kennst einen Markt oder ein Straßenfest, das hier noch fehlt? Sag uns Bescheid. Wir fragen weder nach Namen noch nach E-Mail.",
     sugPh: "Name, Datum und Ort des Events", sugLinkPh: "Link zum Event (optional)", sugSend: "Vorschlag senden", sugOk: "Danke! Dein Vorschlag ist angekommen.", sugEmpty: "Schreib bitte, um welches Event es geht.",
     navApp: "iPhone-App", appTitle: "Munich Calendar fürs iPhone", appText: "Merk dir deine Favoriten und lass dich am Vortag der Eröffnung erinnern. Kostenlos und ohne Anmeldung.", appBtn: "Im App Store laden",
+    newsTopTitle: "Dein Wochenende in München per E-Mail", newsTopText: "Märkte, Flohmärkte und Straßenfeste fürs Wochenende, jeden Donnerstag in deinem Postfach.", newsTopHint: "Kostenlos. Eine E-Mail pro Woche. Jederzeit abbestellbar.",
     newsTitle: "Lieber per E-Mail?",
     newsText: "Das Programm jeden Donnerstag in deinem Postfach.",
     newsLink: "Per E-Mail bekommen", newsHeroLabel: "Das Programm jeden Donnerstag in deinem Postfach.", newsHeroHint: "Kein Spam. Du kannst den Newsletter jederzeit abbestellen.", newsLabel: "Deine E-Mail", newsPh: "deine@email.de", newsBtn: "Eintragen",
@@ -1141,7 +1176,7 @@ var TEXT = {
     newsAlready: "Diese E-Mail ist schon auf der Liste. Danke!",
     newsBad: "Die E-Mail-Adresse sieht unvollständig aus. Magst du sie prüfen?",
     newsErr: "Das hat gerade nicht geklappt. Versuch es bitte gleich noch einmal.",
-    confirmedTitle: "Anmeldung bestätigt!", confirmedText: "Sobald der erste Newsletter erscheint, landet er in deinem Postfach. Bis dahin findest du das ganze Programm hier.", confirmedBtn: "Zum Programm",
+    confirmedTitle: "Anmeldung bestätigt!", confirmedText: "Die nächste Ausgabe landet am Donnerstag in deinem Postfach. Bis dahin findest du das ganze Programm hier.", confirmedBtn: "Zum Programm",
     confirmBadTitle: "Dieser Link hat nicht funktioniert", confirmBadText: "Vielleicht wurde er nicht vollständig kopiert. Trag dich einfach oben auf der Seite noch einmal ein.", confirmBadBtn: "Neu eintragen",
     share: "Teilen", sms: "SMS", more: "Weitere Optionen", close: "Schließen",
     copy: "Link kopieren", copied: "Link kopiert!",
@@ -1199,6 +1234,7 @@ var TEXT = {
     missingText: "Know a market or street festival that isn't listed here? Let us know. We don't ask for your name or email.",
     sugPh: "Event name, date and place", sugLinkPh: "Event link (optional)", sugSend: "Send suggestion", sugOk: "Thanks! We got your suggestion.", sugEmpty: "Please tell us which event.",
     navApp: "iPhone app", appTitle: "Munich Calendar for iPhone", appText: "Save your favourites and get a reminder the day before they open. Free, no sign-up needed.", appBtn: "Get it on the App Store",
+    newsTopTitle: "Your Munich weekend, by email", newsTopText: "Markets, flea markets and street events for the weekend ahead, in your inbox every Thursday.", newsTopHint: "Free. One email a week. Unsubscribe anytime.",
     newsTitle: "Want it in your inbox?",
     newsText: "Get the programme every Thursday in your inbox.",
     newsLink: "Get it by email", newsHeroLabel: "Get the programme every Thursday in your inbox.", newsHeroHint: "No spam. Cancel the newsletter anytime.", newsLabel: "Your email", newsPh: "you@email.com", newsBtn: "Sign me up",
@@ -1208,7 +1244,7 @@ var TEXT = {
     newsAlready: "This email is already on the list. Thanks!",
     newsBad: "That email looks incomplete. Mind checking it?",
     newsErr: "That didn't work just now. Please try again in a moment.",
-    confirmedTitle: "You're subscribed!", confirmedText: "As soon as the first newsletter goes out, it'll land in your inbox. Until then, the full programme is right here.", confirmedBtn: "See what's on",
+    confirmedTitle: "You're subscribed!", confirmedText: "The next edition lands in your inbox on Thursday. Until then, the full programme is right here.", confirmedBtn: "See what's on",
     confirmBadTitle: "This link didn't work", confirmBadText: "It may not have been copied in full. Just sign up again using the field at the top of the page.", confirmBadBtn: "Sign up again",
     share: "Share", sms: "Text message (SMS)", more: "More options", close: "Close",
     copy: "Copy link", copied: "Link copied!",
@@ -1593,7 +1629,7 @@ function postNews(data) {
   data.lang = lang;
   return fetch(NEWS_URL, { method: "POST", body: new URLSearchParams(data) }).then(function (r) { return r.json(); });
 }
-// Dois formulários iguais: no hero e no cartão depois da lista. Cada um mostra o aviso no elemento de data-msg
+// Dois formulários iguais: na faixa depois do "Neste fim de semana" e no cartão depois da lista. Cada um mostra o aviso no elemento de data-msg
 Array.prototype.forEach.call(document.querySelectorAll(".news-form"), function (form) {
   var msg = document.getElementById(form.getAttribute("data-msg"));
   form.addEventListener("submit", function (e) {

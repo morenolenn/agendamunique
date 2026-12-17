@@ -140,6 +140,30 @@
   }
 })();
 
+/* Newsletter: mesmo serviço e mesmos avisos da programação. A pessoa só entra na lista depois de confirmar pelo e-mail. */
+(function () {
+  "use strict";
+  var form = document.getElementById("news-form"), msg = document.getElementById("news-msg");
+  if (!form || !msg) return;
+  form.noValidate = true; // o aviso de e-mail incompleto é o nosso, em português
+  var INCOMPLETO = "Esse e-mail parece incompleto. Confere?", ERRO = "Não deu certo agora. Tenta de novo daqui a pouco?";
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var btn = form.querySelector("button"), email = form.email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.textContent = INCOMPLETO; form.email.focus(); return; }
+    btn.disabled = true; msg.textContent = "Enviando…";
+    fetch(form.getAttribute("action"), { method: "POST", body: new URLSearchParams({ email: email, site: form.site.value, lang: "pt" }) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (!res.ok) { msg.textContent = res.error === "email" ? INCOMPLETO : ERRO; return; }
+        msg.textContent = res.already ? "Esse e-mail já está na lista. Obrigado!" : "Quase lá! Abra o e-mail que mandamos e toque no link para confirmar. Não chegou? Olhe no spam.";
+        form.reset();
+      })
+      .catch(function () { msg.textContent = ERRO; })
+      .then(function () { btn.disabled = false; });
+  });
+})();
+
 /* Contagem anônima, sem cookies: visitas (Cloudflare Web Analytics) e cliques (/contador.js) */
 (function () {
   var visitas = document.createElement("script");

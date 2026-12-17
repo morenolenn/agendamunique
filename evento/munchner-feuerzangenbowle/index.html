@@ -63,7 +63,7 @@
   </dl>
 
   <h2>O que é</h2>
-  <p>O ponche flamejante servido de um caldeirão gigante, com comida e uma exposição. No Réveillon fica aberto sem hora para fechar.</p>
+  <p>O ponche flamejante servido de um caldeirão gigante, com comida e uma exposição. Segunda a sábado das 12h às 22h, domingo até 21h; em 24 de dezembro das 11h às 14h e no Réveillon das 12h à 1h.</p>
 
   <h2>Como chegar</h2>
   <div class="mapa">
@@ -80,6 +80,23 @@
   </div>
   <p class="aviso-local" id="aviso-local">Ao tocar, o navegador pede a sua localização e abre o trajeto de transporte público. Se preferir não dar, abrimos o mapa só com o destino.</p>
 
+  <section class="news" id="newsletter" aria-labelledby="news-title">
+    <span class="news-selo" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1.6"/><path d="M2.6 4.6 8 8.8l5.4-4.2"/></svg></span>
+    <div class="news-texto">
+      <h2 id="news-title">O fim de semana em Munique no seu e-mail</h2>
+      <p>Feiras, Flohmärkte e eventos de rua, toda quinta-feira, em português.</p>
+    </div>
+    <form class="news-form" id="news-form" action="https://agendamunique.agendamunique.workers.dev/" method="post">
+      <label class="so-leitor" for="news-email">Seu e-mail</label>
+      <input id="news-email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="seu@email.com">
+      <input class="hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="lang" value="pt">
+      <button class="btn" type="submit">Quero receber</button>
+    </form>
+    <p class="news-msg" id="news-msg" role="status" aria-live="polite"></p>
+    <p class="news-dica">Grátis. Um e-mail por semana. Cancele quando quiser.</p>
+  </section>
+
   <h2>Outros eventos por perto</h2>
   <p class="nota nota-perto">Distâncias a pé a partir de Isartor, não da sua localização.</p>
   <ul class="perto">
@@ -89,10 +106,6 @@
     <li><a href="/evento/entronizacao-dos-principes-do-fasching/"><strong>Entronização dos príncipes do Fasching</strong> <span>5 jan</span> <span class="dist">550 m</span></a></li>
   </ul>
 
-  <div class="news">
-    <p>📬 Receba a programação toda quinta-feira no seu e-mail</p>
-    <a class="btn" href="/pt/#newsletter">Quero receber →</a>
-  </div>
 </main>
 
 <footer class="foot">
@@ -111,7 +124,7 @@
   "endDate": "2027-01-06",
   "eventStatus": "https://schema.org/EventScheduled",
   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-  "description": "O ponche flamejante servido de um caldeirão gigante, com comida e uma exposição. No Réveillon fica aberto sem hora para fechar.",
+  "description": "O ponche flamejante servido de um caldeirão gigante, com comida e uma exposição. Segunda a sábado das 12h às 22h, domingo até 21h; em 24 de dezembro das 11h às 14h e no Réveillon das 12h à 1h.",
   "image": "https://munichcalendar.com/og.png",
   "url": "https://munichcalendar.com/evento/munchner-feuerzangenbowle/",
   "location": {

@@ -321,7 +321,7 @@ h2.sec + .month-sep { margin-top: 0; }
 .partner-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .sug-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 #sugerir { scroll-margin-top: 16px; }
-/* Newsletter no hero: rótulo curto, pílula branca com o campo e o botão dentro, aviso ou dica embaixo */
+/* Formulário em pílula (faixa .news-top): pílula branca com o campo e o botão dentro, aviso ou dica embaixo */
 .hero-news-label { margin: 28px 0 10px; font-weight: 700; }
 .hero-news { background: #fff; border-radius: 999px; padding: 5px; gap: 6px; flex-wrap: nowrap; max-width: 460px; }
 .hero-news input[type="email"] { border: 0; min-height: 48px; padding: 0 6px 0 16px; flex: 1 1 auto; }
@@ -604,6 +604,22 @@ body { background: var(--page); }
   svg.plane, .go svg { animation: none !important; }
   .card, .chip, .sticker, .pill i, .go i, .act.main i { transition: none; }
 }
+/* Newsletter logo depois do "Neste fim de semana": faixa verde-limão com o selo do envelope, o convite e o campo */
+.news-top { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px 18px; align-items: center; margin-top: 28px; padding: 22px 20px; background: var(--lime); border-radius: 30px; }
+.news-sticker { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 18px; background: var(--yellow); transform: rotate(-6deg); }
+.news-sticker svg { width: 34px; height: 34px; fill: none; stroke: var(--ink); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.news-top-text h2 { margin: 0; font: 800 clamp(1.4rem, 5vw, 1.75rem)/1.08 var(--font-display); letter-spacing: -0.03em; text-wrap: balance; }
+.news-top-text p { margin: 6px 0 0; }
+.news-top-form { grid-column: 1 / -1; min-width: 0; }
+.news-top .hero-news { max-width: none; }
+@media (max-width: 719px) { .news-top-text p { font-size: 1rem; } }
+@media (min-width: 900px) {
+  .news-top { grid-template-columns: auto minmax(0, 1fr) minmax(0, 410px); gap: 24px; padding: 28px 32px; }
+  .news-top-form { grid-column: 3; }
+}
+/* No topo, a Newsletter é o único link com fundo */
+.top a#news-link { background: var(--lime); border-radius: 999px; padding: 8px 16px; }
+.top a#news-link:hover { background: var(--yellow); text-decoration: none; }
 </style>
 </head>
 <body>
@@ -657,6 +673,23 @@ body { background: var(--page); }
   <div class="updated-row"><span class="updated-chip" id="updated"></span></div>
   <div class="stats" id="stats"></div>
   <section class="now" id="now" aria-live="polite"></section>
+  <section class="news-top" id="newsletter" aria-labelledby="news-top-title">
+    <span class="news-sticker" aria-hidden="true"><svg class="mail" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1.6"/><path d="M2.6 4.6 8 8.8l5.4-4.2"/></svg></span>
+    <div class="news-top-text">
+      <h2 id="news-top-title" data-i18n="newsTopTitle">O fim de semana em Munique no seu e-mail</h2>
+      <p data-i18n="newsTopText">Feiras, Flohmärkte e eventos de rua do fim de semana, toda quinta-feira, em português.</p>
+    </div>
+    <div class="news-top-form">
+      <form class="news-form hero-news" id="news-form" novalidate data-msg="news-msg">
+        <label class="vh" for="news-email" data-i18n="newsLabel">Seu e-mail</label>
+        <input id="news-email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="seu@email.com" data-i18n-ph="newsPh">
+        <input class="hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="go" type="submit"><span data-i18n="newsBtn">Quero receber</span> <i aria-hidden="true"><svg class="mail" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1.6"/><path d="M2.6 4.6 8 8.8l5.4-4.2"/></svg></i></button>
+      </form>
+      <p class="news-msg hero-news-msg" id="news-msg" role="status" aria-live="polite"></p>
+      <p class="hero-news-hint" data-i18n="newsTopHint">Grátis. Um e-mail por semana. Cancele quando quiser.</p>
+    </div>
+  </section>
   <aside class="app-strip" id="app" tabindex="-1" aria-labelledby="app-title">
     <img src="/apple-touch-icon.png" width="60" height="60" alt="">
     <div class="app-text">
@@ -688,17 +721,17 @@ body { background: var(--page); }
 
   <div id="out"></div>
 
-  <section class="news" id="newsletter">
+  <section class="news">
     <h2 class="sec" data-i18n="newsTitle">Quer receber no seu e-mail?</h2>
     <div class="news-card">
       <p data-i18n="newsText">Receba a programação toda quinta-feira no seu email.</p>
-      <form class="news-form" id="news-form" novalidate data-msg="news-msg">
-        <label class="vh" for="news-email" data-i18n="newsLabel">Seu e-mail</label>
-        <input id="news-email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="seu@email.com" data-i18n-ph="newsPh">
+      <form class="news-form" id="news-form-fim" novalidate data-msg="news-msg-fim">
+        <label class="vh" for="news-email-fim" data-i18n="newsLabel">Seu e-mail</label>
+        <input id="news-email-fim" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="seu@email.com" data-i18n-ph="newsPh">
         <input class="hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="go" type="submit"><span data-i18n="newsBtn">Quero receber</span> <i aria-hidden="true"><svg class="mail" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1.6"/><path d="M2.6 4.6 8 8.8l5.4-4.2"/></svg></i></button>
       </form>
-      <p class="news-msg" id="news-msg" role="status" aria-live="polite"></p>
+      <p class="news-msg" id="news-msg-fim" role="status" aria-live="polite"></p>
       <p class="hint" data-i18n="newsHint">Sem spam. Cancele a newsletter quando quiser.</p>
     </div>
   </section>
@@ -820,7 +853,7 @@ body { background: var(--page); }
 
 <script>
 // === DADOS DOS EVENTOS: INÍCIO (a rotina semanal edita só este bloco) ===
-var UPDATED = "2026-12-10";
+var UPDATED = "2026-12-17";
 var SITE = "https://munichcalendar.com/";
 var EVENTS = [
   { t: "Winterworld", type: "natal", s: "2026-11-07", e: "2026-12-20", place: "Motorworld München, Freimann", q: "Motorworld München", url: "https://motorworld.de/winterworld", free: true,
@@ -828,9 +861,9 @@ var EVENTS = [
     de: { d: "Der erste Markt der Saison, drinnen in der Motorworld, mit Livemusik und der Motorworld Alm. Dienstag bis Donnerstag 15 bis 22 Uhr, Freitag 15 bis 23 Uhr, Samstag 11 bis 23 Uhr, Sonntag 11 bis 22 Uhr. Montags und am 15., 18. und 22. November geschlossen." },
     en: { d: "The first market of the season, indoors at Motorworld, with live music and the Motorworld Alm hut. Tuesday to Thursday 3pm to 10pm, Friday 3pm to 11pm, Saturday 11am to 11pm, Sunday 11am to 10pm. Closed on Mondays and on 15, 18 and 22 November." } },
   { t: "Weihnachtszauberwald", type: "natal", s: "2026-11-12", e: "2026-12-23", place: "Arabellabogen, Rosenkavalierplatz 4, Bogenhausen", q: "Rosenkavalierplatz 4 München", url: "https://www.muenchen.de/veranstaltungen/freizeit/weihnachtsmarkt-christkindlmarkt/weihnachtszauberwald-muenchen-bogenhausen", kids: true,
-    d: "Glühwein-Festival com mais de 30 tipos de vinho quente em duas tendas, artesãos num bosque de pinheiros iluminado, trenzinho, carrossel e teatro de bonecos. Todos os dias das 12h às 20h; fechado em 15 e 22 de novembro.",
-    de: { d: "Glühweinfestival mit über 30 Glühweinsorten in zwei Zelten, Kunsthandwerk in einem beleuchteten Tannenwald, Bimmelbahn, Karussell und Kasperltheater. Täglich 12 bis 20 Uhr, am 15. und 22. November geschlossen." },
-    en: { d: "Glühwein festival with more than 30 kinds of mulled wine in two tents, craft stalls in a lit-up pine forest, a mini train, a carousel and a puppet theatre. Daily 12pm to 8pm; closed on 15 and 22 November." } },
+    d: "Glühwein-Festival com mais de 20 tipos de vinho quente e uma tenda decorada para se aquecer, artesãos num bosque de pinheiros iluminado, trenzinho, carrossel e teatro de bonecos. Todos os dias das 12h às 20h; fechado em 15 e 22 de novembro.",
+    de: { d: "Glühweinfestival mit mehr als 20 Glühweinsorten und einem dekorierten Zelt zum Aufwärmen, Kunsthandwerk in einem beleuchteten Tannenwald, Bimmelbahn, Karussell und Kasperltheater. Täglich 12 bis 20 Uhr, am 15. und 22. November geschlossen." },
+    en: { d: "Glühwein festival with more than 20 kinds of mulled wine and a decorated tent to warm up in, craft stalls in a lit-up pine forest, a mini train, a carousel and a puppet theatre. Daily 12pm to 8pm; closed on 15 and 22 November." } },
   { t: "Winterrausch im Hexenhaus", type: "natal", s: "2026-11-12", e: "2026-12-23", place: "Kulturcafé Gans Woanders, Pilgersheimer Straße 13", q: "Gans Woanders München", url: "https://www.ganswoanders.de/winterrausch", kids: true,
     d: "Mercado de Natal no café cultural Gans Woanders, com música local, leituras, oficinas, shows de fogo e programação infantil.",
     de: { d: "Weihnachtsmarkt im Kulturcafé Gans Woanders mit Musik aus der Gegend, Lesungen, Workshops, Feuershows und Kinderprogramm." },
@@ -840,13 +873,13 @@ var EVENTS = [
     de: { t: "Weihnachtsmarkt im Werksviertel", d: "WinterWunderWerk: echte Eisbahn auf dem Knödelplatz, fünf Eisstockbahnen, Kunsthandwerk sowie Essens- und Glühweinstände. Montag bis Freitag 16 bis 22 Uhr, Samstag 11 bis 22 Uhr, Sonntag 11 bis 20 Uhr; am 15., 18. und 22. November geschlossen." },
     en: { t: "Werksviertel Christmas market", d: "WinterWunderWerk: a real ice rink on Knödelplatz, five curling lanes, and craft, food and Glühwein stalls. Monday to Friday 4pm to 10pm, Saturday 11am to 10pm, Sunday 11am to 8pm; closed on 15, 18 and 22 November." } },
   { t: "Alpenwahn", type: "natal", s: "2026-11-12", e: "2027-01-01", place: "Der Pschorr", q: "Der Pschorr München", url: "https://www.muenchen.de/veranstaltungen/freizeit/weihnachtsmarkt-christkindlmarkt/weihnachtsmarkt-alpenwahn",
-    d: "Mercado de Natal com tema alpino. Funciona até o Ano Novo.",
-    de: { d: "Weihnachtsmarkt im Alpen-Look. Geöffnet bis Neujahr." },
-    en: { d: "Alpine-themed Christmas market. Open until New Year's Day." } },
+    d: "Mercado de Natal com tema alpino. Fica aberto até 1º de janeiro, com pausa de 24 a 26 de dezembro.",
+    de: { d: "Weihnachtsmarkt im Alpen-Look. Geöffnet bis 1. Januar, mit Pause vom 24. bis 26. Dezember." },
+    en: { d: "Alpine-themed Christmas market. Open until 1 January, with a break from 24 to 26 December." } },
   { t: "Münchner Eiszauber", type: "natal", s: "2026-11-13", e: "2027-01-10", place: "Karlsplatz (Stachus)", q: "Karlsplatz Stachus München", url: "https://www.muenchnereiszauber.de/",
-    d: "A maior pista de gelo móvel da Baviera, todos os dias das 10h30 às 22h. Segunda tem entrada grátis para quem vai de Dirndl ou Lederhosen; domingo, duas pessoas patinam pelo preço de uma.",
-    de: { d: "Die größte mobile Eisfläche Bayerns, täglich 10:30 bis 22 Uhr. Montags freier Eintritt in Dirndl oder Lederhosen, sonntags zwei Eintritte zum Preis von einem." },
-    en: { d: "Bavaria's largest mobile ice rink, daily 10:30am to 10pm. Free entry on Mondays if you wear a Dirndl or Lederhosen, and two-for-one entry on Sundays." } },
+    d: "A maior pista de gelo móvel da Baviera, todos os dias das 10h30 às 22h. Em 24 de dezembro fecha às 16h; em 31, às 18h (patinação até as 16h). Segunda tem entrada grátis para quem vai de Dirndl ou Lederhosen; domingo, duas pessoas patinam pelo preço de uma.",
+    de: { d: "Die größte mobile Eisfläche Bayerns, täglich 10:30 bis 22 Uhr. Am 24. Dezember bis 16 Uhr, am 31. bis 18 Uhr (Eislaufen bis 16 Uhr). Montags freier Eintritt in Dirndl oder Lederhosen, sonntags zwei Eintritte zum Preis von einem." },
+    en: { d: "Bavaria's largest mobile ice rink, daily 10:30am to 10pm. Closes at 4pm on 24 December and at 6pm on the 31st (skating until 4pm). Free entry on Mondays if you wear a Dirndl or Lederhosen, and two-for-one entry on Sundays." } },
   { t: "Mercado de Natal do aeroporto", type: "natal", s: "2026-11-13", e: "2026-12-27", place: "MAC-Forum, Aeroporto de Munique", q: "MAC-Forum Flughafen München", url: "https://www.munich-airport.de/weihnachts-und-wintermarkt-2026-14101844",
     d: "Mercado de Natal e inverno em volta de uma pista de gelo, com área coberta e música ao vivo. Das 11h às 21h; em 24 de dezembro, até 16h.",
     de: { t: "Weihnachtsmarkt am Flughafen", place: "MAC-Forum, Flughafen München", d: "Weihnachts- und Wintermarkt rund um eine Eisbahn, mit überdachtem Bereich und Livemusik. 11 bis 21 Uhr, am 24. Dezember bis 16 Uhr." },
@@ -867,26 +900,26 @@ var EVENTS = [
     d: "Mercado de Natal no pátio do Alter Hof, a antiga residência dos duques, com Glühwein, comida de inverno e vinhos. Todos os dias das 13h às 22h; às quintas, after-work com música das 17h às 22h. A data final ainda será confirmada pelo organizador.",
     de: { place: "Alter Hof, Altstadt", d: "Weihnachtsmarkt im Innenhof des Alten Hofs, der alten Herzogsburg, mit Glühwein, Winterküche und Weinen. Täglich 13 bis 22 Uhr, donnerstags After-Work mit Musik von 17 bis 22 Uhr. Das Enddatum gibt der Veranstalter noch bekannt." },
     en: { place: "Alter Hof, old town", d: "Christmas market in the courtyard of the Alter Hof, the old ducal residence, with Glühwein, winter food and wines. Daily 1pm to 10pm; on Thursdays there's after-work music from 5pm to 10pm. The organiser has yet to confirm the closing date." } },
-  { t: "Sternenflotte na Alte Utting", type: "natal", s: "2026-11-18", e: "2026-12-23", place: "Alte Utting, Lagerhausstraße 15", q: "Alte Utting München", url: "https://www.muenchen.de/veranstaltungen/freizeit/weihnachtsmarkt-christkindlmarkt/sternenflotte",
-    d: "O antigo barco a vapor do Ammersee, parado numa ponte perto do Großmarkthalle, vira porto de Natal com Glühwein, comida e música. Este ano as cabanas mostram obras de artistas que vão se revezando, em vez de barracas de venda.",
-    de: { t: "Sternenflotte auf der Alten Utting", d: "Der alte Ammersee-Dampfer auf einer ehemaligen Bahnbrücke nahe der Großmarkthalle wird zum Weihnachtshafen mit Glühwein, Essen und Musik. Dieses Jahr zeigen die Hütten statt Verkaufsständen Werke wechselnder Künstlerinnen und Künstler." },
-    en: { t: "Sternenflotte on the Alte Utting", d: "The old Ammersee steamboat, sitting on a former railway bridge near the Großmarkthalle, turns into a Christmas harbour with Glühwein, food and music. This year the huts show work by a rotating line-up of artists instead of selling goods." } },
+  { t: "Sternenflotte na Alte Utting", type: "natal", s: "2026-11-18", e: "2026-12-23", place: "Alte Utting, Lagerhausstraße 15", q: "Alte Utting München", url: "https://www.muenchen.de/veranstaltungen/freizeit/weihnachtsmarkt-christkindlmarkt/sternenflotte", free: true,
+    d: "O antigo barco a vapor do Ammersee, parado numa ponte perto do Großmarkthalle, vira porto de Natal com Glühwein, comida e música. Este ano as cabanas mostram obras de artistas que vão se revezando, em vez de barracas de venda. Todos os dias das 16h às 22h, entrada livre.",
+    de: { t: "Sternenflotte auf der Alten Utting", d: "Der alte Ammersee-Dampfer auf einer ehemaligen Bahnbrücke nahe der Großmarkthalle wird zum Weihnachtshafen mit Glühwein, Essen und Musik. Dieses Jahr zeigen die Hütten statt Verkaufsständen Werke wechselnder Künstlerinnen und Künstler. Täglich 16 bis 22 Uhr, Eintritt frei." },
+    en: { t: "Sternenflotte on the Alte Utting", d: "The old Ammersee steamboat, sitting on a former railway bridge near the Großmarkthalle, turns into a Christmas harbour with Glühwein, food and music. This year the huts show work by a rotating line-up of artists instead of selling goods. Daily 4pm to 10pm, free entry." } },
   { t: "Weihnachtsmacherei", type: "natal", s: "2026-11-19", e: "2026-12-19", place: "Die Macherei, Berg-am-Laim-Straße 103", q: "Die Macherei München", url: "https://die-macherei-muenchen.de/events/weihnachtsmacherei-2026", kids: true,
-    d: "Mercado urbano e moderno, de quinta a domingo, com duas pistas de curling (reserva online), gôndolas de esqui aquecidas, shows e visita de São Nicolau em 6 de dezembro.",
-    de: { d: "Moderner Stadtmarkt von Donnerstag bis Sonntag mit zwei Eisstockbahnen (online reservieren), beheizten Skigondeln, Konzerten und Besuch vom Nikolaus am 6. Dezember." },
-    en: { d: "Modern urban market, Thursday to Sunday, with two curling lanes (book online), heated ski gondolas, concerts and a visit from St Nicholas on 6 December." } },
+    d: "Mercado urbano e moderno, de quarta a sábado, com duas pistas de curling (reserva online), gôndolas de esqui aquecidas e música ao vivo. Quarta a sexta das 17h às 21h, sábado das 15h às 21h; no último dia, 19 de dezembro, tem banda dos anos 80 a partir das 18h.",
+    de: { d: "Moderner Stadtmarkt von Mittwoch bis Samstag mit zwei Eisstockbahnen (online reservieren), beheizten Skigondeln und Livemusik. Mittwoch bis Freitag 17 bis 21 Uhr, Samstag 15 bis 21 Uhr; am letzten Tag, dem 19. Dezember, spielt ab 18 Uhr eine 80er-Band." },
+    en: { d: "Modern urban market, Wednesday to Saturday, with two curling lanes (book online), heated ski gondolas and live music. Wednesday to Friday 5pm to 9pm, Saturday 3pm to 9pm; on the last day, 19 December, an 80s band plays from 6pm." } },
   { t: "Mercado de Natal da Torre Chinesa", type: "natal", s: "2026-11-19", e: "2026-12-23", place: "Chinesischer Turm, Englischer Garten", q: "Chinesischer Turm München", url: "https://weihnachtsmarkt-chinaturm.de/", kids: true,
-    d: "Vilarejo de Natal em volta do pagode, de quarta a domingo, com carrossel, a vovó que lê histórias, passeios de carruagem pelo Englischer Garten e cantos de Advento no fim de semana.",
-    de: { t: "Weihnachtsmarkt am Chinesischen Turm", d: "Weihnachtsdorf rund um die Pagode, Mittwoch bis Sonntag, mit Karussell, Märchenoma, Kutschfahrten durch den Englischen Garten und Adventssingen am Wochenende." },
-    en: { t: "Chinese Tower Christmas market", d: "Christmas village around the pagoda, Wednesday to Sunday, with a carousel, a storyteller for kids, horse-drawn carriage rides through the Englischer Garten and Advent singing at weekends." } },
+    d: "Vilarejo de Natal em volta do pagode, com carrossel, a vovó que lê histórias, passeios de carruagem pelo Englischer Garten e música de sopros no fim de semana. Quarta a sexta das 11h30 às 20h30, sábado e domingo a partir das 11h; abre também na segunda e na terça, 21 e 22 de dezembro. Em 18 de dezembro, das 18h às 19h30, tem apresentação de Perchten, as figuras mascaradas do inverno alpino.",
+    de: { t: "Weihnachtsmarkt am Chinesischen Turm", d: "Weihnachtsdorf rund um die Pagode, mit Karussell, Märchenoma, Kutschfahrten durch den Englischen Garten und Turmbläsern am Wochenende. Mittwoch bis Freitag 11:30 bis 20:30 Uhr, Samstag und Sonntag ab 11 Uhr; auch am Montag und Dienstag, 21. und 22. Dezember, geöffnet. Am 18. Dezember treten von 18 bis 19:30 Uhr die Brucker Perchten auf." },
+    en: { t: "Chinese Tower Christmas market", d: "Christmas village around the pagoda, with a carousel, a storyteller for kids, horse-drawn carriage rides through the Englischer Garten and brass music at weekends. Wednesday to Friday 11:30am to 8:30pm, Saturday and Sunday from 11am; also open on Monday 21 and Tuesday 22 December. On 18 December, from 6pm to 7:30pm, there's a show by Perchten, the masked figures of the Alpine winter." } },
   { t: "Mondscheinexpress", type: "natal", s: "2026-11-19", e: "2026-12-23", place: "Bahnwärter Thiel, Tumblingerstraße 45", q: "Bahnwärter Thiel München", url: "https://www.bahnwaerterthiel.de/mondscheinexpress/",
     d: "Mercado alternativo no Schlachthofviertel, com ateliês de artistas, fogueiras, Glühwein orgânico e shows diários num palco de cabaré.",
     de: { d: "Alternativer Markt im Schlachthofviertel mit Künstlerateliers, Feuerstellen, Bio-Glühwein und täglichen Auftritten auf einer Kabarettbühne." },
     en: { d: "Alternative market in the Schlachthofviertel with artists' studios, fire pits, organic Glühwein and daily cabaret shows." } },
   { t: "Christkindlmarkt do Marienplatz", type: "natal", s: "2026-11-20", e: "2026-12-24", place: "Marienplatz e zona de pedestres", q: "Marienplatz München", url: "https://www.christkindlmarkt-muenchen.de/", free: true, kids: true,
-    d: "O mercado principal da cidade, com o Kripperlmarkt em St. Peter, música na sacada da prefeitura (domingo a quinta, 17h15) e a Himmelswerkstatt, oficina grátis para crianças de 6 a 12 anos. Segunda a sábado das 10h às 21h, domingo até 20h e, em 24 de dezembro, até 14h. Fechado em 22 de novembro.",
-    de: { t: "Christkindlmarkt am Marienplatz", place: "Marienplatz und Fußgängerzone", d: "Der Hauptmarkt der Stadt mit dem Kripperlmarkt an St. Peter, Musik vom Rathausbalkon (Sonntag bis Donnerstag, 17:15 Uhr) und der Himmelswerkstatt, einer kostenlosen Werkstatt für Kinder von 6 bis 12 Jahren. Montag bis Samstag 10 bis 21 Uhr, Sonntag bis 20 Uhr, am 24. Dezember bis 14 Uhr. Am 22. November geschlossen." },
-    en: { t: "Marienplatz Christkindlmarkt", place: "Marienplatz and the pedestrian zone", d: "The city's main market, with the nativity market at St. Peter, music from the town hall balcony (Sunday to Thursday, 5:15pm) and the Himmelswerkstatt, a free workshop for kids aged 6 to 12. Monday to Saturday 10am to 9pm, Sunday until 8pm, 24 December until 2pm. Closed on 22 November." } },
+    d: "O mercado principal da cidade, com o Kripperlmarkt em St. Peter e música na sacada da prefeitura (domingo a quinta, 17h15). Segunda a sábado das 10h às 21h, domingo até 20h e, em 24 de dezembro, até 14h. Fechado em 22 de novembro.",
+    de: { t: "Christkindlmarkt am Marienplatz", place: "Marienplatz und Fußgängerzone", d: "Der Hauptmarkt der Stadt mit dem Kripperlmarkt an St. Peter und Musik vom Rathausbalkon (Sonntag bis Donnerstag, 17:15 Uhr). Montag bis Samstag 10 bis 21 Uhr, Sonntag bis 20 Uhr, am 24. Dezember bis 14 Uhr. Am 22. November geschlossen." },
+    en: { t: "Marienplatz Christkindlmarkt", place: "Marienplatz and the pedestrian zone", d: "The city's main market, with the nativity market at St. Peter and music from the town hall balcony (Sunday to Thursday, 5:15pm). Monday to Saturday 10am to 9pm, Sunday until 8pm, 24 December until 2pm. Closed on 22 November." } },
   { t: "Mercado de Natal do Viktualienmarkt", type: "natal", s: "2026-11-20", e: "2027-01-05", place: "Viktualienmarkt", q: "Viktualienmarkt München", url: "https://www.muenchen.de/veranstaltungen/freizeit/weihnachtsmarkt-christkindlmarkt/winterzauber-auf-dem-viktualienmarkt",
     d: "O mercado de alimentos ganha luzes de Advento, Glühwein e petiscos. Vale ver o presépio ao lado do Biergarten.",
     de: { t: "Weihnachtsmarkt am Viktualienmarkt", d: "Der Lebensmittelmarkt bekommt Adventslichter, Glühwein und Schmankerl. Die Krippe neben dem Biergarten lohnt einen Blick." },
@@ -916,57 +949,49 @@ var EVENTS = [
     de: { d: "Täglicher Markt am größten Adventskranz Münchens, mit Chören auf der Bühne, Karussell und Besuch vom Nikolaus." },
     en: { d: "Daily market next to Munich's biggest Advent wreath, with choirs on stage, a carousel and a visit from St Nicholas." } },
   { t: "Christkindlmarkt unterm Maibaum", type: "natal", s: "2026-11-20", e: "2027-01-06", place: "Luise-Kiesselbach-Platz", q: "Luise-Kiesselbach-Platz München", url: "https://www.muenchen.de/veranstaltungen/freizeit/weihnachtsmarkt-christkindlmarkt/christkindlmarkt-am-luise-kiesselbach",
-    d: "Vilarejo de cabanas sob o Maibaum, com pista de gelo, curling, gôndolas de esqui e a maior pirâmide de Glühwein da Baviera. Fechado em 24 e 31 de dezembro.",
-    de: { d: "Hüttendorf unter dem Maibaum mit Eisbahn, Eisstockschießen, Skigondeln und der größten Glühweinpyramide Bayerns. Am 24. und 31. Dezember geschlossen." },
-    en: { d: "A village of huts under the maypole with an ice rink, curling, ski gondolas and Bavaria's largest Glühwein pyramid. Closed on 24 and 31 December." } },
-  { t: "Winter Wonderland", type: "natal", s: "2026-11-20", e: "2027-01-06", place: "Pineapple Park, Alte Paketposthalle", q: "Pineapple Park München", url: "https://www.muenchen.de/veranstaltungen/freizeit/weihnachtsmarkt-christkindlmarkt/winter-wonderland",
-    d: "Mercado de inverno com brinquedos de parque como o Power Express e dois desfiles de Krampus anunciados. Abre às 11h (domingo às 12h) e vai até 22h.",
-    de: { d: "Wintermarkt mit Fahrgeschäften wie dem Power Express und zwei angekündigten Krampusläufen. Ab 11 Uhr (sonntags ab 12 Uhr) bis 22 Uhr." },
-    en: { d: "Winter market with fairground rides such as the Power Express, and two Krampus parades planned. Open 11am to 10pm (from 12pm on Sundays)." } },
+    d: "Vilarejo de cabanas sob o Maibaum, com pista de gelo, curling, gôndolas de esqui e a maior pirâmide de Glühwein da Baviera. O Christkindlmarkt vai até 23 de dezembro; de 25 de dezembro a 6 de janeiro continua como Winterdorf. Segunda a sexta das 14h às 21h30, sábado e domingo a partir das 11h. Fechado em 24 e 31 de dezembro.",
+    de: { d: "Hüttendorf unter dem Maibaum mit Eisbahn, Eisstockschießen, Skigondeln und der größten Glühweinpyramide Bayerns. Der Christkindlmarkt läuft bis 23. Dezember, vom 25. Dezember bis 6. Januar geht es als Winterdorf weiter. Montag bis Freitag 14 bis 21:30 Uhr, Samstag und Sonntag ab 11 Uhr. Am 24. und 31. Dezember geschlossen." },
+    en: { d: "A village of huts under the maypole with an ice rink, curling, ski gondolas and Bavaria's largest Glühwein pyramid. The Christmas market runs until 23 December and carries on as a winter village from 25 December to 6 January. Monday to Friday 2pm to 9:30pm, Saturday and Sunday from 11am. Closed on 24 and 31 December." } },
+  { t: "Winter Wonderland", type: "natal", s: "2026-11-20", e: "2027-01-06", place: "Pineapple Park, Alte Paketposthalle", q: "Pineapple Park München", url: "https://www.muenchen.de/veranstaltungen/freizeit/weihnachtsmarkt-christkindlmarkt/winter-wonderland", free: true,
+    d: "Mercado de inverno com brinquedos de parque como o Power Express e um desfile de Krampus no domingo, 20 de dezembro (pode assustar crianças pequenas). Entrada livre; os brinquedos são pagos. Segunda a quinta das 11h às 21h, sexta e sábado das 11h às 22h, domingo das 12h às 21h. Em 24, 25 e 31 de dezembro e 1º de janeiro, confirme antes de ir.",
+    de: { d: "Wintermarkt mit Fahrgeschäften wie dem Power Express und einem Krampuslauf am Sonntag, 20. Dezember (kann kleine Kinder erschrecken). Eintritt frei, Fahrgeschäfte kosten extra. Montag bis Donnerstag 11 bis 21 Uhr, Freitag und Samstag 11 bis 22 Uhr, Sonntag 12 bis 21 Uhr. Für den 24., 25. und 31. Dezember und den 1. Januar schau vorher nach, ob geöffnet ist." },
+    en: { d: "Winter market with fairground rides such as the Power Express and a Krampus parade on Sunday 20 December (it can frighten small children). Free entry; rides cost extra. Monday to Thursday 11am to 9pm, Friday and Saturday 11am to 10pm, Sunday 12pm to 9pm. Check before you go on 24, 25 and 31 December and 1 January." } },
   { t: "Weihnachtsmarkt am Schneckenplatz", type: "natal", s: "2026-11-20", e: "2026-12-22", place: "Schneckenplatz am Bavariapark, Schwanthalerhöhe", q: "Schneckenplatz München", url: "https://www.muenchen.de/veranstaltungen/freizeit/weihnachtsmarkt-christkindlmarkt/weihnachtsmarkt-am-schneckenplatz", kids: true,
     d: "Mercado de bairro em frente ao Verkehrszentrum do Deutsches Museum, com artesanato, Glühwein e carrossel infantil. Segunda a quinta das 12h às 21h30, sexta até 22h, sábado das 11h às 22h e domingo das 11h às 21h; fechado em 22 de novembro.",
     de: { d: "Viertelmarkt gegenüber dem Verkehrszentrum des Deutschen Museums, mit Kunsthandwerk, Glühwein und Kinderkarussell. Montag bis Donnerstag 12 bis 21:30 Uhr, Freitag bis 22 Uhr, Samstag 11 bis 22 Uhr, Sonntag 11 bis 21 Uhr; am 22. November geschlossen." },
     en: { d: "Neighbourhood market opposite the Deutsches Museum's transport centre, with crafts, Glühwein and a children's carousel. Monday to Thursday 12pm to 9:30pm, Friday until 10pm, Saturday 11am to 10pm, Sunday 11am to 9pm; closed on 22 November." } },
   { t: "Münchner Feuerzangenbowle", type: "natal", s: "2026-11-23", e: "2027-01-06", place: "Isartor", q: "Isartor München", url: "https://www.muenchner-feuerzangenbowle.de/",
-    d: "O ponche flamejante servido de um caldeirão gigante, com comida e uma exposição. No Réveillon fica aberto sem hora para fechar.",
-    de: { d: "Feuerzangenbowle aus einem Riesenkessel, dazu Essen und eine Ausstellung. An Silvester mit Open End." },
-    en: { d: "Flaming rum punch served from a giant cauldron, plus food and an exhibition. On New Year's Eve it stays open late, with no set closing time." } },
+    d: "O ponche flamejante servido de um caldeirão gigante, com comida e uma exposição. Segunda a sábado das 12h às 22h, domingo até 21h; em 24 de dezembro das 11h às 14h e no Réveillon das 12h à 1h.",
+    de: { d: "Feuerzangenbowle aus einem Riesenkessel, dazu Essen und eine Ausstellung. Montag bis Samstag 12 bis 22 Uhr, Sonntag bis 21 Uhr; am 24. Dezember 11 bis 14 Uhr, an Silvester 12 bis 1 Uhr." },
+    en: { d: "Flaming rum punch served from a giant cauldron, plus food and an exhibition. Monday to Saturday 12pm to 10pm, Sunday until 9pm; 11am to 2pm on 24 December and 12pm to 1am on New Year's Eve." } },
   { t: "Tollwood Winterfestival", type: "natal", s: "2026-11-24", e: "2026-12-23", place: "Theresienwiese", q: "Tollwood Winterfestival München", url: "https://www.tollwood.de/", kids: true, free: true,
     d: "Festival de inverno alternativo com comida orgânica, o Markt der Ideen e programação cultural quase toda gratuita; a entrada no recinto é livre. Abre de segunda a sexta às 14h e no fim de semana às 11h; fecha às 22h30 na segunda e no domingo e às 23h30 de terça a sábado. O Kindaling indica para a família a partir de 4 anos. O festival termina em 23 de dezembro (nesse dia, até 22h); em 31 de dezembro há festa de Réveillon com ingresso, a partir das 19h.",
     de: { d: "Alternatives Winterfestival mit Bio-Essen, dem Markt der Ideen und einem fast komplett kostenlosen Kulturprogramm; das Gelände ist frei zugänglich. Montag bis Freitag ab 14 Uhr, am Wochenende ab 11 Uhr; Montag und Sonntag bis 22:30 Uhr, Dienstag bis Samstag bis 23:30 Uhr. Das Familienportal Kindaling empfiehlt es für Kinder ab 4 Jahren. Das Festival endet am 23. Dezember (an dem Tag bis 22 Uhr); am 31. Dezember gibt es ab 19 Uhr eine Silvesterparty mit Ticket." },
     en: { d: "Alternative winter festival with organic food, the Markt der Ideen and a cultural programme that is almost entirely free; entry to the grounds is free. Opens at 2pm on weekdays and 11am at weekends; closes at 10:30pm on Mondays and Sundays and 11:30pm Tuesday to Saturday. The family guide Kindaling recommends it for kids aged 4 and up. The festival ends on 23 December (closing at 10pm that day); on 31 December there is a ticketed New Year's Eve party from 7pm." } },
   { t: "Schwabinger Weihnachtsmarkt", type: "natal", s: "2026-11-25", e: "2026-12-24", place: "Münchner Freiheit, Schwabing", q: "Münchner Freiheit München", url: "https://www.schwabingerweihnachtsmarkt.de/", kids: true,
-    d: "Mercado de artistas, há mais de 40 anos, com tenda de arte, trilha de esculturas, shows gratuitos e atividades para crianças.",
-    de: { d: "Künstlermarkt, den es seit über 40 Jahren gibt, mit Kunstzelt, Skulpturenpfad, kostenlosen Konzerten und Aktionen für Kinder." },
-    en: { d: "An artists' market that has been running for over 40 years, with an art tent, a sculpture trail, free concerts and activities for kids." } },
+    d: "Mercado de artistas, há mais de 40 anos, com tenda de arte, trilha de esculturas, shows gratuitos e atividades para crianças. Segunda a sexta das 12h às 20h30, sábado e domingo a partir das 11h; em 24 de dezembro, das 11h às 14h.",
+    de: { d: "Künstlermarkt, den es seit über 40 Jahren gibt, mit Kunstzelt, Skulpturenpfad, kostenlosen Konzerten und Aktionen für Kinder. Montag bis Freitag 12 bis 20:30 Uhr, Samstag und Sonntag ab 11 Uhr; am 24. Dezember 11 bis 14 Uhr." },
+    en: { d: "An artists' market that has been running for over 40 years, with an art tent, a sculpture trail, free concerts and activities for kids. Monday to Friday 12pm to 8:30pm, Saturday and Sunday from 11am; 11am to 2pm on 24 December." } },
   { t: "Singen unterm Christbaum", type: "rua", s: "2026-11-25", e: "2026-12-16", place: "Em frente à igreja St. Michael, Neuhauser Straße", q: "St. Michael Neuhauser Straße München", url: "https://www.muenchen.de/veranstaltungen/konzerte/singen-unterm-christbaum", free: true,
     d: "Canto coletivo de músicas de Advento e Natal no meio do Christkindlmarkt, em quatro quartas-feiras: 25 de novembro e 2, 9 e 16 de dezembro, às 16h30, por cerca de meia hora. Grátis, sem inscrição, e os livretos com as letras são distribuídos no local.",
     de: { place: "Vor der Kirche St. Michael, Neuhauser Straße", d: "Gemeinsames Advents- und Weihnachtsliedersingen mitten im Christkindlmarkt, an vier Mittwochen: 25. November sowie 2., 9. und 16. Dezember, jeweils 16:30 Uhr, rund eine halbe Stunde. Kostenlos, ohne Anmeldung, Liederhefte gibt's vor Ort." },
     en: { t: "Carol singing under the Christmas tree", place: "In front of St Michael's church, Neuhauser Straße", d: "Sing-along Advent and Christmas songs in the middle of the Christkindlmarkt on four Wednesdays: 25 November and 2, 9 and 16 December, at 4:30pm for about half an hour. Free, no sign-up needed, and song booklets are handed out on the spot." } },
   { t: "Märchenbazar", type: "natal", s: "2026-11-26", e: "2026-12-28", place: "Olympiapark Süd, Spiridon-Louis-Ring 100", q: "Märchenbazar Olympiapark München", url: "https://maerchenbazar.de/", kids: true, free: true,
-    d: "Tendas de circo nostálgicas, bar num cenário de cinema, arte e música, e para as crianças oficina de velas, teatro de bonecos e histórias. Entrada livre. Segunda a quarta das 14h às 22h, quinta e sexta das 14h às 23h, sábado das 12h às 23h e domingo das 11h às 21h. Fechado em 24 de dezembro.",
-    de: { d: "Nostalgische Zirkuszelte, eine Bar in Filmkulisse, Kunst und Musik, für Kinder Kerzenziehen, Kasperltheater und Märchen. Eintritt frei. Montag bis Mittwoch 14 bis 22 Uhr, Donnerstag und Freitag 14 bis 23 Uhr, Samstag 12 bis 23 Uhr, Sonntag 11 bis 21 Uhr. Am 24. Dezember geschlossen." },
-    en: { d: "Vintage circus tents, a bar in a film-set backdrop, art and music, plus candle-making, puppet theatre and fairy tales for kids. Free entry. Monday to Wednesday 2pm to 10pm, Thursday and Friday 2pm to 11pm, Saturday 12pm to 11pm, Sunday 11am to 9pm. Closed on 24 December." } },
+    d: "Tendas de circo nostálgicas, bar num cenário de cinema, arte e música, e para as crianças oficina de velas, teatro de bonecos e histórias. Entrada livre. Segunda a quarta das 14h às 22h, quinta e sexta das 14h às 23h, sábado das 12h às 23h e domingo das 11h às 21h. Fechado em 24 de dezembro; em 25 e 26, das 12h às 21h.",
+    de: { d: "Nostalgische Zirkuszelte, eine Bar in Filmkulisse, Kunst und Musik, für Kinder Kerzenziehen, Kasperltheater und Märchen. Eintritt frei. Montag bis Mittwoch 14 bis 22 Uhr, Donnerstag und Freitag 14 bis 23 Uhr, Samstag 12 bis 23 Uhr, Sonntag 11 bis 21 Uhr. Am 24. Dezember geschlossen, am 25. und 26. 12 bis 21 Uhr." },
+    en: { d: "Vintage circus tents, a bar in a film-set backdrop, art and music, plus candle-making, puppet theatre and fairy tales for kids. Free entry. Monday to Wednesday 2pm to 10pm, Thursday and Friday 2pm to 11pm, Saturday 12pm to 11pm, Sunday 11am to 9pm. Closed on 24 December; 12pm to 9pm on the 25th and 26th." } },
   { t: "Christkindltram", type: "natal", s: "2026-11-27", e: "2026-12-20", place: "Brunnenschleife, Sendlinger-Tor-Platz", q: "Sendlinger-Tor-Platz München", url: "https://www.mvg.de/news/christkindltram.html", kids: true,
     d: "Bonde de Natal da MVG: volta de uns 30 minutos pelo centro, com música de Natal, às sextas, sábados e domingos. Sai a cada 45 minutos, sexta das 15h30 às 19h15 e sábado e domingo das 11h às 19h15. Custa 5 € (3 € de 6 a 14 anos, grátis até 5). Os ingressos online já esgotaram; sobram poucos lugares por viagem, vendidos na hora, só em dinheiro, uns 45 minutos antes. No ponto tem Glühwein, ponche infantil e salsicha, que podem ir a bordo.",
     de: { d: "Die Weihnachtstram der MVG: rund 30 Minuten Rundfahrt durch die Innenstadt mit Weihnachtsmusik, freitags, samstags und sonntags. Abfahrt alle 45 Minuten, freitags 15:30 bis 19:15 Uhr, samstags und sonntags 11 bis 19:15 Uhr. 5 € (3 € von 6 bis 14 Jahren, bis 5 Jahre frei). Die Online-Tickets sind schon ausgebucht; pro Fahrt gibt's noch ein paar Restkarten vor Ort, nur gegen Bargeld, etwa 45 Minuten vorher. An der Haltestelle gibt es Glühwein, Kinderpunsch und Bratwurst, die du mit an Bord nehmen darfst." },
     en: { d: "The MVG's Christmas tram: a 30-minute loop through the city centre with Christmas music, on Fridays, Saturdays and Sundays. It leaves every 45 minutes, Fridays 3:30pm to 7:15pm and Saturdays and Sundays 11am to 7:15pm. €5 (€3 for ages 6 to 14, free up to 5). Online tickets are already sold out; a few seats per ride are sold on the spot, cash only, about 45 minutes before departure. The stop has Glühwein, Kinderpunsch and sausages, which you can take on board." } },
   { t: "Winterzauber Gans am Wasser", type: "natal", s: "2026-11-27", e: "2027-01-01", place: "Café Gans am Wasser, Westpark", q: "Gans am Wasser Westpark München", url: "https://www.gansamwasser.de/winterzauber/", kids: true,
-    d: "Recanto tranquilo à beira do lago no Westpark, com braseiros, música ao vivo e atividades para todas as idades. Fechado em 24 de dezembro.",
-    de: { d: "Ruhiges Plätzchen am See im Westpark, mit Feuerschalen, Livemusik und Programm für alle Altersgruppen. Am 24. Dezember geschlossen." },
-    en: { d: "Peaceful lakeside spot in the Westpark, with fire bowls, live music and something for all ages. Closed on 24 December." } },
+    d: "Recanto tranquilo à beira do lago no Westpark, com braseiros, música ao vivo e atividades para todas as idades. Segunda a sábado das 10h às 21h, domingo até 18h. Fechado em 24 de dezembro; a partir do dia 25, todos os dias das 10h às 18h.",
+    de: { d: "Ruhiges Plätzchen am See im Westpark, mit Feuerschalen, Livemusik und Programm für alle Altersgruppen. Montag bis Samstag 10 bis 21 Uhr, Sonntag bis 18 Uhr. Am 24. Dezember geschlossen, ab dem 25. täglich 10 bis 18 Uhr." },
+    en: { d: "Peaceful lakeside spot in the Westpark, with fire bowls, live music and something for all ages. Monday to Saturday 10am to 9pm, Sunday until 6pm. Closed on 24 December; from the 25th, daily 10am to 6pm." } },
   { t: "Pasinger Christkindlmarkt", type: "natal", s: "2026-11-28", e: "2026-12-20", place: "Schererplatz, Pasing", q: "Schererplatz Pasing München", url: "https://pasinger-christkindlmarkt.com/",
-    d: "Mercado tradicional em frente à igreja Maria Schutz, com muito artesanato feito à mão, presépios, crepes e castanhas.",
-    de: { d: "Traditioneller Markt vor der Kirche Maria Schutz, mit viel Handgemachtem, Krippen, Crêpes und Maroni." },
-    en: { d: "Traditional market in front of the Maria Schutz church, with plenty of handmade crafts, nativity scenes, crêpes and roast chestnuts." } },
-  { t: "Mercado de Natal do Harry Potter", type: "natal", s: "2026-11-28", e: "2026-12-06", place: "Praterinsel", q: "Praterinsel München", url: "https://www.muenchen.de/veranstaltungen/freizeit/weihnachtsmarkt-christkindlmarkt/harry-potter-weihnachtsmarkt", free: true,
-    d: "Mercado temático inspirado no primeiro livro do Harry Potter, com cenários para fotos do mundo dos bruxos, na ilha do rio Isar. Entrada livre.",
-    de: { t: "Harry-Potter-Weihnachtsmarkt", d: "Themenmarkt nach dem ersten Harry-Potter-Band, mit Fotomotiven aus der Zauberwelt, auf der Isarinsel. Eintritt frei." },
-    en: { t: "Harry Potter Christmas market", d: "Themed market inspired by the first Harry Potter book, with wizarding-world photo spots, on an island in the Isar. Free entry." } },
-  { t: "Blutenburger Weihnacht", type: "natal", s: "2026-12-03", e: "2026-12-06", place: "Schloss Blutenburg, Obermenzing", q: "Schloss Blutenburg München", url: "https://www.muenchen.de/veranstaltungen/freizeit/weihnachtsmarkt-christkindlmarkt/blutenburger-weihnachtsmarkt",
-    d: "Quatro dias no pátio do castelo com fosso, iluminado em cores, com artesanato, Feuerzangenbowle e música ao vivo. Combina com uma visita ao Schloss Nymphenburg.",
-    de: { d: "Vier Tage im bunt beleuchteten Hof des Wasserschlosses, mit Kunsthandwerk, Feuerzangenbowle und Livemusik. Passt gut zu einem Besuch im Schloss Nymphenburg." },
-    en: { d: "Four days in the colourfully lit courtyard of a moated castle, with crafts, Feuerzangenbowle and live music. Easy to combine with a visit to Schloss Nymphenburg." } },
+    d: "Mercado tradicional em frente à igreja Maria Schutz, com muito artesanato feito à mão, presépios, crepes e castanhas. Sábado e domingo das 13h às 19h30; em 19 de dezembro, às 18h, um grupo de Krampus passa pelo mercado.",
+    de: { d: "Traditioneller Markt vor der Kirche Maria Schutz, mit viel Handgemachtem, Krippen, Crêpes und Maroni. Samstag und Sonntag 13 bis 19:30 Uhr; am 19. Dezember ziehen um 18 Uhr die Chiemgauer Erzdeifen über den Markt." },
+    en: { d: "Traditional market in front of the Maria Schutz church, with plenty of handmade crafts, nativity scenes, crêpes and roast chestnuts. Saturday and Sunday 1pm to 7:30pm; at 6pm on 19 December a Krampus-style troupe passes through the market." } },
   { t: "Ramersdorfer Christkindlmarkt", type: "natal", s: "2026-12-03", e: "2026-12-20", place: "Alter Wirt, Ramersdorf", q: "Alter Wirt Ramersdorf München", url: "https://www.muenchen.de/veranstaltungen/freizeit/weihnachtsmarkt-christkindlmarkt/ramersdorfer-christkindlmarkt", kids: true,
     d: "Mercadinho de bairro de quinta a domingo nos fins de semana do 2º, 3º e 4º Advento (3 a 6, 10 a 13 e 17 a 20 de dezembro), com programação para famílias. Quinta e sexta das 16h às 22h, sábado e domingo das 13h às 22h. São Nicolau vem em 5 de dezembro, das 15h às 17h; dia 12 tem gospel a partir das 15h e dia 19 show de fogo às 19h.",
     de: { d: "Kleiner Viertelmarkt von Donnerstag bis Sonntag am 2., 3. und 4. Advent (3. bis 6., 10. bis 13. und 17. bis 20. Dezember), mit Programm für Familien. Donnerstag und Freitag 16 bis 22 Uhr, Samstag und Sonntag 13 bis 22 Uhr. Am 5. Dezember kommt von 15 bis 17 Uhr der Nikolaus, am 12. gibt's ab 15 Uhr Gospel, am 19. um 19 Uhr eine Feuershow." },
@@ -975,14 +1000,6 @@ var EVENTS = [
     d: "Mercado de Natal com pista de patinação no gelo atrás do shopping Riem Arcaden. À noite o Papai Noel \"voa\" sobre o público e distribui presentinhos; de quinta a domingo há música ao vivo a partir das 18h. Segunda a sexta das 12h às 21h, sábado e domingo a partir das 11h.",
     de: { place: "Platz der Menschenrechte, hinter den Riem Arcaden", d: "Weihnachtsmarkt mit Eisbahn hinter den Riem Arcaden. Abends \"fliegt\" der Weihnachtsmann über die Köpfe und verteilt kleine Geschenke; donnerstags bis sonntags gibt es ab 18 Uhr Livemusik. Montag bis Freitag 12 bis 21 Uhr, Samstag und Sonntag ab 11 Uhr." },
     en: { place: "Platz der Menschenrechte, behind the Riem Arcaden", d: "Christmas market with an ice rink behind the Riem Arcaden shopping centre. In the evenings Father Christmas \"flies\" over the crowd handing out small presents, and there is live music from 6pm Thursday to Sunday. Monday to Friday 12pm to 9pm, Saturday and Sunday from 11am." } },
-  { t: "Weihnachtsmarkt am Kopfbau Riem", type: "natal", s: "2026-12-04", e: "2026-12-06", place: "Kopfbau, Werner-Eckert-Straße 1, Riem", q: "Werner-Eckert-Straße 1 München", url: "https://www.muenchen.de/veranstaltungen/freizeit/weihnachtsmarkt-christkindlmarkt/weihnachtsmarkt-am-kopfbau-riem",
-    d: "Mercado de Natal no antigo prédio do aeroporto de Riem, com comidinhas, artesanato e Glühwein no sábado e no domingo, a partir das 13h. Sexta e sábado à noite tem show no palco com música, variedades, acrobacia e show de fogo; na sexta começa às 19h30.",
-    de: { d: "Weihnachtsmarkt am ehemaligen Riemer Flughafen mit Schmankerln, Kunsthandwerk und Glühwein am Samstag und Sonntag ab 13 Uhr. Freitag- und Samstagabend gibt es eine Bühnenshow mit Musik, Varieté, Artistik und Feuershow; am Freitag geht es um 19:30 Uhr los." },
-    en: { d: "Christmas market at the old Riem airport building, with food, crafts and Glühwein on Saturday and Sunday from 1pm. On Friday and Saturday evening there is a stage show with music, variety acts, acrobatics and a fire show; on Friday it starts at 7:30pm." } },
-  { t: "Winterzauber x Herzlmarkt", type: "natal", s: "2026-12-06", e: "2026-12-06", place: "Neue Ziegelei, Prinz-Eugen-Park", q: "Neue Ziegelei Prinz-Eugen-Park München", url: "https://www.herzlmarkt.de/", free: true, kids: true,
-    d: "Mercado de Natal de um dia com cerca de 25 pequenas marcas e designers da região, oficina de serigrafia, pintura facial e oficina de duendes para as crianças. Das 10h às 18h, entrada livre.",
-    de: { d: "Eintägiger Weihnachtsmarkt mit rund 25 kleinen Manufakturen und Designerinnen und Designern aus der Region, Siebdruck-Workshop, Kinderschminken und Wichtelwerkstatt. 10 bis 18 Uhr, Eintritt frei." },
-    en: { d: "One-day Christmas market with around 25 small makers and designers from the region, a screen-printing workshop, face painting and an elf workshop for kids. 10am to 6pm, free entry." } },
   { t: "Schwedischer Weihnachtsmarkt", type: "natal", s: "2026-12-11", e: "2026-12-13", place: "Gustav-Adolf-Kirche, Hohenaschauer Straße 3, Ramersdorf", q: "Hohenaschauer Straße 3 München", url: "https://www.muenchen.de/veranstaltungen/freizeit/weihnachtsmarkt-christkindlmarkt/schwedischer-weihnachtsmarkt",
     d: "Bazar de Natal da comunidade sueca, no terceiro fim de semana de Advento desde 1991. Sexta das 15h às 18h, com concerto de Natal às 18h30; sábado das 10h às 17h; domingo das 13h às 17h, depois do culto das 12h com a procissão de Santa Luzia. Perto da estação de metrô Karl-Preis-Platz.",
     de: { d: "Weihnachtsbasar der Schwedischen Gemeinde, seit 1991 am dritten Adventswochenende. Freitag 15 bis 18 Uhr, um 18:30 Uhr Weihnachtskonzert; Samstag 10 bis 17 Uhr; Sonntag 13 bis 17 Uhr, nach dem Gottesdienst um 12 Uhr mit Luciazug. In der Nähe der U-Bahn-Station Karl-Preis-Platz." },
@@ -1003,10 +1020,10 @@ var EVENTS = [
     d: "Mercado de bairro em volta da árvore de Natal, ao lado da estação de S-Bahn Allach, com artesanato, Glühwein e comida de Natal. Quinta das 16h às 21h, sexta e sábado das 12h às 21h, domingo das 12h às 20h.",
     de: { d: "Viertelmarkt rund um den Christbaum, direkt am S-Bahnhof Allach, mit Kunsthandwerk, Glühwein und weihnachtlichem Essen. Donnerstag 16 bis 21 Uhr, Freitag und Samstag 12 bis 21 Uhr, Sonntag 12 bis 20 Uhr." },
     en: { d: "Neighbourhood market around the Christmas tree, right by Allach S-Bahn station, with crafts, Glühwein and Christmas food. Thursday 4pm to 9pm, Friday and Saturday 12pm to 9pm, Sunday 12pm to 8pm." } },
-  { t: "Mercado de Natal vegano", type: "natal", s: "2026-12-18", e: "2026-12-20", place: "Praterinsel", q: "Praterinsel München", url: "https://www.muenchen.de/veranstaltungen/freizeit/weihnachtsmarkt-christkindlmarkt/veganer-weihnachtsmarkt-praterinsel",
-    d: "Primeiro mercado de Natal 100% vegano de Munique, na ilha do Isar, com comidas e doces de Natal e presentes. A renda vai para a ONG de proteção animal Anymal Empathy. Sexta das 17h às 22h, sábado das 12h às 22h e domingo das 12h às 20h.",
-    de: { t: "Veganer Weihnachtsmarkt", d: "Münchens erster komplett veganer Weihnachtsmarkt auf der Isarinsel, mit Weihnachtsleckereien und Geschenken. Der Erlös geht an den Tierschutzverein Anymal Empathy. Freitag 17 bis 22 Uhr, Samstag 12 bis 22 Uhr, Sonntag 12 bis 20 Uhr." },
-    en: { t: "Vegan Christmas market", d: "Munich's first fully vegan Christmas market, on an island in the Isar, with Christmas treats and gifts. Proceeds go to the animal welfare group Anymal Empathy. Friday 5pm to 10pm, Saturday 12pm to 10pm, Sunday 12pm to 8pm." } },
+  { t: "Mercado de Natal vegano", type: "natal", s: "2026-12-18", e: "2026-12-20", place: "Praterinsel", q: "Praterinsel München", url: "https://www.muenchen.de/veranstaltungen/freizeit/weihnachtsmarkt-christkindlmarkt/veganer-weihnachtsmarkt-praterinsel", free: true,
+    d: "Primeiro mercado de Natal 100% vegano de Munique, na ilha do Isar, com comidas e doces de Natal e presentes. A renda vai para a ONG de proteção animal Anymal Empathy. Sexta das 17h às 22h, sábado das 12h às 22h e domingo das 12h às 20h. Entrada livre.",
+    de: { t: "Veganer Weihnachtsmarkt", d: "Münchens erster komplett veganer Weihnachtsmarkt auf der Isarinsel, mit Weihnachtsleckereien und Geschenken. Der Erlös geht an den Tierschutzverein Anymal Empathy. Freitag 17 bis 22 Uhr, Samstag 12 bis 22 Uhr, Sonntag 12 bis 20 Uhr. Eintritt frei." },
+    en: { t: "Vegan Christmas market", d: "Munich's first fully vegan Christmas market, on an island in the Isar, with Christmas treats and gifts. Proceeds go to the animal welfare group Anymal Empathy. Friday 5pm to 10pm, Saturday 12pm to 10pm, Sunday 12pm to 8pm. Free entry." } },
   { t: "Riesen-Nachtflohmarkt", type: "floh", s: "2027-01-02", e: "2027-01-02", place: "Printhouse P10, Dessauer Straße 10", q: "Dessauer Straße 10 München", url: "https://midnightbazar.de/marktinfos/riesen-nachtflohmarkt",
     d: "A grande feira de pulgas noturna do Midnightbazar abre o ano em três pavilhões cobertos e aquecidos, com mais de 10.000 m² de barracas. Sábado das 15h à meia-noite, com entrada paga (ingresso com horário de entrada).",
     de: { d: "Der große Nachtflohmarkt vom Midnightbazar startet ins neue Jahr, in drei überdachten und beheizten Hallen mit über 10.000 m² Ständen. Samstag 15 bis 24 Uhr, Eintritt kostenpflichtig (Ticket mit Einlasszeit)." },
@@ -1015,16 +1032,40 @@ var EVENTS = [
     d: "Abertura oficial do Carnaval de Munique: no palco da Marienplatz, o casal de príncipes Tobias I. e Julia II. recebe manto, cetro, diadema e a chave da cidade; o casal de príncipes infantil também é entronizado. Programa a partir das 10h, cerimônia às 11h, até 16h. Entrada livre.",
     de: { t: "Inthronisation des Faschingsprinzenpaares", d: "Offizieller Auftakt des Münchner Faschings: Auf der Bühne am Marienplatz bekommt das Prinzenpaar Tobias I. und Julia II. Mantel, Zepter, Diadem und den Stadtschlüssel; auch das Kinderprinzenpaar wird inthronisiert. Programm ab 10 Uhr, Inthronisation um 11 Uhr, Ende um 16 Uhr. Eintritt frei." },
     en: { t: "Enthronement of the carnival prince and princess", d: "The official start of Munich's carnival season (Fasching): on a stage on Marienplatz, this year's prince and princess, Tobias I and Julia II, receive their robe, sceptre, tiara and the key to the city; the children's prince and princess are enthroned too. Programme from 10am, ceremony at 11am, ends at 4pm. Free entry." } },
+  { t: "Nachtflohmarkt do Midnightbazar", type: "floh", s: "2027-01-08", e: "2027-01-16", place: "Pineapple Park, Alte Paketposthalle", q: "Pineapple Park München", url: "https://midnightbazar.de/marktinfos/nachtflohmarkt",
+    d: "Feira de pulgas noturna coberta, com roupas de segunda mão, vintage, street food e música ao vivo. São quatro noites: sexta e sábado, 8 e 9 e 15 e 16 de janeiro, das 17h às 23h. Entrada paga; grátis até 12 anos.",
+    de: { t: "Nachtflohmarkt vom Midnightbazar", d: "Überdachter Nachtflohmarkt mit Secondhand, Vintage, Streetfood und Livemusik. An vier Abenden: Freitag und Samstag, 8. und 9. sowie 15. und 16. Januar, jeweils 17 bis 23 Uhr. Eintritt kostenpflichtig, bis 12 Jahre frei." },
+    en: { t: "Midnightbazar night flea market", d: "Indoor night flea market with second-hand clothes, vintage finds, street food and live music. Four evenings: Friday and Saturday, 8 and 9 and 15 and 16 January, 5pm to 11pm. Entry fee; free up to age 12." } },
+  { t: "Kinderflohmarkt no Pineapple Park", type: "floh", s: "2027-01-09", e: "2027-01-09", place: "Pineapple Park, Alte Paketposthalle", q: "Pineapple Park München", url: "https://midnightbazar.de/marktinfos/kinderflohmarkt", kids: true,
+    d: "Famílias vendem roupas, brinquedos e livros que os filhos não usam mais, num espaço coberto com show de mágica participativo, café e bolo. Sábado das 9h às 13h. Entrada 4 € a partir de 3 anos, mais taxa.",
+    de: { t: "Kinderflohmarkt im Pineapple Park", d: "Familien verkaufen Kleidung, Spielzeug und Bücher, aus denen ihre Kinder herausgewachsen sind, drinnen und mit Mitmachzaubershow, Kaffee und Kuchen. Samstag 9 bis 13 Uhr. Eintritt 4 € ab 3 Jahren, zuzüglich Gebühr." },
+    en: { t: "Kids' flea market at Pineapple Park", d: "Families sell clothes, toys and books their children have outgrown, indoors, with an interactive magic show, coffee and cake. Saturday 9am to 1pm. Entry €4 from age 3, plus a booking fee." } },
+  { t: "Kulturflohmarkt Milbertshofen", type: "floh", s: "2027-01-10", e: "2027-01-10", place: "Kulturhaus Milbertshofen, Curt-Mezger-Platz 1", q: "Curt-Mezger-Platz 1 München", url: "https://pretix.eu/kulturhaus-milbertshofen/", kids: true, free: true,
+    d: "Feira de pulgas coberta no centro cultural do bairro, com música ao vivo, café, oficina de arte e teatro de bonecos para as crianças. Domingo das 10h às 14h, entrada livre.",
+    de: { d: "Flohmarkt drinnen im Kulturhaus des Viertels, mit Livemusik, Café, Kunstaktion und Kasperltheater für Kinder. Sonntag 10 bis 14 Uhr, Eintritt frei." },
+    en: { t: "Milbertshofen community flea market", d: "Indoor flea market at the neighbourhood arts centre, with live music, a café, an art activity and a puppet theatre for kids. Sunday 10am to 2pm, free entry." } },
   { t: "Desfile de Fasching dos Damische Ritter", type: "rua", s: "2027-01-31", e: "2027-01-31", place: "Do Isartor à Kaufingerstraße, palco na Marienplatz", q: "Isartor München", url: "https://www.muenchen.de/veranstaltungen/faschingsumzug-der-damischen-ritter-2027", free: true,
     d: "O desfile de Carnaval (Fasching) dos Damische Ritter sai do Isartor às 13h13, passa pelo Rosental e chega à Kaufingerstraße, com palco na Marienplatz. Entrada livre.",
     de: { t: "Faschingszug der Damischen Ritter", place: "Vom Isartor bis zur Kaufingerstraße, Bühne am Marienplatz", d: "Der Faschingszug der Damischen Ritter zieht um 13:13 Uhr vom Isartor über das Rosental bis in die Kaufingerstraße, mit Bühne am Marienplatz. Eintritt frei." },
-    en: { t: "Damische Ritter carnival parade", place: "From Isartor to Kaufingerstraße, stage on Marienplatz", d: "The Damische Ritter carnival (Fasching) parade sets off from Isartor at 1:13pm, passes through Rosental and ends in Kaufingerstraße, with a stage on Marienplatz. Free entry." } }
+    en: { t: "Damische Ritter carnival parade", place: "From Isartor to Kaufingerstraße, stage on Marienplatz", d: "The Damische Ritter carnival (Fasching) parade sets off from Isartor at 1:13pm, passes through Rosental and ends in Kaufingerstraße, with a stage on Marienplatz. Free entry." } },
+  { t: "München narrisch", type: "rua", s: "2027-02-07", e: "2027-02-09", place: "Zona de pedestres entre Karlsplatz (Stachus) e Marienplatz", q: "Neuhauser Straße München", url: "https://www.muenchen.de/veranstaltungen/muenchen-narrisch-2027", free: true,
+    d: "O Carnaval de rua de Munique: três dias de música ao vivo, dança e apresentações dos grupos de Fasching em dois palcos, no Stachus e na Marienplatz. Vá de fantasia, se quiser. Entrada livre; o programa de 2027 ainda será divulgado.",
+    de: { place: "Fußgängerzone zwischen Karlsplatz (Stachus) und Marienplatz", d: "Münchens Straßenfasching: drei Tage Livemusik, Tanz und Auftritte der Faschingsgesellschaften auf zwei Bühnen, am Stachus und am Marienplatz. Komm gern im Kostüm. Eintritt frei, das Programm für 2027 folgt noch." },
+    en: { t: "München narrisch street carnival", place: "Pedestrian zone between Karlsplatz (Stachus) and Marienplatz", d: "Munich's street carnival: three days of live music, dancing and shows by the carnival societies on two stages, at Stachus and on Marienplatz. Costumes are welcome. Free entry; the 2027 programme is still to be announced." } },
+  { t: "Tanz der Marktweiber", type: "rua", s: "2027-02-09", e: "2027-02-09", place: "Viktualienmarkt, palco no Biergarten", q: "Viktualienmarkt München", url: "https://www.muenchen.de/veranstaltungen/party/faschingsparty/tanz-der-marktweiber-2027", free: true,
+    d: "Na terça de Carnaval, as feirantes do Viktualienmarkt sobem ao palco às 11h com fantasias que lembram o que vendem. Antes, a partir das 10h, há apresentações dos grupos de Fasching; depois a festa segue nas barracas. Entrada livre.",
+    de: { place: "Viktualienmarkt, Bühne am Biergarten", d: "Am Faschingsdienstag tanzen die Marktfrauen vom Viktualienmarkt um 11 Uhr auf der Bühne, in Kostümen passend zu ihrem Stand. Ab 10 Uhr läuft das Vorprogramm der Faschingsgarden, danach wird an den Ständen weitergefeiert. Eintritt frei." },
+    en: { t: "Dance of the Market Women", place: "Viktualienmarkt, stage at the beer garden", d: "On Shrove Tuesday the women who run the Viktualienmarkt stalls dance on stage at 11am, in costumes that hint at what they sell. Carnival groups warm up the crowd from 10am, and the party carries on at the stalls afterwards. Free entry." } },
+  { t: "Geldbeutelwaschen", type: "rua", s: "2027-02-10", e: "2027-02-10", place: "Fischbrunnen, Marienplatz", q: "Fischbrunnen Marienplatz München", url: "https://www.muenchen.de/veranstaltungen/brauchtum/geldbeutelwaschen-2027", free: true,
+    d: "Na Quarta-feira de Cinzas, o prefeito lava a bolsa de dinheiro da cidade na fonte Fischbrunnen para atrair sorte nas finanças, e você pode molhar a sua carteira também. O casal de príncipes do Fasching devolve a chave da cidade. Entrada livre; o horário ainda não foi divulgado.",
+    de: { d: "Am Aschermittwoch wäscht der Oberbürgermeister das Stadtsäckel im Fischbrunnen, damit die Kasse wieder voll wird, und du kannst deinen Geldbeutel gleich mit eintauchen. Das Faschingsprinzenpaar gibt den Stadtschlüssel zurück. Eintritt frei, die Uhrzeit steht noch nicht fest." },
+    en: { t: "Washing of the purses (Geldbeutelwaschen)", d: "On Ash Wednesday the mayor washes the city's purse in the Fischbrunnen fountain to bring luck with money, and you can dip your own wallet too. The carnival prince and princess hand back the key to the city. Free entry; the time has not been announced yet." } }
 ];
 var WEEKLY = [
-  { t: "Flohmarkt München-Riem", type: "floh", when: "Sábados, das 7h às 14h (horário de inverno)", place: "Riem", q: "Flohmarkt München-Riem", url: "https://www.flohmarkt-riem.com/", kids: true, dow: 6, rrule: "FREQ=WEEKLY;BYDAY=SA", note: "A última do ano é em 12/12. Volta em 23/1; também não há feira em 13/2.",
+  { t: "Flohmarkt München-Riem", type: "floh", when: "Sábados, das 7h às 14h (horário de inverno)", place: "Riem", q: "Flohmarkt München-Riem", url: "https://www.flohmarkt-riem.com/", kids: true, dow: 6, rrule: "FREQ=WEEKLY;BYDAY=SA", note: "Em pausa de inverno; volta em 23/1. Também não há feira em 13/2.",
     d: "Feira de pulgas semanal, indicada para toda a família.",
-    de: { when: "Samstags, 7 bis 14 Uhr (Winteröffnungszeiten)", note: "Letzter Termin des Jahres am 12.12. Weiter geht's am 23.1.; auch am 13.2. kein Markt.", d: "Wöchentlicher Flohmarkt, für die ganze Familie geeignet." },
-    en: { when: "Saturdays, 7am to 2pm (winter hours)", note: "The last one of the year is on 12 December. It returns on 23 January; there is also no market on 13 February.", d: "Weekly flea market, great for the whole family." } },
+    de: { when: "Samstags, 7 bis 14 Uhr (Winteröffnungszeiten)", note: "Winterpause; weiter geht's am 23.1. Auch am 13.2. kein Markt.", d: "Wöchentlicher Flohmarkt, für die ganze Familie geeignet." },
+    en: { when: "Saturdays, 7am to 2pm (winter hours)", note: "On winter break; it returns on 23 January. There is also no market on 13 February.", d: "Weekly flea market, great for the whole family." } },
   { t: "Flohmarkt im Olympiapark", type: "floh", when: "Sextas e sábados, 7h às 16h", place: "Parkharfe, Olympiapark", q: "Parkharfe Olympiapark München", url: "https://www.olympiapark.de/de/veranstaltungen/flohmarkt-im-olympiapark-n3370", dow: 6, rrule: "FREQ=WEEKLY;BYDAY=FR,SA", note: "A última do ano é em 19/12; a feira volta só em 5/2.",
     d: "Feira de pulgas da Cruz Vermelha (BRK) ao ar livre no Olympiapark. Não acontece em dias de grandes eventos no parque.",
     de: { when: "Freitags und samstags, 7 bis 16 Uhr", note: "Letzter Termin im Jahr am 19.12.; weiter geht's erst am 5.2.", d: "Flohmarkt des BRK unter freiem Himmel im Olympiapark. Fällt bei Großveranstaltungen im Park aus." },
@@ -1073,6 +1114,7 @@ var TEXT = {
     sugPh: "Nome do evento, data e local", sugLinkPh: "Link do evento (opcional)", sugSend: "Enviar sugestão", sugOk: "Obrigado! Recebemos sua sugestão.", sugEmpty: "Escreve qual é o evento, por favor.",
     navApp: "App para iPhone", appTitle: "Munich Calendar no iPhone", appText: "Salve seus favoritos e receba um aviso na véspera da abertura. Grátis e sem cadastro.", appBtn: "Baixar na App Store",
     appScan: "Aponte a câmera do iPhone ou do iPad para o QR code e baixe o app.", appStoreLink: "Ver na App Store", appAndroid: "Por enquanto, o app só existe para iPhone e iPad. No Android, a programação completa está aqui no site.", appQr: "QR code para baixar o app na App Store",
+    newsTopTitle: "O fim de semana em Munique no seu e-mail", newsTopText: "Feiras, Flohmärkte e eventos de rua do fim de semana, toda quinta-feira, em português.", newsTopHint: "Grátis. Um e-mail por semana. Cancele quando quiser.",
     newsTitle: "Quer receber no seu e-mail?",
     newsText: "Receba a programação toda quinta-feira no seu email.",
     newsLink: "Receber por e-mail", newsHeroLabel: "Receba a programação toda quinta-feira no seu email.", newsHeroHint: "Sem spam. Cancele a newsletter quando quiser.", newsLabel: "Seu e-mail", newsPh: "seu@email.com", newsBtn: "Quero receber",
@@ -1082,7 +1124,7 @@ var TEXT = {
     newsAlready: "Esse e-mail já está na lista. Obrigado!",
     newsBad: "Esse e-mail parece incompleto. Confere?",
     newsErr: "Não deu certo agora. Tenta de novo daqui a pouco?",
-    confirmedTitle: "Inscrição confirmada!", confirmedText: "Assim que a primeira newsletter sair, ela chega no seu e-mail. Até lá, a programação está toda aqui.", confirmedBtn: "Ver a programação",
+    confirmedTitle: "Inscrição confirmada!", confirmedText: "A próxima edição chega no seu e-mail na quinta-feira. Até lá, a programação está toda aqui.", confirmedBtn: "Ver a programação",
     confirmBadTitle: "Esse link não funcionou", confirmBadText: "Ele pode ter sido copiado pela metade. Inscreva-se de novo pelo campo no topo da página.", confirmBadBtn: "Inscrever de novo",
     share: "Compartilhar", sms: "Mensagem de texto (SMS)", more: "Mais opções", close: "Fechar",
     copy: "Copiar link", copied: "Link copiado!",
@@ -1141,6 +1183,7 @@ var TEXT = {
     sugPh: "Name, Datum und Ort des Events", sugLinkPh: "Link zum Event (optional)", sugSend: "Vorschlag senden", sugOk: "Danke! Dein Vorschlag ist angekommen.", sugEmpty: "Schreib bitte, um welches Event es geht.",
     navApp: "iPhone-App", appTitle: "Munich Calendar fürs iPhone", appText: "Merk dir deine Favoriten und lass dich am Vortag der Eröffnung erinnern. Kostenlos und ohne Anmeldung.", appBtn: "Im App Store laden",
     appScan: "Scanne den QR-Code mit der Kamera deines iPhones oder iPads und lade die App.", appStoreLink: "Im App Store ansehen", appAndroid: "Die App gibt es bisher nur für iPhone und iPad. Auf Android findest du das ganze Programm hier auf der Website.", appQr: "QR-Code zum Laden der App im App Store",
+    newsTopTitle: "Dein Wochenende in München per E-Mail", newsTopText: "Märkte, Flohmärkte und Straßenfeste fürs Wochenende, jeden Donnerstag in deinem Postfach.", newsTopHint: "Kostenlos. Eine E-Mail pro Woche. Jederzeit abbestellbar.",
     newsTitle: "Lieber per E-Mail?",
     newsText: "Das Programm jeden Donnerstag in deinem Postfach.",
     newsLink: "Per E-Mail bekommen", newsHeroLabel: "Das Programm jeden Donnerstag in deinem Postfach.", newsHeroHint: "Kein Spam. Du kannst den Newsletter jederzeit abbestellen.", newsLabel: "Deine E-Mail", newsPh: "deine@email.de", newsBtn: "Eintragen",
@@ -1150,7 +1193,7 @@ var TEXT = {
     newsAlready: "Diese E-Mail ist schon auf der Liste. Danke!",
     newsBad: "Die E-Mail-Adresse sieht unvollständig aus. Magst du sie prüfen?",
     newsErr: "Das hat gerade nicht geklappt. Versuch es bitte gleich noch einmal.",
-    confirmedTitle: "Anmeldung bestätigt!", confirmedText: "Sobald der erste Newsletter erscheint, landet er in deinem Postfach. Bis dahin findest du das ganze Programm hier.", confirmedBtn: "Zum Programm",
+    confirmedTitle: "Anmeldung bestätigt!", confirmedText: "Die nächste Ausgabe landet am Donnerstag in deinem Postfach. Bis dahin findest du das ganze Programm hier.", confirmedBtn: "Zum Programm",
     confirmBadTitle: "Dieser Link hat nicht funktioniert", confirmBadText: "Vielleicht wurde er nicht vollständig kopiert. Trag dich einfach oben auf der Seite noch einmal ein.", confirmBadBtn: "Neu eintragen",
     share: "Teilen", sms: "SMS", more: "Weitere Optionen", close: "Schließen",
     copy: "Link kopieren", copied: "Link kopiert!",
@@ -1209,6 +1252,7 @@ var TEXT = {
     sugPh: "Event name, date and place", sugLinkPh: "Event link (optional)", sugSend: "Send suggestion", sugOk: "Thanks! We got your suggestion.", sugEmpty: "Please tell us which event.",
     navApp: "iPhone app", appTitle: "Munich Calendar for iPhone", appText: "Save your favourites and get a reminder the day before they open. Free, no sign-up needed.", appBtn: "Get it on the App Store",
     appScan: "Point your iPhone or iPad camera at the QR code to download the app.", appStoreLink: "View on the App Store", appAndroid: "The app is only available for iPhone and iPad for now. On Android, you’ll find the full programme right here on the website.", appQr: "QR code to download the app from the App Store",
+    newsTopTitle: "Your Munich weekend, by email", newsTopText: "Markets, flea markets and street events for the weekend ahead, in your inbox every Thursday.", newsTopHint: "Free. One email a week. Unsubscribe anytime.",
     newsTitle: "Want it in your inbox?",
     newsText: "Get the programme every Thursday in your inbox.",
     newsLink: "Get it by email", newsHeroLabel: "Get the programme every Thursday in your inbox.", newsHeroHint: "No spam. Cancel the newsletter anytime.", newsLabel: "Your email", newsPh: "you@email.com", newsBtn: "Sign me up",
@@ -1218,7 +1262,7 @@ var TEXT = {
     newsAlready: "This email is already on the list. Thanks!",
     newsBad: "That email looks incomplete. Mind checking it?",
     newsErr: "That didn't work just now. Please try again in a moment.",
-    confirmedTitle: "You're subscribed!", confirmedText: "As soon as the first newsletter goes out, it'll land in your inbox. Until then, the full programme is right here.", confirmedBtn: "See what's on",
+    confirmedTitle: "You're subscribed!", confirmedText: "The next edition lands in your inbox on Thursday. Until then, the full programme is right here.", confirmedBtn: "See what's on",
     confirmBadTitle: "This link didn't work", confirmBadText: "It may not have been copied in full. Just sign up again using the field at the top of the page.", confirmBadBtn: "Sign up again",
     share: "Share", sms: "Text message (SMS)", more: "More options", close: "Close",
     copy: "Copy link", copied: "Link copied!",
@@ -1603,7 +1647,7 @@ function postNews(data) {
   data.lang = lang;
   return fetch(NEWS_URL, { method: "POST", body: new URLSearchParams(data) }).then(function (r) { return r.json(); });
 }
-// Dois formulários iguais: no hero e no cartão depois da lista. Cada um mostra o aviso no elemento de data-msg
+// Dois formulários iguais: na faixa depois do "Neste fim de semana" e no cartão depois da lista. Cada um mostra o aviso no elemento de data-msg
 Array.prototype.forEach.call(document.querySelectorAll(".news-form"), function (form) {
   var msg = document.getElementById(form.getAttribute("data-msg"));
   form.addEventListener("submit", function (e) {

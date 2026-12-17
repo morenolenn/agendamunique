@@ -721,11 +721,18 @@
           1,
           2,
           3,
-          4,
+          4
+        ],
+        "rotulo": "Segunda a quinta",
+        "abre": "11h",
+        "fecha": "21h"
+      },
+      {
+        "dias": [
           5,
           6
         ],
-        "rotulo": "Segunda a sábado",
+        "rotulo": "Sexta e sábado",
         "abre": "11h",
         "fecha": "22h"
       },
@@ -735,7 +742,7 @@
         ],
         "rotulo": "Domingo",
         "abre": "12h",
-        "fecha": "22h"
+        "fecha": "21h"
       }
     ],
     "horariosNota": "Os horários são os publicados pela prefeitura de Munique. Nos feriados do fim do ano confirme no site oficial antes de ir."

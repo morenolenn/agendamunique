@@ -299,5 +299,35 @@
     "lat": 48.135105,
     "lon": 11.58204,
     "achou": "Isartor, Isartorplatz, Graggenauerviertel, Altstadt-Lehel, München, Bayern, 80331, Deutschland"
+  },
+  "nachtflohmarkt-do-midnightbazar": {
+    "lat": 48.1473394,
+    "lon": 11.5229744,
+    "achou": "Pineapple Park, Neuhausen-Nymphenburg, München, Bayern, Deutschland"
+  },
+  "kinderflohmarkt-no-pineapple-park": {
+    "lat": 48.1473394,
+    "lon": 11.5229744,
+    "achou": "Pineapple Park, Neuhausen-Nymphenburg, München, Bayern, Deutschland"
+  },
+  "kulturflohmarkt-milbertshofen": {
+    "lat": 48.1819925,
+    "lon": 11.5671938,
+    "achou": "Kulturhaus Milbertshofen, 1, Curt-Mezger-Platz, Am Riesenfeld, Milbertshofen-Am Hart, München, Bayern, 80807, Deutschland"
+  },
+  "munchen-narrisch": {
+    "lat": 48.1390105,
+    "lon": 11.566764,
+    "achou": "Neuhauser Straße, Hackenviertel, Altstadt-Lehel, München, Bayern, 80331, Deutschland"
+  },
+  "tanz-der-marktweiber": {
+    "lat": 48.1357664,
+    "lon": 11.5760058,
+    "achou": "Viktualienmarkt, Angerviertel, Altstadt-Lehel, München, Bayern, 80331, Deutschland"
+  },
+  "geldbeutelwaschen": {
+    "lat": 48.1372378,
+    "lon": 11.5761797,
+    "achou": "Fischbrunnen, Marienplatz, Kreuzviertel, Altstadt-Lehel, München, Bayern, 80331, Deutschland"
   }
 }

@@ -6,7 +6,7 @@
 <title>Munich Calendar – What's on in Munich?</title>
 <link rel="canonical" href="https://munichcalendar.com/">
 <!-- O inglês agora fica na raiz do site; este endereço antigo só leva para lá, mantendo o #ev-... do evento -->
-<script>location.replace("../?lang=en" + location.hash);</script>
+<script>location.replace("../?lang=en" + (/[?&]utm_source=(newsletter|instagram)(?=&|$)/.exec(location.search) || [""])[0].replace("?", "&") + location.hash);</script>
 <noscript><meta http-equiv="refresh" content="0; url=../?lang=en"></noscript>
 <style>body{margin:0;background:#f5f0e3;color:#1d2a1a;font:17px/1.45 "Helvetica Neue",Arial,sans-serif;padding:24px}</style>
 </head>

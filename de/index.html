@@ -26,7 +26,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#a5d86a">
 <!-- Esta página só existe para os links em alemão terem prévia em alemão; ela leva para o site principal já em alemão, mantendo o #ev-... do evento -->
-<script>location.replace("../?lang=de" + location.hash);</script>
+<script>location.replace("../?lang=de" + (/[?&]utm_source=(newsletter|instagram)(?=&|$)/.exec(location.search) || [""])[0].replace("?", "&") + location.hash);</script>
 <noscript><meta http-equiv="refresh" content="0; url=../?lang=de"></noscript>
 <style>body{margin:0;background:#f5f0e3;color:#1d2a1a;font:17px/1.45 "Helvetica Neue",Arial,sans-serif;padding:24px}</style>
 </head>

@@ -139,3 +139,14 @@
     });
   }
 })();
+
+/* Contagem anônima, sem cookies: visitas (Cloudflare Web Analytics) e cliques (/contador.js) */
+(function () {
+  var visitas = document.createElement("script");
+  visitas.type = "module";
+  visitas.src = "https://static.cloudflareinsights.com/beacon.min.js";
+  visitas.setAttribute("data-cf-beacon", '{"token": "fc814bea30b2451f9221f874394a64c0"}');
+  var cliques = document.createElement("script");
+  cliques.src = "/contador.js";
+  document.body.append(visitas, cliques);
+})();

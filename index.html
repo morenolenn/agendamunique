@@ -653,6 +653,10 @@ body { background: var(--page); }
 /* No topo, a Newsletter é o único link com fundo */
 .top a#news-link { background: var(--lime); border-radius: 999px; padding: 8px 16px; }
 .top a#news-link:hover { background: var(--yellow); text-decoration: none; }
+/* Links para os guias (Fasching, Flohmärkte…) no rodapé */
+.guias-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; }
+.guias-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; background: #fff; color: var(--ink); font-weight: 600; text-decoration: none; }
+.guias-links a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 </style>
 </head>
 <body>
@@ -873,6 +877,13 @@ body { background: var(--page); }
 
 <footer class="foot">
   <div class="foot-in">
+    <!--g:guias--><nav class="guias-links" aria-label="Guides">
+      <a href="/fasching/">Fasching 2027</a>
+      <a href="/flea-markets/">Flea markets</a>
+      <a href="/this-weekend/">This weekend</a>
+      <a href="/with-kids/">With kids</a>
+      <a href="/free/">Free</a>
+    </nav><!--/g:guias-->
     <h2 data-i18n="bye">Have fun! 🥨</h2>
     <p data-i18n="aggregator">Munich Calendar gathers events in Munich in one place. All the details come from each event's own website, so check dates, venues and prices on the official site before you go.</p>
     <p><a href="#" data-partner data-i18n="partnerFoot">Want to advertise with Munich Calendar? Get in touch.</a></p>

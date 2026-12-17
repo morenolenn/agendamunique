@@ -89,6 +89,19 @@ p { margin: 0 0 14px; }
 .perto span { color: var(--muted); font-size: 0.93rem; }
 .perto .dist { margin-left: auto; white-space: nowrap; font-size: 0.88rem; font-weight: 600; }
 
+/* Guias: Fasching, Flohmärkte, fim de semana, com crianças, grátis */
+.guia { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.guia li { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 14px 18px; }
+.guia h3 { margin: 0; font-size: 1.12rem; overflow-wrap: anywhere; hyphens: auto; }
+.guia h3 a { text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.guia p { margin: 8px 0 0; }
+.guia .guia-quando { margin: 2px 0 0; color: var(--muted); font-size: 0.95rem; }
+.guia-texto ul { margin: 0 0 14px; padding-left: 1.2em; }
+.guia-texto li { margin-bottom: 8px; }
+.guias-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.guias-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-weight: 600; text-decoration: none; }
+.guias-links a:hover { background: var(--cream); text-decoration: underline; }
+
 /* Convite da newsletter: selo do envelope, texto e campo de e-mail, igual ao da programação */
 .news { background: var(--lime); border-radius: 26px; padding: 22px; margin-top: 36px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px 18px; align-items: center; scroll-margin-top: 16px; }
 .news h2 { margin: 0; font-size: clamp(1.35rem, 4.5vw, 1.6rem); text-wrap: balance; }

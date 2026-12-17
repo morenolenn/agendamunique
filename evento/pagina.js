@@ -123,6 +123,12 @@
     if (detalhe) alvo.insertAdjacentHTML("afterend", "<small>" + detalhe + "</small>");
   }
 
+  // Guias: some da lista o que já passou desde a última geração da página
+  Array.prototype.forEach.call(document.querySelectorAll("[data-ate]"), function (li) { li.hidden = li.getAttribute("data-ate") < diaISO(agoraDaPagina()); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-grupo]"), function (g) { g.hidden = !g.querySelector("li:not([hidden])"); });
+  var vazio = document.getElementById("guia-vazio");
+  if (vazio) vazio.hidden = !!document.querySelector("[data-grupo]:not([hidden])");
+
   // "Hoje": aberto agora e até que horas, ou quando abre de novo
   var alvo = document.getElementById("hoje");
   if (alvo) {

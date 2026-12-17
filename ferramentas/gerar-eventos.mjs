@@ -5,7 +5,7 @@
      /de/event/<endereço>/   alemão
      /evento/<id>/           português
 
-   Depois atualiza as três páginas iniciais (gerar-inicio.mjs), o sitemap.xml e os dados do app (gerar-app.mjs).
+   Depois atualiza os guias (guias.mjs: Fasching, Flohmärkte, fim de semana…), as páginas iniciais (gerar-inicio.mjs), o sitemap.xml e os dados do app (gerar-app.mjs).
 
    node ferramentas/gerar-eventos.mjs            gera tudo
    node ferramentas/gerar-eventos.mjs --listar   diz quais eventos ainda não têm detalhes ou tradução
@@ -25,6 +25,7 @@ import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { IDIOMAS, ORDEM, tr, detalhesEm, emMinutos, hreflang } from "./idiomas.mjs";
 import { gerarInicio } from "./gerar-inicio.mjs";
+import { gerarGuias, guiasURLs, linksGuias, tituloGuias } from "./guias.mjs";
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = path.join(AQUI, "..");
@@ -353,6 +354,9 @@ ${vizinhos.join("\n")}
 <footer class="foot">
   <div class="foot-in">
     <p>${T.rodape(ev.url ? `<a href="${esc(ev.url)}" target="_blank" rel="noopener">${T.siteOficial}</a>` : T.siteOficial)}</p>
+    <nav class="guias-links" aria-label="${tituloGuias(l)}">
+      ${linksGuias(l)}
+    </nav>
     <p><a href="${T.inicio}">${T.verTudo}</a></p>
   </div>
 </footer>
@@ -414,6 +418,8 @@ for (const ev of eventos) for (const l of ORDEM) {
 
 gerarInicio({ RAIZ, SITE, enderecos: Object.fromEntries(eventos.map((e) => [e.id, ENDERECOS[e.id]])) });
 
+const guias = gerarGuias({ RAIZ, SITE, UPDATED, eventos, detalhes, caminho, esc, ICONE, ESTILO, SCRIPT, newsletter, horarios });
+
 /* Cada endereço do sitemap diz quais são as versões nas outras línguas */
 const noSitemap = (urls, lastmod) => ORDEM.map((l) => `  <url><loc>${urls[l]}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ""}
 ${[...ORDEM.map((x) => [IDIOMAS[x].html, urls[x]]), ["x-default", urls.en]].map(([h, u]) => `    <xhtml:link rel="alternate" hreflang="${h}" href="${u}"/>`).join("\n")}
@@ -421,11 +427,12 @@ ${[...ORDEM.map((x) => [IDIOMAS[x].html, urls[x]]), ["x-default", urls.en]].map(
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${noSitemap(Object.fromEntries(ORDEM.map((l) => [l, SITE + IDIOMAS[l].inicio])), UPDATED)}
+${guiasURLs().map((g) => noSitemap(Object.fromEntries(ORDEM.map((l) => [l, SITE + g[l]])), UPDATED)).join("\n")}
 ${eventos.map((e) => noSitemap(Object.fromEntries(ORDEM.map((l) => [l, SITE + caminho(e.id, l)])))).join("\n")}
 </urlset>
 `;
 fs.writeFileSync(path.join(RAIZ, "sitemap.xml"), sitemap);
-console.log(`\n${n} páginas geradas (${eventos.length} eventos em ${ORDEM.length} línguas), páginas iniciais e sitemap.xml atualizados.`);
+console.log(`\n${n} páginas geradas (${eventos.length} eventos em ${ORDEM.length} línguas), ${guias} guias, páginas iniciais e sitemap.xml atualizados.`);
 const st = semTraducao();
 if (st.length) console.log("ATENÇÃO, textos sem tradução (ficam fora da página nessa língua):\n" + st.join("\n"));
 

@@ -13,6 +13,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { IDIOMAS, ORDEM, hreflang } from "./idiomas.mjs";
+import { linksGuias, tituloGuias } from "./guias.mjs";
 
 process.env.TZ = "Europe/Berlin"; // "hoje" é o dia de Munique
 
@@ -101,6 +102,9 @@ export function gerarInicio({ RAIZ, SITE, enderecos }) {
     topo = trocar(topo, "agora", saida.now.replace(/<\/summary><ul class="list">[\s\S]*?<\/ul><\/details>/g, "</summary></details>"));
     topo = trocar(topo, "periodos", saida.periods);
     topo = trocar(topo, "lista", saida.list);
+    topo = trocar(topo, "guias", `<nav class="guias-links" aria-label="${tituloGuias(l)}">
+      ${linksGuias(l)}
+    </nav>`);
     const html = topo + fonte.slice(corte);
     const destino = l === "en" ? arquivo : path.join(RAIZ, l, "index.html");
     fs.writeFileSync(destino, html);

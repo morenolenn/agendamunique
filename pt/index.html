@@ -653,6 +653,10 @@ body { background: var(--page); }
 /* No topo, a Newsletter é o único link com fundo */
 .top a#news-link { background: var(--lime); border-radius: 999px; padding: 8px 16px; }
 .top a#news-link:hover { background: var(--yellow); text-decoration: none; }
+/* Links para os guias (Fasching, Flohmärkte…) no rodapé */
+.guias-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; }
+.guias-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; background: #fff; color: var(--ink); font-weight: 600; text-decoration: none; }
+.guias-links a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 </style>
 </head>
 <body>
@@ -873,6 +877,13 @@ body { background: var(--page); }
 
 <footer class="foot">
   <div class="foot-in">
+    <!--g:guias--><nav class="guias-links" aria-label="Guias">
+      <a href="/pt/fasching/">Fasching 2027</a>
+      <a href="/pt/feiras-de-pulgas/">Feiras de pulgas</a>
+      <a href="/pt/neste-fim-de-semana/">Neste fim de semana</a>
+      <a href="/pt/com-criancas/">Com crianças</a>
+      <a href="/pt/gratis/">Grátis</a>
+    </nav><!--/g:guias-->
     <h2 data-i18n="bye">Boa diversão! 🥨</h2>
     <p data-i18n="aggregator">O Munich Calendar é um agregador de eventos de Munique. Todas as informações vêm dos sites dos próprios eventos, por isso confira no site oficial de cada um as datas, os locais e os valores antes de sair.</p>
     <p><a href="#" data-partner data-i18n="partnerFoot">Quer anunciar no Munich Calendar? Fale com a gente.</a></p>

@@ -1,15 +1,20 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-evento="flohmarkt-munchen-riem">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flohmarkt München-Riem: dias, horários e como chegar</title>
 <meta name="description" content="A maior feira de pulgas ao ar livre da Baviera, em português: sábados das 7h às 14h, entrada gratuita, como chegar de metrô e as datas sem feira.">
 <link rel="canonical" href="https://munichcalendar.com/evento/flohmarkt-munchen-riem/">
+<link rel="alternate" hreflang="en" href="https://munichcalendar.com/event/flohmarkt-munchen-riem/">
+<link rel="alternate" hreflang="de" href="https://munichcalendar.com/de/event/flohmarkt-muenchen-riem/">
+<link rel="alternate" hreflang="pt-BR" href="https://munichcalendar.com/evento/flohmarkt-munchen-riem/">
+<link rel="alternate" hreflang="x-default" href="https://munichcalendar.com/event/flohmarkt-munchen-riem/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Munich Calendar">
 <meta property="og:title" content="Flohmarkt München-Riem">
 <meta property="og:description" content="A maior feira de pulgas ao ar livre da Baviera, em português: sábados das 7h às 14h, entrada gratuita, como chegar de metrô e as datas sem feira.">
@@ -19,7 +24,7 @@
 <meta name="theme-color" content="#a5d86a">
 <meta name="apple-itunes-app" content="app-id=6834726647">
 <style>:root{color-scheme:light}body{margin:0}[hidden]{display:none!important}</style>
-<link rel="stylesheet" href="/evento/estilo.css">
+<link rel="stylesheet" href="/evento/estilo.css?v=7eb863a9">
 </head>
 <body>
 
@@ -32,7 +37,12 @@
 </div>
 
 <main class="wrap">
-  <p class="trilha"><a href="/pt/">Munich Calendar</a> › <a href="/?lang=pt&tipo=floh">Feiras de pulgas</a> › Flohmarkt München-Riem</p>
+  <nav class="linguas" aria-label="Idioma">
+    <a href="/event/flohmarkt-munchen-riem/" data-lang="en" hreflang="en" lang="en">English</a>
+    <a href="/de/event/flohmarkt-muenchen-riem/" data-lang="de" hreflang="de" lang="de">Deutsch</a>
+    <a href="/evento/flohmarkt-munchen-riem/" data-lang="pt" hreflang="pt-BR" lang="pt-BR" aria-current="true">Português</a>
+  </nav>
+  <p class="trilha"><a href="/pt/">Munich Calendar</a> › <a href="/pt/?tipo=floh">Feiras de pulgas</a> › Flohmarkt München-Riem</p>
 
   <h1>Flohmarkt München-Riem</h1>
   <div class="selos">
@@ -47,7 +57,7 @@
     </div>
     <div class="ess-item">
       <dt>Quando</dt>
-      <dd>Sábados, das 7h às 14h<small>Não há feira em 28 de novembro. A última de 2026 é em 12 de dezembro e, pelo calendário do organizador, não há feira até pelo menos 16 de janeiro</small></dd>
+      <dd>Sábados, das 7h às 14h<small>Em pausa de inverno: volta em 23 de janeiro de 2027. Também não há feira em 13 de fevereiro</small></dd>
     </div>
     <div class="ess-item">
       <dt>Onde</dt>
@@ -77,7 +87,7 @@
   <p>O pula-pula de graça, que o organizador anuncia no site, funciona só de abril a outubro. Entre novembro e março não tem — vale avisar as crianças antes de sair de casa, para não prometer o que não vai ter.</p>
   <p>Carros andam dentro do terreno em passo de gente, e bicicletas têm de ser empurradas. Com criança pequena, andar de mãos dadas resolve quase tudo.</p>
   <p>São 75 mil metros quadrados: combine um ponto de encontro assim que chegar. Banheiro, comida e posto de primeiros socorros ficam no terreno.</p>
-  <p>O horário é cedo e frio: às 7h ainda está escuro em dezembro. Começar por volta das 9h costuma ser mais fácil com crianças, e ainda sobram cinco horas de feira.</p>
+  <p>O horário é cedo e frio: às 7h ainda está escuro no inverno. Começar por volta das 9h costuma ser mais fácil com crianças, e ainda sobram cinco horas de feira.</p>
 
   <h2>Horários</h2>
   <table class="horarios" id="tabela-horarios">
@@ -86,7 +96,7 @@
       <tr data-dia="0"><th>Domingo a sexta</th><td>Sem feira</td></tr>
     </tbody>
   </table>
-  <p class="nota">Horário de inverno, de novembro de 2026 a março de 2027, como o organizador publica. O fim da feira depende do tempo e os objetos comprados têm de ser retirados até as 14h. O calendário do organizador vai até 16 de janeiro de 2027; as datas seguintes ele ainda não publicou.</p>
+  <p class="nota">Horário de inverno, de novembro de 2026 a março de 2027, como o organizador publica. O fim da feira depende do tempo e os objetos comprados têm de ser retirados até as 14h. O calendário do organizador vai até 27 de fevereiro de 2027; as datas seguintes ele ainda não publicou.</p>
 
   <h2>Como chegar</h2>
   <div class="mapa">
@@ -138,59 +148,81 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "EventSeries",
-  "name": "Flohmarkt München-Riem",
-  "eventSchedule": [
+  "@graph": [
     {
-      "@type": "Schedule",
-      "byDay": [
-        "https://schema.org/Saturday"
+      "@type": "EventSeries",
+      "name": "Flohmarkt München-Riem",
+      "eventSchedule": [
+        {
+          "@type": "Schedule",
+          "byDay": [
+            "https://schema.org/Saturday"
+          ],
+          "startTime": "07:00",
+          "endTime": "14:00",
+          "repeatFrequency": "P1W",
+          "scheduleTimezone": "Europe/Berlin",
+          "exceptDate": [
+            "2026-11-28",
+            "2026-12-19",
+            "2026-12-26",
+            "2027-01-02",
+            "2027-01-09",
+            "2027-01-16",
+            "2027-02-13"
+          ]
+        }
       ],
-      "startTime": "07:00",
-      "endTime": "14:00",
-      "repeatFrequency": "P1W",
-      "scheduleTimezone": "Europe/Berlin",
-      "exceptDate": [
-        "2026-11-28",
-        "2026-12-19",
-        "2026-12-26",
-        "2027-01-02",
-        "2027-01-09",
-        "2027-01-16",
-        "2027-02-13"
+      "eventStatus": "https://schema.org/EventScheduled",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "description": "A maior feira de pulgas ao ar livre da Baviera, em português: sábados das 7h às 14h, entrada gratuita, como chegar de metrô e as datas sem feira.",
+      "image": "https://munichcalendar.com/og.png",
+      "url": "https://munichcalendar.com/evento/flohmarkt-munchen-riem/",
+      "location": {
+        "@type": "Place",
+        "name": "Messefreigelände, em Riem",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Am Messefreigelände",
+          "postalCode": "81829",
+          "addressLocality": "München",
+          "addressRegion": "Bayern",
+          "addressCountry": "DE"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 48.136594,
+          "longitude": 11.70638
+        }
+      },
+      "organizer": {
+        "@type": "Organization",
+        "name": "Flohmarkt München-Riem",
+        "url": "https://www.flohmarkt-riem.com/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Munich Calendar",
+          "item": "https://munichcalendar.com/pt/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Flohmarkt München-Riem",
+          "item": "https://munichcalendar.com/evento/flohmarkt-munchen-riem/"
+        }
       ]
     }
-  ],
-  "eventStatus": "https://schema.org/EventScheduled",
-  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-  "description": "A maior feira de pulgas ao ar livre da Baviera, em português: sábados das 7h às 14h, entrada gratuita, como chegar de metrô e as datas sem feira.",
-  "image": "https://munichcalendar.com/og.png",
-  "url": "https://munichcalendar.com/evento/flohmarkt-munchen-riem/",
-  "location": {
-    "@type": "Place",
-    "name": "Messefreigelände, em Riem",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Am Messefreigelände",
-      "postalCode": "81829",
-      "addressLocality": "München",
-      "addressCountry": "DE"
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 48.136594,
-      "longitude": 11.70638
-    }
-  },
-  "organizer": {
-    "@type": "Organization",
-    "name": "Flohmarkt München-Riem",
-    "url": "https://www.flohmarkt-riem.com/"
-  }
+  ]
 }
 </script>
 
 <script>var EV = {"semanal":true,"ateQuando":"2027-02-27","lat":48.136594,"lon":11.70638,"horario":[null,null,null,null,null,null,[420,840]],"excecoes":{"2026-11-28":null,"2026-12-19":null,"2026-12-26":null,"2027-01-02":null,"2027-01-09":null,"2027-01-16":null,"2027-02-13":null}};</script>
-<script src="/evento/pagina.js"></script>
+<script src="/evento/pagina.js?v=0ad079f2"></script>
 </body>
 </html>

@@ -1,49 +1,79 @@
-/* Gera uma página por evento em /evento/<id>/ a partir do EVENTS da programação
-   e dos complementos escritos à mão em ferramentas/detalhes.json.
+/* Gera uma página por evento em cada língua a partir do EVENTS da programação
+   e dos complementos escritos à mão em ferramentas/detalhes.json:
 
-   node ferramentas/gerar-eventos.mjs            gera as páginas
-   node ferramentas/gerar-eventos.mjs --listar   diz quais eventos ainda não têm detalhes
+     /event/<endereço>/      inglês
+     /de/event/<endereço>/   alemão
+     /evento/<id>/           português
+
+   Depois atualiza as três páginas iniciais (gerar-inicio.mjs), o sitemap.xml e os dados do app (gerar-app.mjs).
+
+   node ferramentas/gerar-eventos.mjs            gera tudo
+   node ferramentas/gerar-eventos.mjs --listar   diz quais eventos ainda não têm detalhes ou tradução
+
+   Em detalhes.json, cada evento tem os textos em português e as versões em `en` e `de`.
+   Quem mudar um texto em português muda também nas outras duas.
+
+   Os endereços em inglês e alemão saem do título em cada língua na primeira vez e ficam guardados em
+   ferramentas/enderecos.json, para não mudarem se o título mudar.
 
    As coordenadas vêm do Nominatim (OpenStreetMap) e ficam guardadas em
    ferramentas/coordenadas.json, para não consultar de novo a cada geração. */
 
 import fs from "node:fs";
 import path from "node:path";
+import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
+import { IDIOMAS, ORDEM, tr, detalhesEm, emMinutos, hreflang } from "./idiomas.mjs";
+import { gerarInicio } from "./gerar-inicio.mjs";
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = path.join(AQUI, "..");
 const SITE = "https://munichcalendar.com";
 
-const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho",
-  "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
-const MESES_CURTOS = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
-const TIPOS = { natal: ["Mercados de Natal", "natal"], floh: ["Feiras de pulgas", "floh"], rua: ["Eventos de rua", "rua"] };
 const DIAS_SCHEMA = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
 const esc = (x) => String(x ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const idDe = (t) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-const dia = (iso) => Number(iso.slice(8, 10));
-const mes = (iso) => Number(iso.slice(5, 7)) - 1;
-const porExtenso = (iso) => `${dia(iso)} de ${MESES[mes(iso)]}`;
-const curto = (iso) => `${dia(iso)} ${MESES_CURTOS[mes(iso)]}`;
+const idDe = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const umlaute = (t) => t.replace(/[äöüÄÖÜß]/g, (c) => ({ "ä": "ae", "ö": "oe", "ü": "ue", "Ä": "Ae", "Ö": "Oe", "Ü": "Ue", "ß": "ss" })[c]);
+const resumo = (t, max) => (t.length <= max ? t : t.slice(0, max).replace(/[\s,;:]+\S*$/, "") + "…");
+// O ?v= muda quando o arquivo muda, para o navegador não misturar página nova com script antigo
+const versao = (arq) => `/${arq}?v=${crypto.createHash("sha1").update(fs.readFileSync(path.join(RAIZ, arq))).digest("hex").slice(0, 8)}`;
 
 function carregarEventos() {
   const html = fs.readFileSync(path.join(RAIZ, "index.html"), "utf8");
   const bloco = html.split("// === DADOS DOS EVENTOS: INÍCIO")[1].split("// === DADOS DOS EVENTOS: FIM")[0];
   const fn = new Function(bloco.replace(/^[^\n]*\n/, "") + "\nreturn { EVENTS, WEEKLY, UPDATED };");
-  const { EVENTS, WEEKLY } = fn();
+  const { EVENTS, WEEKLY, UPDATED } = fn();
   // Os semanais (feiras de pulgas) não têm data de início e fim: ganham semanal = true
   // e a página mostra a recorrência no lugar do período.
   const todos = EVENTS.concat((WEEKLY || []).map((e) => Object.assign({}, e, { semanal: true })));
   todos.forEach((e) => { e.id = idDe(e.t); });
-  return todos;
+  return { todos, UPDATED };
 }
 
 const lerJSON = (nome, vazio) => {
   const p = path.join(AQUI, nome);
   return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, "utf8")) : vazio;
 };
+
+/* ---- endereços em inglês e alemão ---- */
+function enderecos(eventos) {
+  const mapa = lerJSON("enderecos.json", {});
+  let novos = 0;
+  for (const ev of eventos) {
+    if (!mapa[ev.id]) { mapa[ev.id] = {}; novos++; }
+    for (const l of ["en", "de"]) {
+      if (mapa[ev.id][l]) continue;
+      const base = idDe(l === "de" ? umlaute(tr(ev, "t", l)) : tr(ev, "t", l));
+      const usado = (s) => Object.keys(mapa).some((id) => id !== ev.id && mapa[id][l] === s);
+      let s = base;
+      for (let i = 2; usado(s); i++) s = `${base}-${i}`;
+      mapa[ev.id][l] = s;
+    }
+  }
+  if (novos) fs.writeFileSync(path.join(AQUI, "enderecos.json"), JSON.stringify(mapa, null, 2) + "\n");
+  return mapa;
+}
 
 /* ---- coordenadas ---- */
 async function coordenadas(eventos) {
@@ -82,26 +112,20 @@ function mapa(lat, lon, rotulo) {
 }
 
 /* ---- horários: uma só fonte vira a tabela e o EV do script ---- */
-const emMinutos = (h) => {
-  const m = /^(\d{1,2})h(\d{2})?$/.exec(String(h).trim());
-  if (!m) throw new Error(`horário fora do formato 10h ou 10h30: ${h}`);
-  return Number(m[1]) * 60 + Number(m[2] || 0);
-};
-
 const emRelogio = (h) => {
   const m = emMinutos(h);
   return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
 };
 
 /* Nos semanais, as datas sem feira entram como exceção fechada sem virar linha da tabela. */
-function horarios(linhas, semFeira) {
+function horarios(linhas, semFeira, T) {
   if (!linhas || !linhas.length) return { tabela: "", semana: null, excecoes: {} };
   const semana = [null, null, null, null, null, null, null];
   const excecoes = {};
   (semFeira || []).forEach((iso) => { excecoes[iso] = null; });
   const tr = linhas.map((l) => {
     const faixa = l.fechado ? null : [emMinutos(l.abre), emMinutos(l.fecha)];
-    const texto = l.fechado || `${l.abre} às ${l.fecha}`;
+    const texto = l.fechado || T.faixa(l.abre, l.fecha);
     if (l.data) { excecoes[l.data] = faixa; return `      <tr data-data="${l.data}"><th>${esc(l.rotulo)}</th><td>${esc(texto)}</td></tr>`; }
     l.dias.forEach((d) => { semana[d] = faixa; });
     return `      <tr data-dia="${l.dias[0]}"><th>${esc(l.rotulo)}</th><td>${esc(texto)}</td></tr>`;
@@ -110,8 +134,8 @@ function horarios(linhas, semFeira) {
 }
 
 /* ---- eventos por perto ---- */
-function perto(ev, eventos, coords, comPagina) {
-  const a = coords[ev.id];
+function perto(ev, eventos, coords, l) {
+  const a = coords[ev.id], T = IDIOMAS[l];
   if (!a) return [];
   const hoje = new Date().toISOString().slice(0, 10);
   const R = 6371000, rad = (g) => (g * Math.PI) / 180;
@@ -129,50 +153,53 @@ function perto(ev, eventos, coords, comPagina) {
     .sort((x, y) => x.m - y.m)
     .slice(0, 4)
     .map(({ ev: o, m }) => {
-      const destino = comPagina.has(o.id) ? `/evento/${o.id}/` : `/#ev-${o.id}`;
-      const dist = m < 1000 ? `${Math.round(m / 50) * 50} m` : `${(m / 1000).toFixed(1).replace(".", ",")} km`;
-      const quando = o.s === o.e ? curto(o.s) : `${curto(o.s)} a ${curto(o.e)}`;
-      return `    <li><a href="${destino}"><strong>${esc(o.t)}</strong> <span>${esc(quando)}</span> <span class="dist">${dist}</span></a></li>`;
+      const dist = m < 1000 ? `${Math.round(m / 50) * 50} m` : `${(m / 1000).toFixed(1).replace(".", T.decimal)} km`;
+      const quando = o.s === o.e ? T.curto(o.s) : T.ate(T.curto(o.s), T.curto(o.e));
+      return `    <li><a href="${caminho(o.id, l)}"><strong>${esc(tr(o, "t", l))}</strong> <span>${esc(quando)}</span> <span class="dist">${dist}</span></a></li>`;
     });
 }
 
 /* ---- convite da newsletter: o formulário fica na própria página (o envio está em evento/pagina.js) ---- */
-const NEWSLETTER = `
+const newsletter = (T) => `
   <section class="news" id="newsletter" aria-labelledby="news-title">
     <span class="news-selo" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1.6"/><path d="M2.6 4.6 8 8.8l5.4-4.2"/></svg></span>
     <div class="news-texto">
-      <h2 id="news-title">O fim de semana em Munique no seu e-mail</h2>
-      <p>Feiras, Flohmärkte e eventos de rua, toda quinta-feira, em português.</p>
+      <h2 id="news-title">${T.newsTitulo}</h2>
+      <p>${T.newsTexto}</p>
     </div>
     <form class="news-form" id="news-form" action="https://agendamunique.agendamunique.workers.dev/" method="post">
-      <label class="so-leitor" for="news-email">Seu e-mail</label>
-      <input id="news-email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="seu@email.com">
+      <label class="so-leitor" for="news-email">${T.newsRotulo}</label>
+      <input id="news-email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="${T.newsPh}">
       <input class="hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <input type="hidden" name="lang" value="pt">
-      <button class="btn" type="submit">Quero receber</button>
+      <input type="hidden" name="lang" value="${T.cod}">
+      <button class="btn" type="submit">${T.newsBotao}</button>
     </form>
     <p class="news-msg" id="news-msg" role="status" aria-live="polite"></p>
-    <p class="news-dica">Grátis. Um e-mail por semana. Cancele quando quiser.</p>
+    <p class="news-dica">${T.newsDica}</p>
   </section>
 `;
 
 /* ---- a página ---- */
-function pagina(ev, d, coord, vizinhos) {
-  const [rotuloTipo, filtroTipo] = TIPOS[ev.type] || ["Programação", ""];
-  const ano = ev.semanal ? String(new Date().getFullYear()) : ev.s.slice(0, 4);
-  const tituloOg = ev.semanal ? ev.t : `${ev.t} ${ano}`;
-  const titulo = d.titulo || (ev.semanal
-    ? `${ev.t}: dias, horários e como chegar`
-    : `${ev.t} ${ano}: datas, horários e como chegar`);
-  const descricao = d.descricao || (ev.semanal
-    ? `${ev.t}, em português: em que dias acontece, horários, entrada e como chegar.`
-    : `${ev.t} em Munique, em português: datas, horários, entrada e como chegar.`);
-  const local = d.local || ev.place;
+const ICONE = `<svg viewBox="12 -1 88 88" aria-hidden="true"><rect x="10.6163" y="13.3935" width="79.6215" height="73" rx="22" transform="rotate(-9.68402 10.6163 13.3935)" fill="#a6d86a"/><circle cx="70.1856" cy="27.0938" r="15.5" fill="#f7d84a"/></svg>`;
+
+function pagina(ev, l, d, coord, vizinhos) {
+  const T = IDIOMAS[l];
+  const t = tr(ev, "t", l), desc = tr(ev, "d", l);
+  const rotuloTipo = T.tipos[ev.type] || T.programacao;
+  const ano = ev.semanal ? "" : ev.s.slice(0, 4);
+  const tituloOg = ano ? `${t} ${ano}` : t;
+  const titulo = d.titulo || T.titulo(t, ano);
+  const descricao = d.descricao || (l !== "pt" ? resumo(desc, 155) : ev.semanal
+    ? `${t}, em português: em que dias acontece, horários, entrada e como chegar.`
+    : `${t} em Munique, em português: datas, horários, entrada e como chegar.`);
+  const local = d.local || tr(ev, "place", l);
   const quando = ev.semanal
-    ? (d.quando || ev.when)
-    : (ev.s === ev.e ? `${porExtenso(ev.s)} de ${ano}` : `${porExtenso(ev.s)} a ${porExtenso(ev.e)} de ${ev.e.slice(0, 4)}`);
-  const h = horarios(d.horarios, d.semFeira);
-  const oQueE = (d.oQueE && d.oQueE.length ? d.oQueE : [ev.d]).map((p) => `  <p>${p}</p>`).join("\n");
+    ? (d.quando || tr(ev, "when", l))
+    : (ev.s === ev.e ? T.comAno(T.porExtenso(ev.s), ano) : T.comAno(T.ate(T.porExtenso(ev.s), T.porExtenso(ev.e)), ev.e.slice(0, 4)));
+  const h = horarios(d.horarios, d.semFeira, T);
+  // Os textos de detalhes.json podem ter <strong> e <em>; a descrição curta é texto puro
+  const oQueE = (d.oQueE && d.oQueE.length ? d.oQueE : [esc(desc)]).map((p) => `  <p>${p}</p>`).join("\n");
+  const urls = Object.fromEntries(ORDEM.map((x) => [x, SITE + caminho(ev.id, x)]));
 
   const item = (dt, dd, nota) => `    <div class="ess-item">
       <dt>${dt}</dt>
@@ -181,91 +208,107 @@ function pagina(ev, d, coord, vizinhos) {
 
   const essencial = [
     `    <div class="ess-item">
-      <dt>Hoje</dt>
+      <dt>${T.hoje}</dt>
       <dd class="hoje" id="hoje">—</dd>
     </div>`,
-    item("Quando", esc(quando), esc(d.quandoNota || (ev.semanal ? ev.note || "" : ""))),
-    item("Onde", esc(local), d.endereco ? esc(d.endereco) : ""),
-    d.transporte ? item("Como chegar", esc(d.transporte), d.transporteNota ? esc(d.transporteNota) : "") : "",
-    item("Entrada", esc(d.entrada || (ev.free ? "Gratuita" : "Confira no site oficial")), d.entradaNota ? esc(d.entradaNota) : ""),
-    ev.url ? item("Site oficial", `<a href="${esc(ev.url)}" target="_blank" rel="noopener">${esc(ev.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""))} ↗</a>`, "Confira lá antes de sair: datas e horários podem mudar") : "",
+    item(T.quando, esc(quando), esc(d.quandoNota || (ev.semanal ? tr(ev, "note", l) || "" : ""))),
+    item(T.onde, esc(local), d.endereco ? esc(d.endereco) : ""),
+    d.transporte ? item(T.chegar, esc(d.transporte), d.transporteNota ? esc(d.transporteNota) : "") : "",
+    item(T.entrada, esc(d.entrada || entradaPadrao(ev, T)), d.entradaNota ? esc(d.entradaNota) : ""),
+    ev.url ? item(T.site, `<a href="${esc(ev.url)}" target="_blank" rel="noopener">${esc(ev.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""))} ↗</a>`, T.siteNota) : "",
   ].filter(Boolean).join("\n");
 
   const selos = [
-    `<span class="selo" id="selo-estado">${esc(ev.semanal ? "Toda semana" : (ev.s === ev.e ? curto(ev.s) : `${curto(ev.s)} a ${curto(ev.e)}`))}</span>`,
-    ev.free ? '<span class="selo">Entrada gratuita</span>' : "",
-    ev.kids ? '<span class="selo">Bom com crianças</span>' : "",
+    `<span class="selo" id="selo-estado">${esc(ev.semanal ? T.todaSemana : (ev.s === ev.e ? T.curto(ev.s) : T.ate(T.curto(ev.s), T.curto(ev.e))))}</span>`,
+    ev.free ? `<span class="selo">${T.gratis}</span>` : "",
+    ev.kids ? `<span class="selo">${T.criancas}</span>` : "",
   ].filter(Boolean).join("\n    ");
 
   // O semanal não tem início e fim: vira EventSeries com a recorrência em eventSchedule.
-  const agenda = (d.horarios || []).filter((l) => l.dias && !l.fechado).map((l) => ({
+  const agenda = (d.horarios || []).filter((x) => x.dias && !x.fechado).map((x) => ({
     "@type": "Schedule",
-    byDay: l.dias.map((n) => `https://schema.org/${DIAS_SCHEMA[n]}`),
-    startTime: emRelogio(l.abre), endTime: emRelogio(l.fecha),
+    byDay: x.dias.map((n) => `https://schema.org/${DIAS_SCHEMA[n]}`),
+    startTime: emRelogio(x.abre), endTime: emRelogio(x.fecha),
     repeatFrequency: "P1W", scheduleTimezone: "Europe/Berlin",
     ...(d.semFeira && d.semFeira.length ? { exceptDate: d.semFeira } : {}),
   }));
 
   const jsonld = {
-    "@context": "https://schema.org", "@type": ev.semanal ? "EventSeries" : "Event", name: ev.t,
-    ...(ev.semanal ? (agenda.length ? { eventSchedule: agenda } : {}) : { startDate: ev.s, endDate: ev.e }),
-    eventStatus: "https://schema.org/EventScheduled",
-    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-    description: d.descricao || ev.d, image: `${SITE}/og.png`, url: `${SITE}/evento/${ev.id}/`,
-    ...(ev.free ? { isAccessibleForFree: true } : {}),
-    location: {
-      "@type": "Place", name: local,
-      ...(d.rua ? { address: { "@type": "PostalAddress", streetAddress: d.rua, postalCode: d.cep, addressLocality: "München", addressCountry: "DE" } } : {}),
-      ...(coord ? { geo: { "@type": "GeoCoordinates", latitude: coord.lat, longitude: coord.lon } } : {}),
-    },
-    ...(ev.url ? { organizer: { "@type": "Organization", name: d.organizador || ev.t, url: ev.url } } : {}),
+    "@context": "https://schema.org",
+    "@graph": [{
+      "@type": ev.semanal ? "EventSeries" : "Event", name: t,
+      ...(ev.semanal ? (agenda.length ? { eventSchedule: agenda } : {}) : { startDate: ev.s, endDate: ev.e }),
+      eventStatus: "https://schema.org/EventScheduled",
+      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+      description: d.descricao || desc, image: `${SITE}/${T.ogImg}`, url: urls[l],
+      ...(ev.free ? { isAccessibleForFree: true } : {}),
+      location: {
+        "@type": "Place", name: local,
+        address: { "@type": "PostalAddress", ...(d.rua ? { streetAddress: d.rua, postalCode: d.cep } : {}), addressLocality: "München", addressRegion: "Bayern", addressCountry: "DE" },
+        ...(coord ? { geo: { "@type": "GeoCoordinates", latitude: coord.lat, longitude: coord.lon } } : {}),
+      },
+      ...(ev.url ? { organizer: { "@type": "Organization", name: d.organizador || t, url: ev.url } } : {}),
+    }, {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Munich Calendar", item: SITE + T.inicio },
+        { "@type": "ListItem", position: 2, name: t, item: urls[l] },
+      ],
+    }],
   };
 
   const EV = {
     ...(ev.semanal
       ? { semanal: true, ...(d.calendarioAte ? { ateQuando: d.calendarioAte } : {}) }
-      : { inicio: ev.s, fim: ev.e, abre: porExtenso(ev.s) }),
+      : { inicio: ev.s, fim: ev.e, abre: T.porExtenso(ev.s) }),
     ...(coord ? { lat: coord.lat, lon: coord.lon } : {}),
     horario: h.semana, excecoes: h.excecoes,
   };
 
+  const linguas = ORDEM.map((x) => `<a href="${caminho(ev.id, x)}" data-lang="${x}" hreflang="${IDIOMAS[x].html}" lang="${IDIOMAS[x].html}"${x === l ? ' aria-current="true"' : ""}>${IDIOMAS[x].nome}</a>`).join("\n    ");
+
   return `<!doctype html>
-<html lang="pt-BR">
+<html lang="${T.html}" data-evento="${ev.id}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(titulo)}</title>
 <meta name="description" content="${esc(descricao)}">
-<link rel="canonical" href="${SITE}/evento/${ev.id}/">
+<link rel="canonical" href="${urls[l]}">
+${hreflang(urls)}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="article">
+<meta property="og:locale" content="${T.og}">
 <meta property="og:site_name" content="Munich Calendar">
 <meta property="og:title" content="${esc(tituloOg)}">
 <meta property="og:description" content="${esc(descricao)}">
-<meta property="og:url" content="${SITE}/evento/${ev.id}/">
-<meta property="og:image" content="${SITE}/og.png?v=3">
+<meta property="og:url" content="${urls[l]}">
+<meta property="og:image" content="${SITE}/${T.ogImg}?v=3">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#a5d86a">
 <meta name="apple-itunes-app" content="app-id=6834726647">
 <style>:root{color-scheme:light}body{margin:0}[hidden]{display:none!important}</style>
-<link rel="stylesheet" href="/evento/estilo.css">
+<link rel="stylesheet" href="${ESTILO}">
 </head>
 <body>
 
 <div class="top">
-  <a class="logo" href="/pt/" aria-label="Munich Calendar, início">
-    <svg viewBox="12 -1 88 88" aria-hidden="true"><rect x="10.6163" y="13.3935" width="79.6215" height="73" rx="22" transform="rotate(-9.68402 10.6163 13.3935)" fill="#a6d86a"/><circle cx="70.1856" cy="27.0938" r="15.5" fill="#f7d84a"/></svg>
+  <a class="logo" href="${T.inicio}" aria-label="${T.inicioAria}">
+    ${ICONE}
     Munich Calendar
   </a>
-  <a class="voltar" href="/pt/">← Toda a programação</a>
+  <a class="voltar" href="${T.inicio}">← ${T.voltar}</a>
 </div>
 
 <main class="wrap">
-  <p class="trilha"><a href="/pt/">Munich Calendar</a> › <a href="/?lang=pt&tipo=${filtroTipo}">${rotuloTipo}</a> › ${esc(ev.t)}</p>
+  <nav class="linguas" aria-label="${T.idioma}">
+    ${linguas}
+  </nav>
+  <p class="trilha"><a href="${T.inicio}">Munich Calendar</a> › <a href="${T.inicio}?tipo=${ev.type}">${rotuloTipo}</a> › ${esc(t)}</p>
 
-  <h1>${esc(ev.t)}</h1>
+  <h1>${esc(t)}</h1>
   <div class="selos">
     ${selos}
   </div>
@@ -274,33 +317,33 @@ function pagina(ev, d, coord, vizinhos) {
 ${essencial}
   </dl>
 
-  <h2>O que é</h2>
+  <h2>${T.oQueE}</h2>
 ${oQueE}
 ${d.criancas && d.criancas.length ? `
-  <h2>Com crianças</h2>
+  <h2>${T.comCriancas}</h2>
 ${d.criancas.map((p) => `  <p>${p}</p>`).join("\n")}
 ` : ""}${h.tabela ? `
-  <h2>Horários</h2>
+  <h2>${T.horarios}</h2>
   <table class="horarios" id="tabela-horarios">
     <tbody>
 ${h.tabela}
     </tbody>
   </table>
-  <p class="nota">${esc(d.horariosNota || "Os horários são os publicados pelo organizador e podem mudar.")}</p>
+  <p class="nota">${esc(d.horariosNota || T.horariosNota)}</p>
 ` : ""}${coord ? `
-  <h2>Como chegar</h2>
-${mapa(coord.lat, coord.lon, `${ev.t} fica em ${local}, em Munique`)}
+  <h2>${T.chegar}</h2>
+${mapa(coord.lat, coord.lon, T.mapaAria(t, local))}
   <div class="acoes">
     <button class="btn principal" type="button" id="btn-rota">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
-      Como chegar daqui
+      ${T.rota}
     </button>
-    <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(ev.q)}" target="_blank" rel="noopener">Abrir no mapa ↗</a>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(ev.q)}" target="_blank" rel="noopener">${T.abrirMapa} ↗</a>
   </div>
-  <p class="aviso-local" id="aviso-local">Ao tocar, o navegador pede a sua localização e abre o trajeto de transporte público. Se preferir não dar, abrimos o mapa só com o destino.</p>
-` : ""}${NEWSLETTER}${vizinhos.length ? `
-  <h2>Outros eventos por perto</h2>
-  <p class="nota nota-perto">Distâncias a pé a partir de ${esc(local)}, não da sua localização.</p>
+  <p class="aviso-local" id="aviso-local">${T.avisoLocal}</p>
+` : ""}${newsletter(T)}${vizinhos.length ? `
+  <h2>${T.perto}</h2>
+  <p class="nota nota-perto">${esc(T.pertoNota(local))}</p>
   <ul class="perto">
 ${vizinhos.join("\n")}
   </ul>
@@ -309,30 +352,42 @@ ${vizinhos.join("\n")}
 
 <footer class="foot">
   <div class="foot-in">
-    <p>O Munich Calendar é um agregador de eventos de Munique. Todas as informações vêm dos sites dos próprios eventos, por isso confira${ev.url ? ` no <a href="${esc(ev.url)}" target="_blank" rel="noopener">site oficial</a>` : " no site oficial"} as datas, os locais e os valores antes de sair.</p>
-    <p><a href="/pt/">Ver toda a programação</a></p>
+    <p>${T.rodape(ev.url ? `<a href="${esc(ev.url)}" target="_blank" rel="noopener">${T.siteOficial}</a>` : T.siteOficial)}</p>
+    <p><a href="${T.inicio}">${T.verTudo}</a></p>
   </div>
 </footer>
 
 <script type="application/ld+json">
-${JSON.stringify(jsonld, null, 2)}
+${JSON.stringify(jsonld, null, 2).replace(/</g, "\\u003c")}
 </script>
 
 <script>var EV = ${JSON.stringify(EV)};</script>
-<script src="/evento/pagina.js"></script>
+<script src="${SCRIPT}"></script>
 </body>
 </html>
 `;
 }
 
+const entradaPadrao = (ev, T) => {
+  const v = ev.free ? "Gratuita" : "Confira no site oficial";
+  return T.entradas ? T.entradas[v] : v;
+};
+
 /* ---- main ---- */
-const eventos = carregarEventos();
+const { todos: eventos, UPDATED } = carregarEventos();
 const detalhes = lerJSON("detalhes.json", {});
+const semTraducao = () => eventos.flatMap((e) => ["en", "de"].flatMap((l) => {
+  const faltam = detalhes[e.id] ? detalhesEm(detalhes[e.id], l).faltam : [];
+  if (!e[l] || !e[l].d) faltam.unshift("d (no index.html)");
+  return faltam.length ? [`  ${e.id} em ${l}: ${faltam.join(", ")}`] : [];
+}));
 
 if (process.argv.includes("--listar")) {
   const faltam = eventos.filter((e) => !detalhes[e.id]);
   console.log(`${eventos.length} eventos, ${eventos.length - faltam.length} com texto próprio.`);
   faltam.forEach((e) => console.log(`  falta: ${e.id}  (${e.t})`));
+  const st = semTraducao();
+  console.log(st.length ? "Sem tradução:\n" + st.join("\n") : "Todos os textos têm versão em inglês e alemão.");
   process.exit(0);
 }
 
@@ -345,28 +400,34 @@ eventos.forEach((e) => {
 
 console.log("Coordenadas:");
 const coords = Object.assign({}, await coordenadas(eventos.filter((e) => !manuais[e.id])), manuais);
-const comPagina = new Set(eventos.map((e) => e.id));
+const ENDERECOS = enderecos(eventos);
+const ESTILO = versao("evento/estilo.css"), SCRIPT = versao("evento/pagina.js");
+function caminho(id, l) { return IDIOMAS[l].evento + (l === "pt" ? id : ENDERECOS[id][l]) + "/"; }
 
 let n = 0;
-for (const ev of eventos) {
-  const d = detalhes[ev.id] || {};
-  const coord = d.lat ? { lat: d.lat, lon: d.lon } : coords[ev.id];
-  const destino = path.join(RAIZ, "evento", ev.id);
+for (const ev of eventos) for (const l of ORDEM) {
+  const destino = path.join(RAIZ, caminho(ev.id, l));
   fs.mkdirSync(destino, { recursive: true });
-  fs.writeFileSync(path.join(destino, "index.html"), pagina(ev, d, coord, perto(ev, eventos, coords, comPagina)));
+  fs.writeFileSync(path.join(destino, "index.html"), pagina(ev, l, detalhesEm(detalhes[ev.id], l).d, coords[ev.id], perto(ev, eventos, coords, l)));
   n++;
 }
 
+gerarInicio({ RAIZ, SITE, enderecos: Object.fromEntries(eventos.map((e) => [e.id, ENDERECOS[e.id]])) });
+
+/* Cada endereço do sitemap diz quais são as versões nas outras línguas */
+const noSitemap = (urls, lastmod) => ORDEM.map((l) => `  <url><loc>${urls[l]}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ""}
+${[...ORDEM.map((x) => [IDIOMAS[x].html, urls[x]]), ["x-default", urls.en]].map(([h, u]) => `    <xhtml:link rel="alternate" hreflang="${h}" href="${u}"/>`).join("\n")}
+  </url>`).join("\n");
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>${SITE}/</loc></url>
-  <url><loc>${SITE}/pt/</loc></url>
-  <url><loc>${SITE}/de/</loc></url>
-${eventos.map((e) => `  <url><loc>${SITE}/evento/${e.id}/</loc></url>`).join("\n")}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${noSitemap(Object.fromEntries(ORDEM.map((l) => [l, SITE + IDIOMAS[l].inicio])), UPDATED)}
+${eventos.map((e) => noSitemap(Object.fromEntries(ORDEM.map((l) => [l, SITE + caminho(e.id, l)])))).join("\n")}
 </urlset>
 `;
 fs.writeFileSync(path.join(RAIZ, "sitemap.xml"), sitemap);
-console.log(`\n${n} páginas geradas e sitemap.xml atualizado.`);
+console.log(`\n${n} páginas geradas (${eventos.length} eventos em ${ORDEM.length} línguas), páginas iniciais e sitemap.xml atualizados.`);
+const st = semTraducao();
+if (st.length) console.log("ATENÇÃO, textos sem tradução (ficam fora da página nessa língua):\n" + st.join("\n"));
 
 // Os dados do aplicativo saem da mesma programação: gera app/dados.json junto.
 await import("./gerar-app.mjs");

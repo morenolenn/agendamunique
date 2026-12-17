@@ -58,7 +58,47 @@
         "fechado": "Fechado (Totensonntag)"
       }
     ],
-    "horariosNota": "Os horários são os publicados pelo organizador. Em dias de muita chuva ou vento forte algumas barracas fecham antes."
+    "horariosNota": "Os horários são os publicados pelo organizador. Em dias de muita chuva ou vento forte algumas barracas fecham antes.",
+    "en": {
+      "titulo": "Marienplatz Christmas market 2026: opening hours and tips",
+      "descricao": "Munich's main Christkindlmarkt on Marienplatz: dates, opening hours for each day, free entry, what there is for children and how to get there.",
+      "local": "Marienplatz and the pedestrian zone",
+      "transporte": "U3/U6 and S1 to S8, Marienplatz station",
+      "transporteNota": "The exit takes you straight onto the square",
+      "entradaNota": "You pay for food and drink, and Glühwein mugs usually carry a deposit that you get back when you return them",
+      "quandoNota": "Closed on 22 November",
+      "oQueE": [
+        "This is Munich's main Christmas market and the oldest in the city: it has been held on Marienplatz, in front of the New Town Hall, since the 14th century. If you only have time for one, make it this one. It is also the busiest, especially after 5pm at weekends and when people finish work.",
+        "The giant Christmas tree stands in the middle of the square, and the stalls spread out from there into the pedestrian zone towards Karlsplatz. Expect crafts, wooden decorations, sweets, roast chestnuts, sausages and Glühwein, the spiced mulled wine. For children, ask for a <em>Kinderpunsch</em>: it is the alcohol-free version, and every stall has it.",
+        "From Friday to Sunday it is hard to get through with a pushchair after 5pm. With small children, come in the morning or early afternoon, when there is room to move and the stalls are still fully stocked."
+      ],
+      "criancas": [
+        "By St. Peter's church, next to the square, you'll find the <strong>Kripperlmarkt</strong>, the nativity market, with handmade wooden figures. It is worth a stop even if you don't buy anything.",
+        "The <strong>Himmelswerkstatt</strong> is a free workshop for children aged 6 to 12, with Christmas activities. It is right on the square and needs no booking, but there are queues at weekends.",
+        "From Sunday to Thursday at 5:15pm there is live music from the Town Hall balcony. It lasts about 20 minutes and is the best time to be on the square with children."
+      ],
+      "horariosNota": "These are the hours published by the organiser. In heavy rain or strong wind some stalls close earlier."
+    },
+    "de": {
+      "titulo": "Christkindlmarkt am Marienplatz 2026: Öffnungszeiten und Tipps",
+      "descricao": "Münchens größter Christkindlmarkt am Marienplatz: Termine, Öffnungszeiten für jeden Tag, Eintritt, Angebote für Kinder und Anfahrt.",
+      "local": "Marienplatz und Fußgängerzone",
+      "transporte": "U3/U6 und S1 bis S8, Haltestelle Marienplatz",
+      "transporteNota": "Der Ausgang führt direkt auf den Platz",
+      "entradaNota": "Essen und Getränke kosten extra, auf die Glühweintassen gibt es meist Pfand",
+      "quandoNota": "Am 22. November geschlossen",
+      "oQueE": [
+        "Das ist der wichtigste Weihnachtsmarkt in München und der älteste der Stadt: Seit dem 14. Jahrhundert findet er am Marienplatz statt, direkt vor dem Neuen Rathaus. Wenn du nur Zeit für einen hast, nimm diesen. Er ist auch der vollste, vor allem am Wochenende nach 17 Uhr und wenn die Leute Feierabend haben.",
+        "Der riesige Christbaum steht mitten auf dem Platz, und die Buden ziehen sich von dort in die Fußgängerzone Richtung Karlsplatz. Es gibt Kunsthandwerk, Holzschmuck, Süßes, heiße Maroni, Würstl und Glühwein. Für Kinder bestellst du <em>Kinderpunsch</em>, die Variante ohne Alkohol, die jeder Stand hat.",
+        "Von Freitag bis Sonntag kommst du nach 17 Uhr mit dem Kinderwagen kaum noch durch. Mit kleinen Kindern gehst du besser am Vormittag oder am frühen Nachmittag, dann ist Platz und an den Ständen gibt es noch alles."
+      ],
+      "criancas": [
+        "Bei der Kirche St. Peter gleich neben dem Platz findest du den <strong>Kripperlmarkt</strong> mit handgemachten Holzfiguren. Der Abstecher lohnt sich auch, wenn du nichts kaufst.",
+        "Die <strong>Himmelswerkstatt</strong> ist eine kostenlose Weihnachtswerkstatt für Kinder von 6 bis 12 Jahren. Sie ist direkt am Platz und braucht keine Anmeldung, am Wochenende gibt es aber Schlangen.",
+        "Von Sonntag bis Donnerstag gibt es um 17:15 Uhr Livemusik vom Rathausbalkon. Sie dauert rund 20 Minuten und ist der schönste Moment, um mit Kindern auf dem Platz zu sein."
+      ],
+      "horariosNota": "Das sind die Öffnungszeiten des Veranstalters. Bei starkem Regen oder Wind schließen manche Stände früher."
+    }
   },
   "tollwood-winterfestival": {
     "titulo": "Tollwood de inverno 2026: horários, entrada e como chegar",
@@ -124,7 +164,45 @@
         "fecha": "22h"
       }
     ],
-    "horariosNota": "Os horários são os do Markt der Ideen. Os espetáculos com ingresso têm horário próprio, no site do festival."
+    "horariosNota": "Os horários são os do Markt der Ideen. Os espetáculos com ingresso têm horário próprio, no site do festival.",
+    "en": {
+      "titulo": "Tollwood Winter Festival 2026: opening hours and free entry",
+      "descricao": "Tollwood Winterfestival on Munich's Theresienwiese: opening hours for each day, the Markt der Ideen, children's programme and how to get there by U-Bahn.",
+      "transporte": "U4/U5, Theresienwiese station",
+      "transporteNota": "You can also take the U3/U6 to Goetheplatz, a short walk away",
+      "entradaNota": "Getting into the grounds and the market costs nothing. Around 90% of the 416 events on the programme are free; you need a ticket for the shows in the Grand Chapiteau",
+      "quandoNota": "After the 23rd the festival only returns on 31 December, for the New Year's Eve party",
+      "oQueE": [
+        "This is Munich's biggest winter event and the one least like the other markets. It takes place on the Theresienwiese, the same grounds as the Oktoberfest, and almost everything is inside huge tents. At its heart is the <strong>Markt der Ideen</strong>, with around 200 stalls selling international crafts, clothes, jewellery, home accessories and gifts, much of it fair trade.",
+        "All the food is certified organic, served at more than 50 stalls, from snacks to hot dishes from several countries. It is the place in the city with the widest choice for families with dietary needs, including vegetarian and vegan food, which can be hard to find at the traditional markets.",
+        "Because it is under cover, it is the only one that really works on a rainy or bitterly cold day, and for that very reason it fills up when the weather is bad. The tents also host about 70 gigs in the Hexenkessel, all with free entry, so you can spend the afternoon here and stay into the evening without buying a ticket."
+      ],
+      "criancas": [
+        "There is a dedicated children's programme every day. On the <strong>Performanceplatz</strong>, three small travelling stages show puppet theatre, object art and short plays. Some sessions have limited places and need booking, which is free.",
+        "In the <strong>Cube</strong>, also free, there are acrobatics, music and a fire show throughout the day. It keeps small children entertained without you having to buy anything.",
+        "For older children and teenagers, the three Grand Chapiteau productions are real contemporary circus, with tickets: <em>Ten Thousand Hours</em> from 25 to 29 November, <em>Triptych</em> from 2 to 9 December and <em>Mad in Finland</em> from 12 to 20 December."
+      ],
+      "horariosNota": "These are the hours of the Markt der Ideen. Ticketed shows have their own times, listed on the festival website."
+    },
+    "de": {
+      "titulo": "Tollwood Winterfestival 2026: Öffnungszeiten, Eintritt, Anfahrt",
+      "descricao": "Das Tollwood Winterfestival auf der Theresienwiese: Öffnungszeiten für jeden Tag, Markt der Ideen, Kinderprogramm und Anfahrt mit der U-Bahn.",
+      "transporte": "U4/U5, Haltestelle Theresienwiese",
+      "transporteNota": "Auch mit der U3/U6 bis Goetheplatz, von dort ist es ein kurzer Fußweg",
+      "entradaNota": "Gelände und Markt kosten nichts. Rund 90 Prozent der 416 Veranstaltungen im Programm sind gratis, für die Shows im Grand Chapiteau brauchst du ein Ticket",
+      "quandoNota": "Nach dem 23. öffnet das Festival erst wieder am 31. Dezember zur Silvesterparty",
+      "oQueE": [
+        "Das größte Winterfest in München hat mit den anderen Märkten am wenigsten gemeinsam. Es findet auf der Theresienwiese statt, wo auch das Oktoberfest ist, und fast alles spielt sich in riesigen Zelten ab. Das Herzstück ist der <strong>Markt der Ideen</strong> mit rund 200 Ständen: internationales Kunsthandwerk, Kleidung, Schmuck, Deko und Geschenke, vieles davon aus fairem Handel.",
+        "Das Essen ist durchgehend biozertifiziert, an mehr als 50 Ständen, vom Snack bis zum warmen Gericht aus vielen Ländern. Nirgends in der Stadt haben Familien mit besonderen Essgewohnheiten mehr Auswahl, auch vegetarisch und vegan, was auf den traditionellen Märkten oft schwierig ist.",
+        "Weil alles überdacht ist, ist das Tollwood der einzige Markt, der auch bei Regen oder klirrender Kälte gut funktioniert, und genau deshalb wird es bei schlechtem Wetter voll. Im Hexenkessel gibt es außerdem rund 70 Konzerte bei freiem Eintritt. Du kannst also am Nachmittag kommen und bis in den Abend bleiben, ohne ein Ticket zu kaufen."
+      ],
+      "criancas": [
+        "Jeden Tag gibt es ein eigenes Kinderprogramm. Auf dem <strong>Performanceplatz</strong> zeigen drei kleine Wanderbühnen Puppentheater, Objektkunst und kurze Stücke. Manche Vorstellungen haben begrenzte Plätze und brauchen eine Reservierung, die kostenlos ist.",
+        "Im <strong>Cube</strong>, ebenfalls gratis, gibt es über den Tag verteilt Akrobatik, Musik und eine Feuershow. Das fesselt auch kleine Kinder, ohne dass du etwas kaufen musst.",
+        "Für größere Kinder und Jugendliche läuft im Grand Chapiteau zeitgenössischer Zirkus mit Ticket: <em>Ten Thousand Hours</em> vom 25. bis 29. November, <em>Triptych</em> vom 2. bis 9. Dezember und <em>Mad in Finland</em> vom 12. bis 20. Dezember."
+      ],
+      "horariosNota": "Das sind die Öffnungszeiten des Markts der Ideen. Die Shows mit Ticket haben eigene Zeiten, sie stehen auf der Website des Festivals."
+    }
   },
   "mercado-de-natal-da-torre-chinesa": {
     "titulo": "Mercado de Natal da Torre Chinesa 2026: horários e o que tem",
@@ -192,7 +270,41 @@
         "fecha": "20h30"
       }
     ],
-    "horariosNota": "No dia 22 de novembro, o Totensonntag, o calendário do mercado marca dia de silêncio, sem programação musical."
+    "horariosNota": "No dia 22 de novembro, o Totensonntag, o calendário do mercado marca dia de silêncio, sem programação musical.",
+    "en": {
+      "titulo": "Chinese Tower Christmas market 2026: opening hours and tips",
+      "descricao": "The Christmas market at the Chinese Tower in Munich's English Garden: days and opening hours, Bavarian curling, vintage carousel and tips for children.",
+      "entradaNota": "Bavarian curling, the carousel, the mini train and the carriage rides cost extra",
+      "quandoNota": "Wednesday to Sunday only, plus 21, 22 and 23 December",
+      "oQueE": [
+        "It sits in the middle of the English Garden, around the wooden pagoda that gives the place its name, the same spot as the famous summer beer garden. It is the city's prettiest market at dusk, when the lights come on between the trees, and the only one you reach by walking through a park instead of a busy street.",
+        "The stalls are wooden huts with crafts and art, and the kitchens use meat from regional producers and vegetables from around Munich. There is Ochsensemmel (the Ochsenbraterei's ox roll, which also comes in a vegan version), Käsespätzle, Schupfnudeln with sauerkraut, flame-grilled salmon, crêpes, waffles and roast chestnuts.",
+        "To drink there is homemade white and red Glühwein and Eierpunsch and, without alcohol, blood orange punch and <em>Engelstrunk</em>, a good choice for children instead of hunting for a soft drink."
+      ],
+      "criancas": [
+        "There is a <strong>vintage children's carousel</strong> and a <strong>mini train</strong>, the two attractions that keep small children busy longest. You pay on the spot.",
+        "The <strong>Eisstock lanes</strong>, Bavaria's version of bowling on ice, are booked online in time slots (happy hour, 2pm to 5pm and 5pm to 8pm). There are two lanes side by side, with up to 10 people on each, which works well for a birthday party or a group of families.",
+        "<strong>St Nicholas</strong> appears on 5 and 6 December from midday. There is music almost every day: brass players on the tower at weekends from 4pm to 7pm, choirs, alphorn players and, on 27 November and 18 December, the Brucker Perchten, the scary figures of the Alpine winter, which can frighten small children."
+      ],
+      "horariosNota": "The market's calendar marks 22 November, Totensonntag, as a quiet day with no music."
+    },
+    "de": {
+      "titulo": "Weihnachtsmarkt am Chinesischen Turm 2026: Öffnungszeiten",
+      "descricao": "Der Weihnachtsmarkt am Chinesischen Turm im Englischen Garten: Tage und Öffnungszeiten, Eisstockschießen, altes Karussell und Tipps mit Kindern.",
+      "entradaNota": "Eisstockbahnen, Karussell, Bimmelbahn und Kutschfahrten kosten extra",
+      "quandoNota": "Nur Mittwoch bis Sonntag, dazu am 21., 22. und 23. Dezember",
+      "oQueE": [
+        "Der Markt liegt mitten im Englischen Garten rund um die hölzerne Pagode, die ihm den Namen gibt, also dort, wo im Sommer der berühmte Biergarten ist. In der Dämmerung, wenn zwischen den Bäumen die Lichter angehen, ist er der schönste der Stadt, und der einzige, zu dem du durch einen Park gehst statt durch eine belebte Straße.",
+        "In den Holzbuden gibt es Kunsthandwerk und Kunst. Gekocht wird mit Fleisch aus der Region und Gemüse aus dem Münchner Umland: Ochsensemmel (von der Ochsenbraterei, auch vegan), Käsespätzle, Schupfnudeln mit Kraut, Flammlachs, Crêpes, Waffeln und heiße Maroni.",
+        "Zu trinken gibt es hausgemachten weißen und roten Glühwein und Eierpunsch, ohne Alkohol dazu Blutorangenpunsch und <em>Engelstrunk</em>, eine gute Wahl für Kinder statt Limo."
+      ],
+      "criancas": [
+        "Ein <strong>altes Kinderkarussell</strong> und eine <strong>Bimmelbahn</strong> halten die Kleinen am längsten bei Laune. Bezahlt wird vor Ort.",
+        "Die <strong>Eisstockbahnen</strong> reservierst du online in Zeitblöcken (Happy Hour, 14 bis 17 Uhr und 17 bis 20 Uhr). Es gibt zwei Bahnen nebeneinander für jeweils bis zu 10 Personen, das passt gut für Kindergeburtstage oder mehrere Familien.",
+        "Der <strong>Nikolaus</strong> kommt am 5. und 6. Dezember ab Mittag. Musik gibt es fast jeden Tag: Turmbläser am Wochenende von 16 bis 19 Uhr, Chöre, Alphornbläser und am 27. November und 18. Dezember die Brucker Perchten, die kleinen Kindern Angst machen können."
+      ],
+      "horariosNota": "Am 22. November, dem Totensonntag, ist laut Kalender des Markts ein stiller Tag ohne Musikprogramm."
+    }
   },
   "mercado-de-natal-do-viktualienmarkt": {
     "titulo": "Winterzauber no Viktualienmarkt 2026: horários e o que tem",
@@ -237,7 +349,45 @@
         "fechado": "Fechado"
       }
     ],
-    "horariosNota": "Aos domingos e feriados o mercado não funciona. O organizador anuncia duas noites longas, até 22h30, em 28 de novembro e 13 de dezembro."
+    "horariosNota": "Aos domingos e feriados o mercado não funciona. O organizador anuncia duas noites longas, até 22h30, em 28 de novembro e 13 de dezembro.",
+    "en": {
+      "titulo": "Winterzauber at Viktualienmarkt 2026: opening hours and tips",
+      "descricao": "Winterzauber at Munich's Viktualienmarkt: opening hours, what the stalls sell in winter, the nativity scene and the visit from St Nicholas.",
+      "transporte": "U3/U6 and S1 to S8, Marienplatz station",
+      "transporteNota": "It is one block from Marienplatz on foot",
+      "entradaNota": "It is the usual open-air market, with stallholders adding winter specialities",
+      "quandoNota": "Closed on Sundays and public holidays",
+      "oQueE": [
+        "Winterzauber isn't a market built from scratch: it is the Viktualienmarkt itself, Munich's permanent food market, which gets its winter lights while 29 stallholders extend what they sell. That is why it feels different from the others. This is where locals do their shopping, not a set put up for December.",
+        "Seasonal treats include Glüh-Aperol, game snacks, several kinds of lángos and fresh galettes, as well as Glühwein. There are also products and gifts you won't find at the usual Christmas markets, such as boiled wool clothing.",
+        "The square is missing its landmark this season: the maypole was taken down in September 2026 and the new one goes up only on 9 May 2027. If you are coming for the classic photo with the blue and white pole, it isn't there."
+      ],
+      "criancas": [
+        "In the beer garden there is a <strong>special nativity scene</strong> which, instead of Bethlehem, shows the bustle of the Viktualienmarkt itself. It is small, and spotting the figures with children is easy.",
+        "<strong>St Nicholas</strong> visits on 4 December, from 4pm to 6pm, in the beer garden.",
+        "As it is a real market rather than a corridor of stalls, it is the calmest place in the centre to walk around with a pushchair in the morning. After 5pm, when people finish work, it fills up."
+      ],
+      "horariosNota": "The market is closed on Sundays and public holidays. The organiser has announced two late nights, until 10:30pm, on 28 November and 13 December."
+    },
+    "de": {
+      "titulo": "Winterzauber am Viktualienmarkt 2026: Öffnungszeiten",
+      "descricao": "Der Winterzauber am Viktualienmarkt: Öffnungszeiten, was die Stände im Winter verkaufen, die besondere Krippe und der Besuch vom Nikolaus.",
+      "transporte": "U3/U6 und S1 bis S8, Haltestelle Marienplatz",
+      "transporteNota": "Vom Marienplatz ist es nur ein paar Schritte",
+      "entradaNota": "Es ist der gewohnte Markt, an den Ständen gibt es zusätzlich Winterliches",
+      "quandoNota": "An Sonn- und Feiertagen geschlossen",
+      "oQueE": [
+        "Der Winterzauber ist kein eigens aufgebauter Markt, sondern der Viktualienmarkt selbst, der im Winter Lichter bekommt und auf dem 29 Standlleute ihr Angebot erweitern. Darum wirkt er anders als die anderen: Hier kaufen die Münchner ein, das ist keine Kulisse für den Dezember.",
+        "Zur Saison gibt es Glüh-Aperol, Wildspezialitäten, Langos in verschiedenen Varianten, frische Galettes und natürlich Glühwein. Dazu kommen Waren und Geschenke, die du auf anderen Weihnachtsmärkten kaum findest, zum Beispiel Kleidung aus Walkwolle.",
+        "In dieser Saison fehlt das Wahrzeichen des Platzes: Der Maibaum wurde im September 2026 abgebaut, der neue wird erst am 9. Mai 2027 aufgestellt. Für das klassische Foto mit dem weiß-blauen Baum kommst du also zu früh."
+      ],
+      "criancas": [
+        "Im Biergarten steht eine <strong>besondere Krippe</strong>, die statt Bethlehem das Treiben auf dem Viktualienmarkt zeigt. Sie ist klein, und mit Kindern lassen sich die Figuren leicht entdecken.",
+        "Der <strong>Nikolaus</strong> kommt am 4. Dezember von 16 bis 18 Uhr in den Biergarten.",
+        "Weil das ein echter Markt ist und keine Budengasse, kommst du hier am Vormittag mit dem Kinderwagen so entspannt durch wie sonst nirgends in der Innenstadt. Nach 17 Uhr, zum Feierabend, wird es voll."
+      ],
+      "horariosNota": "An Sonn- und Feiertagen ist der Markt geschlossen. Der Veranstalter kündigt zwei lange Abende bis 22:30 Uhr an, am 28. November und am 13. Dezember."
+    }
   },
   "weihnachtsdorf-na-residenz": {
     "titulo": "Weihnachtsdorf na Residenz 2026: horários, Märchenwald e como chegar",
@@ -287,7 +437,47 @@
         "fecha": "20h"
       }
     ],
-    "horariosNota": "Os horários são os publicados pelo organizador."
+    "horariosNota": "Os horários são os publicados pelo organizador.",
+    "en": {
+      "titulo": "Residenz Christmas village 2026: opening hours, fairy-tale forest",
+      "descricao": "The Christmas village in the Kaiserhof of Munich's Residenz: opening hours, free fairy-tale forest, puppet theatre, face painting and St Nicholas.",
+      "local": "Kaiserhof of the Residenz",
+      "transporte": "Odeonsplatz station (U3, U4, U5 and U6)",
+      "transporteNota": "The way into the courtyard is from Residenzstraße",
+      "entradaNota": "The fairy-tale forest, the puppet theatre and the face painting are free too",
+      "quandoNota": "Closed on 22 November",
+      "oQueE": [
+        "It takes place inside the Kaiserhof, one of the inner courtyards of the Residenz, the former palace of the kings of Bavaria. Because the courtyard is enclosed, the wind stays out and so does the city noise. It is much calmer than the markets on the squares, even though more than 100,000 people visit each season.",
+        "There are more than 50 craft stalls, notably with handmade nativity scenes and wooden figures in the traditional Bavarian style. The village makes its own Eierpunsch and serves several kinds of Glühwein at what the organiser calls affordable prices, in practice cheaper than on Marienplatz.",
+        "It is in its 19th year and raises money at the market for the foundation of Munich's children's home hospice service (Ambulantes Kinderhospiz)."
+      ],
+      "criancas": [
+        "The <strong>Märchenwald</strong>, the fairy-tale forest, is free: the scenes come to life when a child presses the button. It is the best attraction for small children at any of the markets in the centre, and there is no queue like the one on Marienplatz.",
+        "The <strong>Kasperletheater</strong> puppet shows are free, from 3pm to 4pm on 23 and 30 November and 8 and 14 December. <strong>Face painting</strong>, also free, runs from 4pm to 6pm on 24 November and 1, 9 and 15 December.",
+        "<strong>St Nicholas</strong> comes twice, on 6 and 7 December, from 5pm each time, and brings presents while they last, so it pays to arrive before 5pm."
+      ],
+      "horariosNota": "These are the hours published by the organiser."
+    },
+    "de": {
+      "titulo": "Weihnachtsdorf in der Residenz 2026: Öffnungszeiten, Märchenwald",
+      "descricao": "Das Weihnachtsdorf im Kaiserhof der Residenz: Öffnungszeiten, kostenloser Märchenwald, Kasperletheater, Kinderschminken und Besuch vom Nikolaus.",
+      "local": "Kaiserhof der Residenz",
+      "transporte": "Haltestelle Odeonsplatz (U3, U4, U5 und U6)",
+      "transporteNota": "In den Hof kommst du über die Residenzstraße",
+      "entradaNota": "Auch Märchenwald, Kasperletheater und Kinderschminken sind kostenlos",
+      "quandoNota": "Am 22. November geschlossen",
+      "oQueE": [
+        "Das Weihnachtsdorf steht im Kaiserhof, einem der Innenhöfe der Residenz, dem früheren Palast der bayerischen Könige. Weil der Hof geschlossen ist, bleiben Wind und Stadtlärm draußen. Hier geht es viel ruhiger zu als auf den Märkten an den Plätzen, obwohl pro Saison mehr als 100.000 Leute kommen.",
+        "An mehr als 50 Ständen gibt es Kunsthandwerk, vor allem Krippen und handgemachte Holzfiguren im traditionellen bayerischen Stil. Der Eierpunsch ist hausgemacht, dazu gibt es verschiedene Glühweine zu Preisen, die der Veranstalter volkstümlich nennt. In der Praxis sind sie günstiger als am Marienplatz.",
+        "Das Dorf gibt es im 19. Jahr. Auf dem Markt wird für die Stiftung Ambulantes Kinderhospiz München gesammelt."
+      ],
+      "criancas": [
+        "Der <strong>Märchenwald</strong> ist kostenlos: Die Szenen bewegen sich, wenn dein Kind auf den Knopf drückt. Für kleine Kinder ist das die schönste Attraktion auf den Märkten in der Innenstadt, und eine Schlange wie am Marienplatz gibt es nicht.",
+        "Das <strong>Kasperletheater</strong> spielt kostenlos von 15 bis 16 Uhr am 23. und 30. November sowie am 8. und 14. Dezember. Das <strong>Kinderschminken</strong>, ebenfalls gratis, ist von 16 bis 18 Uhr am 24. November und am 1., 9. und 15. Dezember.",
+        "Der <strong>Nikolaus</strong> kommt zweimal, am 6. und 7. Dezember, jeweils ab 17 Uhr, und bringt Geschenke mit, solange der Vorrat reicht. Sei also am besten schon vor 17 Uhr da."
+      ],
+      "horariosNota": "Das sind die Öffnungszeiten des Veranstalters."
+    }
   },
   "mercado-de-natal-medieval": {
     "titulo": "Mercado de Natal Medieval de Munique 2026: horários e o que tem",
@@ -329,7 +519,41 @@
         "fechado": "Fechado (Totensonntag)"
       }
     ],
-    "horariosNota": "Os horários são os publicados pelo organizador."
+    "horariosNota": "Os horários são os publicados pelo organizador.",
+    "en": {
+      "titulo": "Munich medieval Christmas market 2026: opening hours and tips",
+      "descricao": "The medieval Christmas market on Munich's Wittelsbacherplatz: opening hours, crafts, history and what to expect with children.",
+      "entradaNota": "The mugs are copies of historical pieces and usually carry a deposit, refunded when you return them",
+      "quandoNota": "Closed on 22 November",
+      "oQueE": [
+        "It has been held since 2005 on Wittelsbacherplatz, a square enclosed by grand townhouses in Maxvorstadt, and it is Munich's most atmospheric themed Christmas market: the stalls, the costumes and even the cups recreate a medieval fair, with craftspeople at work as you walk past.",
+        "It takes its link to the city's history seriously. One of the Glühwein counters has a wooden sculpture of Jörg Kazmair, Munich's first mayor, who lived from 1350 to 1417; the original is in the Old Town Hall. Advent fairs are mentioned in the city statutes as early as 1320.",
+        "There is a cultural programme on every Advent weekend. In 2026 the market opened four days earlier than usual, on 20 November."
+      ],
+      "criancas": [
+        "This is the market that holds children's attention best without any rides: craftspeople at work, a blacksmith, open fires and people in costume walking around all the time.",
+        "The square is small and enclosed, which makes it easier to keep an eye on children, but also means it gets cramped in the evening. With a pushchair, early afternoon is the best time.",
+        "It is worth warning them beforehand: the medieval look includes dark figures and fire, and some small children get scared."
+      ],
+      "horariosNota": "These are the hours published by the organiser."
+    },
+    "de": {
+      "titulo": "Mittelalterlicher Weihnachtsmarkt München 2026: Öffnungszeiten",
+      "descricao": "Der Mittelaltermarkt am Wittelsbacherplatz: Öffnungszeiten, Handwerk, Geschichte und was dich mit Kindern erwartet.",
+      "entradaNota": "Die Becher sind historischen Stücken nachgebildet, meist zahlst du Pfand",
+      "quandoNota": "Am 22. November geschlossen",
+      "oQueE": [
+        "Seit 2005 findet der Markt am Wittelsbacherplatz statt, einem von Palais umgebenen Platz in der Maxvorstadt. Kein anderer Weihnachtsmarkt in München zieht sein Thema so konsequent durch: Buden, Gewänder und sogar die Becher sind einem mittelalterlichen Markt nachempfunden, und den Handwerkern kannst du bei der Arbeit zuschauen.",
+        "Der Bezug zur Stadtgeschichte wird ernst genommen. An einem der Glühweinstände steht eine Holzskulptur von Jörg Kazmair, dem ersten Bürgermeister Münchens, der von 1350 bis 1417 lebte. Das Original ist im Alten Rathaus. Adventsmärkte tauchen schon 1320 in den Satzungen der Stadt auf.",
+        "An allen Adventswochenenden gibt es ein Kulturprogramm. 2026 hat der Markt vier Tage früher als sonst geöffnet, am 20. November."
+      ],
+      "criancas": [
+        "Kein Markt fesselt Kinder ganz ohne Fahrgeschäfte so sehr: Handwerker bei der Arbeit, ein Schmied, offenes Feuer und überall Leute in Gewandung.",
+        "Der Platz ist klein und geschlossen. So verlierst du Kinder nicht so leicht aus den Augen, abends wird es aber eng. Mit Kinderwagen kommst du am besten am frühen Nachmittag.",
+        "Sag es ihnen am besten vorher: Zum Mittelalter gehören hier auch düstere Gestalten und Feuer, und manche kleinen Kinder erschrecken."
+      ],
+      "horariosNota": "Das sind die Öffnungszeiten des Veranstalters."
+    }
   },
   "schwabinger-weihnachtsmarkt": {
     "titulo": "Mercado de Natal de Schwabing 2026: horários, arte e programação",
@@ -381,7 +605,45 @@
         "fecha": "14h"
       }
     ],
-    "horariosNota": "As barracas fecham nesses horários; a gastronomia segue até as 21h. O programa gratuito de música é de terça a domingo, às 18h."
+    "horariosNota": "As barracas fecham nesses horários; a gastronomia segue até as 21h. O programa gratuito de música é de terça a domingo, às 18h.",
+    "en": {
+      "titulo": "Schwabing Christmas market 2026: opening hours, art and music",
+      "descricao": "The Schwabinger Weihnachtsmarkt at Münchner Freiheit in Munich: opening hours, free music and children's programme, and the market's 50 years.",
+      "transporte": "U3/U6, Münchner Freiheit station",
+      "transporteNota": "The exit is right on the square",
+      "entradaNota": "The music, the children's programme and the guided walk are free too",
+      "quandoNota": "Closes at 2pm on 24 December",
+      "oQueE": [
+        "It has been going since 1976 and turns 50 in 2026. What sets it apart is who runs it: the artists who exhibit there, not a company or the city council. You can tell from what is on sale: art and handmade crafts rather than goods bought in to resell.",
+        "It is at Münchner Freiheit, in the middle of Schwabing, Munich's bohemian quarter. It is smaller and calmer than the markets in the centre, and the one to choose if you want a present you won't find anywhere else.",
+        "The food and drink stalls close half an hour after the others, at 9pm, so you can carry on with your Glühwein once the shopping is done."
+      ],
+      "criancas": [
+        "There is a <strong>free children's programme</strong> on the music stage, plus workshops with the artists themselves, a chance for children to see how a piece is made and not just the finished thing.",
+        "<strong>St Nicholas</strong> comes on 6 December. On 5 December there is Lorenzo Torres's paper show and, on 7 and 9 December from 12pm to 3:30pm, <em>Portrait to go</em>, portraits done on the spot.",
+        "There is also a treasure hunt around the market for children and, on 13 December at 2:30pm, a free guided tour."
+      ],
+      "horariosNota": "The stalls close at these times; food and drink carries on until 9pm. The free music programme is Tuesday to Sunday at 6pm."
+    },
+    "de": {
+      "titulo": "Schwabinger Weihnachtsmarkt 2026: Öffnungszeiten und Programm",
+      "descricao": "Der Schwabinger Weihnachtsmarkt an der Münchner Freiheit: Öffnungszeiten, kostenloses Musik- und Kinderprogramm und 50 Jahre Markt.",
+      "transporte": "U3/U6, Haltestelle Münchner Freiheit",
+      "transporteNota": "Der Ausgang ist direkt am Platz",
+      "entradaNota": "Auch Musik, Kinderprogramm und Stadtführung sind kostenlos",
+      "quandoNota": "Am 24. Dezember nur bis 14 Uhr",
+      "oQueE": [
+        "Den Markt gibt es seit 1976, 2026 wird er 50. Das Besondere sind die Veranstalter: Es sind die Künstlerinnen und Künstler, die hier ausstellen, keine Firma und nicht die Stadt. Das merkst du am Angebot, denn verkauft werden Kunst und Handgemachtes statt Handelsware.",
+        "Er steht an der Münchner Freiheit, mitten in Schwabing, dem Künstlerviertel der Stadt. Der Markt ist kleiner und ruhiger als die in der Innenstadt und die beste Adresse, wenn du ein Geschenk suchst, das es sonst nirgends gibt.",
+        "Die Gastronomie schließt eine halbe Stunde nach den Ständen, um 21 Uhr. Nach dem Einkaufen bleibt also noch Zeit für einen Glühwein."
+      ],
+      "criancas": [
+        "Auf der Musikbühne gibt es ein <strong>kostenloses Kinderprogramm</strong>, dazu Workshops mit den Künstlern. Da sehen Kinder, wie ein Stück entsteht, und nicht nur das fertige Ergebnis.",
+        "Der <strong>Nikolaus</strong> kommt am 6. Dezember. Am 5. Dezember zeigt Lorenzo Torres seine Papiershow, und am 7. und 9. Dezember gibt es von 12 bis 15:30 Uhr <em>Portrait to go</em>, Porträts zum Mitnehmen.",
+        "Außerdem gibt es ein Suchspiel über den Markt für Kinder und am 13. Dezember um 14:30 Uhr eine kostenlose Führung."
+      ],
+      "horariosNota": "Zu diesen Zeiten schließen die Stände, die Gastronomie hat bis 21 Uhr offen. Das kostenlose Musikprogramm läuft Dienstag bis Sonntag um 18 Uhr."
+    }
   },
   "marchenbazar": {
     "titulo": "Märchenbazar 2026: horários, circo e programação infantil",
@@ -470,7 +732,47 @@
         "fecha": "22h"
       }
     ],
-    "horariosNota": "Os horários são os publicados pelo organizador."
+    "horariosNota": "Os horários são os publicados pelo organizador.",
+    "en": {
+      "titulo": "Märchenbazar Munich 2026: opening hours, circus and children",
+      "descricao": "Märchenbazar at Olympiapark Süd in Munich: opening hours for each day, circus tents, the free children's programme and how to get there by tram or bus.",
+      "local": "Olympiapark Süd, the former Tollwood summer festival site",
+      "transporte": "Tram 12, 20 or 21, or bus 53, 59 or 144",
+      "transporteNota": "Stops: Olympiaberg, Infanteriestraße, Leonrodplatz and Heideckstraße. There is no parking on site",
+      "entradaNota": "The daily children's programme is free. The New Year's Eve party on 31 December needs a separate ticket",
+      "quandoNota": "Closed on 24 December; open again after Christmas, until the 28th",
+      "oQueE": [
+        "A winter market set up in old circus tents and vintage fairground buildings, on the site of the Tollwood summer festival. The idea is nostalgia: mist, warm lights and the feel of a fair from the early 1900s, very different from the wooden huts of the traditional markets.",
+        "Inside the tents there are circus acts and performances, with live music on the stages every day, from local artists to acts from abroad.",
+        "It is one of the few that stay open after Christmas, until 28 December, which helps in that quiet week between the 25th and New Year when almost everything in Munich closes."
+      ],
+      "criancas": [
+        "There is a <strong>free children's programme every day</strong>: storytelling, candle-making, puppet theatre and craft workshops. It is the most reliable children's programme of any market in the city, as it doesn't depend on it being the weekend.",
+        "As almost everything is inside a tent, it works on a rainy day. From Monday to Friday it only opens at 2pm, so it is no use for a morning with small children; on Sundays it opens at 11am.",
+        "There is no parking on site, and the organiser asks you to come by public transport or bike. With a pushchair, tram 20 or 21 to Heideckstraße is the shortest way."
+      ],
+      "horariosNota": "These are the hours published by the organiser."
+    },
+    "de": {
+      "titulo": "Märchenbazar 2026: Öffnungszeiten, Zirkus und Kinderprogramm",
+      "descricao": "Der Märchenbazar im Olympiapark Süd: Öffnungszeiten für jeden Tag, Zirkuszelte, kostenloses Kinderprogramm und Anfahrt mit Tram und Bus.",
+      "local": "Olympiapark Süd, früheres Gelände des Tollwood Sommerfestivals",
+      "transporte": "Tram 12, 20 oder 21, Bus 53, 59 oder 144",
+      "transporteNota": "Haltestellen Olympiaberg, Infanteriestraße, Leonrodplatz und Heideckstraße. Parkplätze gibt es vor Ort nicht",
+      "entradaNota": "Das tägliche Kinderprogramm ist kostenlos. Für die Silvesterparty am 31. Dezember brauchst du ein eigenes Ticket",
+      "quandoNota": "Am 24. Dezember geschlossen, nach Weihnachten noch bis zum 28. geöffnet",
+      "oQueE": [
+        "Ein Wintermarkt in alten Zirkuszelten und historischen Jahrmarktbauten, auf dem Gelände des Tollwood Sommerfestivals. Das Ganze ist bewusst nostalgisch: Nebel, warmes Licht und die Stimmung eines Jahrmarkts von Anfang des 20. Jahrhunderts, ganz anders als die Holzbuden der klassischen Märkte.",
+        "In den Zelten gibt es Zirkusnummern und Auftritte, dazu jeden Tag Livemusik auf den Bühnen, von Münchner Acts bis zu Gästen aus anderen Ländern.",
+        "Er ist einer der wenigen Märkte, die nach Weihnachten noch offen haben, bis zum 28. Dezember. Das rettet die ruhige Zeit nach den Feiertagen, in der in München fast alles geschlossen ist."
+      ],
+      "criancas": [
+        "Es gibt <strong>jeden Tag ein kostenloses Kinderprogramm</strong>: Märchenstunde, Kerzenziehen, Kasperltheater und Bastelwerkstätten. Kein anderer Markt der Stadt bietet Kindern so verlässlich etwas, auch unter der Woche.",
+        "Weil fast alles in Zelten stattfindet, geht der Besuch auch bei Regen. Unter der Woche öffnet der Markt erst um 14 Uhr, für einen Vormittag mit kleinen Kindern passt er also nicht. Sonntags geht es um 11 Uhr los.",
+        "Parkplätze gibt es nicht, der Veranstalter bittet um Anreise mit Bus, Bahn oder Rad. Mit Kinderwagen ist der Weg von der Haltestelle Heideckstraße (Tram 20 oder 21) am kürzesten."
+      ],
+      "horariosNota": "Das sind die Öffnungszeiten des Veranstalters."
+    }
   },
   "munchner-eiszauber": {
     "titulo": "Münchner Eiszauber 2026: preços, horários e patinação no Stachus",
@@ -522,7 +824,49 @@
         "fecha": "18h"
       }
     ],
-    "horariosNota": "Em 31 de dezembro a patinação vai só até as 16h. Nos dias 15 e 22 de novembro o gelo fica fechado, mas a Schmankerl-Hütte e a Glühwein-Alm abrem normalmente."
+    "horariosNota": "Em 31 de dezembro a patinação vai só até as 16h. Nos dias 15 e 22 de novembro o gelo fica fechado, mas a Schmankerl-Hütte e a Glühwein-Alm abrem normalmente.",
+    "en": {
+      "titulo": "Münchner Eiszauber 2026: ice skating prices and opening hours",
+      "descricao": "The ice rink at Munich's Stachus: prices per time slot, skate and helmet hire, opening hours and discounts for children.",
+      "transporte": "U-Bahn and S-Bahn, Karlsplatz (Stachus) station",
+      "transporteNota": "The rink is on the square, right above the station exit",
+      "entrada": "Paid, per time slot",
+      "entradaNota": "Adults (12 and over) €8 to €14 and children (up to 11) €6 to €10, depending on the time. Card payment only across the whole site",
+      "quandoNota": "Runs until 10 January, well after the Christmas markets",
+      "oQueE": [
+        "This is Munich's largest open-air ice rink: 750 square metres of ice in the middle of Stachus, one of the city's busiest squares. It isn't a Christmas market but a skating event with stalls around it.",
+        "Skating is sold in two-and-a-half-hour slots, and the later you come, the more it costs: 10:30am to 1pm is €8 for adults and €6 for children; 1:30pm to 4pm, €10 and €8; 4:30pm to 7pm, €12 and €8; and 7:30pm to 10pm, €14 and €10. With the Münchner Ferienpass or Familienpass you pay €2 less.",
+        "Around the rink are the Schmankerl-Hütte, for food, and the Glühwein-Alm. <strong>You can only pay by card anywhere on the site</strong>, no cash; the one exception is the deposit for the skates. Good to know before you arrive with children."
+      ],
+      "criancas": [
+        "<strong>Skate hire</strong> costs €8 a pair, with a deposit of €50 or an ID document. A <strong>helmet</strong> is €3, with a €30 deposit, and worth it for a child who is still learning.",
+        "The morning slot, 10:30am to 1pm, is the cheapest and the quietest: the best time for small children to practise without being knocked over.",
+        "Nurseries and school classes pay €4 per child from Monday to Friday in the first two slots, with accompanying adults free, if they ask the organiser by email.",
+        "If you skate all season, there is a season pass for €80 for adults and €50 for children."
+      ],
+      "horariosNota": "On 31 December skating ends at 4pm. On 15 and 22 November the ice is closed, but the Schmankerl-Hütte and the Glühwein-Alm open as usual."
+    },
+    "de": {
+      "titulo": "Münchner Eiszauber 2026: Preise und Zeiten am Stachus",
+      "descricao": "Die Eisbahn am Stachus: Preise pro Zeitblock, Verleih von Schlittschuhen und Helmen, Öffnungszeiten und Ermäßigungen für Kinder.",
+      "transporte": "U-Bahn und S-Bahn, Haltestelle Karlsplatz (Stachus)",
+      "transporteNota": "Die Eisbahn ist auf dem Platz, direkt über dem Ausgang",
+      "entrada": "Kostenpflichtig, pro Zeitblock",
+      "entradaNota": "Erwachsene (ab 12 Jahren) 8 bis 14 Euro, Kinder (bis 11) 6 bis 10 Euro, je nach Uhrzeit. Auf dem ganzen Gelände nur Kartenzahlung",
+      "quandoNota": "Bis 10. Januar, also deutlich länger als die Weihnachtsmärkte",
+      "oQueE": [
+        "Das ist die größte Freiluft-Eisbahn in München: 750 Quadratmeter Eis mitten am Stachus, einem der belebtesten Plätze der Stadt. Es ist kein Weihnachtsmarkt, sondern eine Eisbahn mit Buden drumherum.",
+        "Gelaufen wird in Blöcken von zweieinhalb Stunden. Je später, desto teurer: 10:30 bis 13 Uhr kostet 8 Euro für Erwachsene und 6 für Kinder, 13:30 bis 16 Uhr 10 und 8, 16:30 bis 19 Uhr 12 und 8, und 19:30 bis 22 Uhr 14 und 10 Euro. Mit Münchner Ferienpass oder Familienpass zahlst du 2 Euro weniger.",
+        "Rund um die Eisbahn gibt es die Schmankerl-Hütte mit Essen und die Glühwein-Alm. <strong>Auf dem ganzen Gelände kannst du nur mit Karte zahlen</strong>, die einzige Ausnahme ist die Kaution für die Schlittschuhe. Gut zu wissen, bevor du mit Kindern davorstehst."
+      ],
+      "criancas": [
+        "Der <strong>Schlittschuhverleih</strong> kostet 8 Euro pro Paar, mit 50 Euro Kaution oder Ausweis. Ein <strong>Helm</strong> kostet 3 Euro bei 30 Euro Kaution und lohnt sich für Kinder, die es gerade lernen.",
+        "Der Block am Vormittag, 10:30 bis 13 Uhr, ist der günstigste und der leerste: die beste Zeit, damit kleine Kinder in Ruhe üben können.",
+        "Kitas und Schulklassen zahlen von Montag bis Freitag in den ersten beiden Blöcken 4 Euro pro Kind, Begleitpersonen sind frei. Dafür reicht eine Anfrage per E-Mail beim Veranstalter.",
+        "Wer die ganze Saison laufen will, bekommt eine Saisonkarte für 80 Euro (Erwachsene) oder 50 Euro (Kinder)."
+      ],
+      "horariosNota": "Am 31. Dezember endet das Eislaufen um 16 Uhr. Am 15. und 22. November ist die Eisfläche geschlossen, Schmankerl-Hütte und Glühwein-Alm haben normal geöffnet."
+    }
   },
   "pink-christmas": {
     "titulo": "Pink Christmas 2026: horários, shows e programação no Stephansplatz",
@@ -570,7 +914,39 @@
         "fechado": "Fechado (Totensonntag)"
       }
     ],
-    "horariosNota": "Os horários são os publicados pelo organizador."
+    "horariosNota": "Os horários são os publicados pelo organizador.",
+    "en": {
+      "titulo": "Pink Christmas Munich 2026: opening hours, shows and programme",
+      "descricao": "Munich's queer Christmas market on Stephansplatz: opening hours, the show programme and what to expect on the square.",
+      "entradaNota": "The shows on the stage are free too",
+      "quandoNota": "Closed on 22 November",
+      "oQueE": [
+        "This is Munich's queer Christmas market, on Stephansplatz in the Glockenbachviertel, the centre of the city's LGBT+ life. It is in its 22nd year, and in 2026 it got permission from the city council to open earlier, on 20 November.",
+        "That makes 30 evenings of Glühwein with a stage: music every evening, with DJ James Munich from 6pm Monday to Saturday, and six big shows over the season.",
+        "On 1 December, World AIDS Day, the square has its own programme: at 5pm the live recording of the podcast <em>Glockenbach LIVE</em> with members of Münchner Positive, and at 7:30pm the evening programme, with a speech by state minister Ulrike Scharf and a show by Gloria Gray."
+      ],
+      "criancas": [
+        "This is a late afternoon and evening market with a stage and loud music, and there is nothing set up for children, such as a carousel or workshop.",
+        "If you'd like to see it as a family, the best time is Saturday or Sunday right at opening, at 2pm, before the stage programme starts. The square is small and gets crowded after 6pm."
+      ],
+      "horariosNota": "These are the hours published by the organiser."
+    },
+    "de": {
+      "titulo": "Pink Christmas München 2026: Öffnungszeiten, Shows, Programm",
+      "descricao": "Der queere Weihnachtsmarkt in München am Stephansplatz: Öffnungszeiten, Showprogramm und was dich auf dem Platz erwartet.",
+      "entradaNota": "Auch die Shows auf der Bühne sind kostenlos",
+      "quandoNota": "Am 22. November geschlossen",
+      "oQueE": [
+        "Das ist der queere Weihnachtsmarkt in München, am Stephansplatz im Glockenbachviertel, wo das LGBT+-Leben der Stadt zu Hause ist. Es gibt ihn im 22. Jahr, und 2026 durfte er mit Genehmigung des Stadtrats schon am 20. November öffnen.",
+        "Das macht 30 Glühweinabende mit Bühne: jeden Abend Musik, von Montag bis Samstag ab 18 Uhr mit DJ James Munich, dazu sechs große Shows über die Saison.",
+        "Am 1. Dezember, dem Welt-Aids-Tag, gibt es ein eigenes Programm: um 17 Uhr die Live-Aufnahme des Podcasts <em>Glockenbach LIVE</em> mit Mitgliedern der Münchner Positiven, um 19:30 Uhr das Abendprogramm mit einer Rede von Staatsministerin Ulrike Scharf und einer Show von Gloria Gray."
+      ],
+      "criancas": [
+        "Das ist ein Markt für den späten Nachmittag und Abend, mit Bühne und lauter Musik. Ein Karussell oder eine Bastelwerkstatt für Kinder gibt es nicht.",
+        "Wenn du mit der Familie vorbeischauen willst, komm am Samstag oder Sonntag gleich zur Öffnung um 14 Uhr, bevor das Bühnenprogramm beginnt. Der Platz ist klein und nach 18 Uhr voll."
+      ],
+      "horariosNota": "Das sind die Öffnungszeiten des Veranstalters."
+    }
   },
   "haidhauser-weihnachtsmarkt": {
     "titulo": "Mercado de Natal de Haidhausen 2026: horários e programação",
@@ -618,7 +994,41 @@
         "fecha": "14h"
       }
     ],
-    "horariosNota": "Os horários são os publicados pelo organizador."
+    "horariosNota": "Os horários são os publicados pelo organizador.",
+    "en": {
+      "titulo": "Haidhausen Christmas market 2026: opening hours and programme",
+      "descricao": "The Haidhauser Weihnachtsmarkt on Munich's Weißenburger Platz: opening hours, puppet theatre for children, food and crafts.",
+      "entradaNota": "You pay for food and drink",
+      "quandoNota": "Open only from 10am to 2pm on 24 December",
+      "oQueE": [
+        "It is more than 45 years old and one of Munich's best-loved neighbourhood markets. It is on Weißenburger Platz, a round square with a fountain in the middle of Haidhausen, surrounded by old buildings. The setting is one of the prettiest in the city, without the crowds of the centre.",
+        "Many of the stallholders have been the same for years, which makes it feel like a get-together of neighbours. There are crafts, gift ideas, Glühwein, mead, wine and festive beer, as well as stalls with sausages, potatoes and flame-grilled salmon.",
+        "There is live music at weekends. On the second Sunday of Advent, at 10:30am, the traditional ecumenical prayer is held in front of the nativity scene, a quiet moment before the square fills up."
+      ],
+      "criancas": [
+        "The <strong>Kasperl</strong> puppet theatre performs at least twice a week. It is the regular attraction for children, and the organiser posts the dates on the website and on Instagram.",
+        "As it is a neighbourhood square and not a corridor of stalls, it is one of the best near the centre for pushchairs: there is space around the fountain and benches to sit on.",
+        "For families with small children, opening time at 11am is best. In the evening the square becomes a meeting place for adults after work."
+      ],
+      "horariosNota": "These are the hours published by the organiser."
+    },
+    "de": {
+      "titulo": "Haidhauser Weihnachtsmarkt 2026: Öffnungszeiten und Programm",
+      "descricao": "Der Haidhauser Weihnachtsmarkt am Weißenburger Platz: Öffnungszeiten, Kasperltheater für Kinder, Essen und Kunsthandwerk.",
+      "entradaNota": "Essen und Getränke kosten extra",
+      "quandoNota": "Am 24. Dezember nur von 10 bis 14 Uhr",
+      "oQueE": [
+        "Den Markt gibt es seit mehr als 45 Jahren, und er ist einer der beliebtesten Viertelmärkte in München. Er steht am Weißenburger Platz, einem runden Platz mit Brunnen mitten in Haidhausen, umgeben von alten Häusern. Die Kulisse gehört zu den schönsten der Stadt, ohne das Gedränge der Innenstadt.",
+        "Viele Standlleute sind seit Jahren dieselben, darum fühlt sich der Markt wie ein Nachbarschaftstreffen an. Es gibt Kunsthandwerk, Geschenkideen, Glühwein, Met, Wein und Festbier, dazu Stände mit Würstln, Kartoffeln und Flammlachs.",
+        "Am Wochenende gibt es Livemusik. Am zweiten Adventssonntag um 10:30 Uhr findet vor der Krippe die traditionelle ökumenische Andacht statt, ein ruhiger Moment, bevor sich der Platz füllt."
+      ],
+      "criancas": [
+        "Der <strong>Kasperl</strong> tritt mindestens zweimal pro Woche auf. Das ist die feste Attraktion für Kinder, die Termine stehen auf der Website und auf Instagram.",
+        "Weil das ein Platz im Viertel ist und keine Budengasse, gehört der Markt zu den besten in Zentrumsnähe für Kinderwagen: Rund um den Brunnen ist Platz, und es gibt Bänke.",
+        "Mit kleinen Kindern kommst du am besten gleich zur Öffnung um 11 Uhr. Abends treffen sich hier die Erwachsenen nach der Arbeit."
+      ],
+      "horariosNota": "Das sind die Öffnungszeiten des Veranstalters."
+    }
   },
   "mercado-de-natal-do-harry-potter": {
     "titulo": "Mercado de Natal do Harry Potter 2026: horários e entrada",
@@ -745,7 +1155,41 @@
         "fecha": "21h"
       }
     ],
-    "horariosNota": "Os horários são os publicados pela prefeitura de Munique. Nos feriados do fim do ano confirme no site oficial antes de ir."
+    "horariosNota": "Os horários são os publicados pela prefeitura de Munique. Nos feriados do fim do ano confirme no site oficial antes de ir.",
+    "en": {
+      "titulo": "Winter Wonderland Munich 2026 at Pineapple Park: opening hours",
+      "descricao": "Winter Wonderland at Munich's Pineapple Park: opening hours, the fairground rides and how long it runs.",
+      "entradaNota": "The rides cost extra",
+      "quandoNota": "Runs until 6 January, well after the Christmas markets",
+      "oQueE": [
+        "It is at Pineapple Park, in the old parcel sorting hall, and it is the winter market that feels most like a funfair: besides the Glühwein and food stalls there are real rides, such as the Power Express and Crazy Vegas.",
+        "The programme includes shows, music and two Krampus runs, the parade of the scary figures of the Alpine winter. Check the dates beforehand if you are coming with small children.",
+        "It is one of the last to close: it runs until 6 January, when almost all the others have already packed up. If you are spending New Year in Munich, it is one of the few options still open."
+      ],
+      "criancas": [
+        "The rides make the difference here: this is the market where older children can have fun by themselves instead of just walking between stalls.",
+        "The <strong>Krampus runs</strong> are the opposite: figures with masks and horns, noise and people running about. Small children tend to get scared, so check the date on the website before you go.",
+        "On Sundays it only opens at midday; on other days, at 11am."
+      ],
+      "horariosNota": "These are the hours published by the City of Munich. For the holidays at the end of the year, check the official website before you go."
+    },
+    "de": {
+      "titulo": "Winter Wonderland München 2026 im Pineapple Park: Öffnungszeiten",
+      "descricao": "Das Winter Wonderland im Pineapple Park: Öffnungszeiten, Fahrgeschäfte und wie lange es geht.",
+      "entradaNota": "Die Fahrgeschäfte kosten extra",
+      "quandoNota": "Bis 6. Januar, also deutlich länger als die Weihnachtsmärkte",
+      "oQueE": [
+        "Das Winter Wonderland ist im Pineapple Park in der alten Paketposthalle und hat von allen Wintermärkten am meisten von einem Volksfest: Neben Glühwein- und Essensständen gibt es richtige Fahrgeschäfte wie den Power Express und Crazy Vegas.",
+        "Im Programm stehen Auftritte, Musik und zwei Krampusläufe. Wenn du mit kleinen Kindern kommst, schau vorher nach den Terminen.",
+        "Es gehört zu den letzten, die schließen: Bis zum 6. Januar ist geöffnet, wenn fast alle anderen schon abgebaut haben. Wer Silvester in München verbringt, findet hier eine der wenigen offenen Adressen."
+      ],
+      "criancas": [
+        "Die Fahrgeschäfte machen den Unterschied: Hier haben größere Kinder auch allein ihren Spaß, statt nur zwischen Buden herumzulaufen.",
+        "Die <strong>Krampusläufe</strong> sind das Gegenteil: Gestalten mit Masken und Hörnern, Lärm und Gerenne. Kleine Kinder erschrecken oft, schau also vorher auf der Website nach dem Termin.",
+        "Sonntags öffnet der Markt erst um 12 Uhr, an den anderen Tagen um 11 Uhr."
+      ],
+      "horariosNota": "Das sind die Öffnungszeiten laut Stadt München. An den Feiertagen rund um den Jahreswechsel schau vorher auf die offizielle Website."
+    }
   },
   "flohmarkt-munchen-riem": {
     "titulo": "Flohmarkt München-Riem: dias, horários e como chegar",
@@ -759,7 +1203,7 @@
     "entrada": "Gratuita",
     "entradaNota": "Só o estacionamento é pago",
     "quando": "Sábados, das 7h às 14h",
-    "quandoNota": "Não há feira em 28 de novembro. A última de 2026 é em 12 de dezembro e, pelo calendário do organizador, não há feira até pelo menos 16 de janeiro",
+    "quandoNota": "Em pausa de inverno: volta em 23 de janeiro de 2027. Também não há feira em 13 de fevereiro",
     "oQueE": [
       "A feira de Riem existe desde 1993 e o organizador a chama de maior feira de pulgas ao ar livre da Baviera: são 75 mil metros quadrados de barracas no terreno aberto da Messe, o centro de exposições de Munique.",
       "Acontece só aos sábados. De novembro de 2026 a março de 2027 o horário é das 7h às 14h, e o próprio organizador avisa que o fim depende do tempo. Quem procura as melhores peças chega às 7h, com os vendedores ainda montando.",
@@ -770,7 +1214,7 @@
       "O pula-pula de graça, que o organizador anuncia no site, funciona só de abril a outubro. Entre novembro e março não tem — vale avisar as crianças antes de sair de casa, para não prometer o que não vai ter.",
       "Carros andam dentro do terreno em passo de gente, e bicicletas têm de ser empurradas. Com criança pequena, andar de mãos dadas resolve quase tudo.",
       "São 75 mil metros quadrados: combine um ponto de encontro assim que chegar. Banheiro, comida e posto de primeiros socorros ficam no terreno.",
-      "O horário é cedo e frio: às 7h ainda está escuro em dezembro. Começar por volta das 9h costuma ser mais fácil com crianças, e ainda sobram cinco horas de feira."
+      "O horário é cedo e frio: às 7h ainda está escuro no inverno. Começar por volta das 9h costuma ser mais fácil com crianças, e ainda sobram cinco horas de feira."
     ],
     "horarios": [
       {
@@ -803,10 +1247,58 @@
       "2027-01-16",
       "2027-02-13"
     ],
-    "horariosNota": "Horário de inverno, de novembro de 2026 a março de 2027, como o organizador publica. O fim da feira depende do tempo e os objetos comprados têm de ser retirados até as 14h. O calendário do organizador vai até 16 de janeiro de 2027; as datas seguintes ele ainda não publicou.",
+    "horariosNota": "Horário de inverno, de novembro de 2026 a março de 2027, como o organizador publica. O fim da feira depende do tempo e os objetos comprados têm de ser retirados até as 14h. O calendário do organizador vai até 27 de fevereiro de 2027; as datas seguintes ele ainda não publicou.",
     "lat": 48.136594,
     "lon": 11.70638,
-    "calendarioAte": "2027-02-27"
+    "calendarioAte": "2027-02-27",
+    "en": {
+      "titulo": "Munich-Riem flea market: dates, opening hours and directions",
+      "descricao": "Flohmarkt München-Riem, Bavaria's largest open-air flea market: Saturdays 7am to 2pm, free entry, how to get there by U-Bahn and dates without a market.",
+      "local": "Messefreigelände (trade fair grounds), Riem",
+      "endereco": "Am Messefreigelände, 81829 München (visitor entrance opposite the Messe tower)",
+      "transporte": "U2, Messestadt Ost station",
+      "transporteNota": "By car, visitor parking costs €3, paid at the booth on arrival; it can't be booked online",
+      "entradaNota": "Only parking costs money",
+      "quando": "Saturdays, 7am to 2pm",
+      "quandoNota": "On winter break: it returns on 23 January 2027. There is also no market on 13 February",
+      "oQueE": [
+        "The Riem market has been running since 1993, and the organiser calls it Bavaria's largest open-air flea market: 75,000 square metres of stalls on the outdoor grounds of the Messe, Munich's trade fair centre.",
+        "It is held on Saturdays only. From November 2026 to March 2027 it runs from 7am to 2pm, and the organiser points out that the end depends on the weather. Anyone after the best finds arrives at 7am, while the sellers are still setting up.",
+        "The whole site is outdoors with no cover, so on a rainy or very cold Saturday there is nowhere to shelter. There are toilets, food stalls and a first aid post.",
+        "A few rules apply across the site: engines stay off, bikes must be pushed, skates and scooters aren't allowed, and dogs must be on a lead. Anyone driving inside goes at walking pace."
+      ],
+      "criancas": [
+        "The free bouncy castle the organiser advertises only runs from April to October. There isn't one between November and March, so tell the children before you set off.",
+        "Cars move around the site at walking pace, and bikes have to be pushed. With small children, holding hands solves almost everything.",
+        "It covers 75,000 square metres, so agree on a meeting point as soon as you arrive. Toilets, food and a first aid post are on site.",
+        "It starts early, in the cold: at 7am in winter it is still dark. Starting at around 9am is usually easier with children, and still leaves you five hours."
+      ],
+      "horariosNota": "Winter hours, from November 2026 to March 2027, as published by the organiser. The end depends on the weather, and anything you buy has to be collected by 2pm. The organiser's calendar runs until 27 February 2027; later dates have not been published yet."
+    },
+    "de": {
+      "titulo": "Flohmarkt München-Riem: Termine, Öffnungszeiten und Anfahrt",
+      "descricao": "Der Flohmarkt München-Riem, Bayerns größter Freiflächenflohmarkt: samstags 7 bis 14 Uhr, Eintritt frei, Anfahrt mit der U-Bahn und Termine ohne Markt.",
+      "local": "Messefreigelände in Riem",
+      "endereco": "Am Messefreigelände, 81829 München (Eingang für Besucher gegenüber dem Messeturm)",
+      "transporte": "U2, Haltestelle Messestadt Ost",
+      "transporteNota": "Der Besucherparkplatz kostet 3 Euro, bezahlt wird vor Ort an der Kasse, online buchen geht nicht",
+      "entradaNota": "Nur der Parkplatz kostet etwas",
+      "quando": "Samstags, 7 bis 14 Uhr",
+      "quandoNota": "Winterpause: Weiter geht es am 23. Januar 2027. Auch am 13. Februar ist kein Markt",
+      "oQueE": [
+        "Den Flohmarkt in Riem gibt es seit 1993, und der Veranstalter nennt ihn Bayerns größten Freiflächenflohmarkt: 75.000 Quadratmeter mit Ständen auf dem Freigelände der Messe München.",
+        "Er findet nur samstags statt. Von November 2026 bis März 2027 ist von 7 bis 14 Uhr geöffnet, das Ende hängt laut Veranstalter vom Wetter ab. Wer die besten Stücke sucht, ist um 7 Uhr da, wenn die Verkäufer noch aufbauen.",
+        "Das Gelände liegt komplett im Freien und hat kein Dach. Bei Regen oder starker Kälte kannst du dich nirgends unterstellen. Es gibt Toiletten, Essensstände und eine Erste-Hilfe-Station.",
+        "Auf dem ganzen Gelände gelten ein paar Regeln: Motoren bleiben aus, Fahrräder werden geschoben, Inlineskates und Roller sind nicht erlaubt, Hunde kommen an die Leine. Wer dort fährt, fährt Schritttempo."
+      ],
+      "criancas": [
+        "Die kostenlose Hüpfburg, mit der der Veranstalter wirbt, gibt es nur von April bis Oktober. Sag das den Kindern am besten, bevor ihr losfahrt.",
+        "Auf dem Gelände fahren Autos im Schritttempo, Fahrräder werden geschoben. Mit kleinen Kindern hilft es, sie an der Hand zu halten.",
+        "75.000 Quadratmeter sind viel: Macht gleich am Anfang einen Treffpunkt aus. Toiletten, Essen und Erste Hilfe gibt es auf dem Gelände.",
+        "Es geht früh los, und es ist kalt: Um 7 Uhr ist es im Winter noch dunkel. Mit Kindern ist 9 Uhr meist entspannter, dann bleiben immer noch fünf Stunden."
+      ],
+      "horariosNota": "Winteröffnungszeiten von November 2026 bis März 2027 laut Veranstalter. Das Ende hängt vom Wetter ab, gekaufte Sachen müssen bis 14 Uhr abgeholt werden. Der Kalender des Veranstalters reicht bis 27. Februar 2027, spätere Termine stehen noch nicht fest."
+    }
   },
   "flohmarkt-im-olympiapark": {
     "titulo": "Flohmarkt im Olympiapark: dias, horários e como chegar",
@@ -819,9 +1311,9 @@
     "entrada": "Gratuita",
     "organizador": "BRK-Kreisverband München",
     "quando": "Sextas e sábados, das 7h às 16h",
-    "quandoNota": "Não há feira em 28 de novembro. A última de 2026 é em 19 de dezembro e a feira volta em 8 de janeiro de 2027",
+    "quandoNota": "A última de 2026 é em 19 de dezembro e a feira volta em 5 de fevereiro de 2027",
     "oQueE": [
-      "A feira do Olympiapark é organizada pela Cruz Vermelha da Baviera (BRK) e acontece o ano inteiro, às sextas e aos sábados, das 7h às 16h, na Parkharfe — a área de estacionamento em leque do parque, do lado do Sapporobogen.",
+      "A feira do Olympiapark é organizada pela Cruz Vermelha da Baviera (BRK) e acontece às sextas e aos sábados, das 7h às 16h, na Parkharfe — a área de estacionamento em leque do parque, do lado do Sapporobogen.",
       "É feira de pulgas clássica, não de curadoria: livros, discos, roupa de segunda mão, bicicletas velhas, miudezas. Boa parte das barracas é de moradores da região esvaziando o porão, e é aí que aparecem as peças antigas.",
       "Quem caça pechincha chega às 7h, quando as barracas abrem. Quem vai passear pode ir mais tarde, com calma: o terreno é grande e muita coisa só aparece no segundo olhar.",
       "Leve dinheiro em notas pequenas. Em feira de pulgas, boa parte dos vendedores não tem maquininha de cartão.",
@@ -871,7 +1363,51 @@
     ],
     "horariosNota": "A feira não acontece em dia de grande evento no Olympiapark, por isso confira o calendário do parque antes de sair.",
     "lat": 48.171366,
-    "lon": 11.539501
+    "lon": 11.539501,
+    "en": {
+      "titulo": "Olympiapark flea market: dates, opening hours and directions",
+      "descricao": "The Red Cross flea market in Munich's Olympiapark: Fridays and Saturdays 7am to 4pm, free entry, when it returns in 2027 and how to get there.",
+      "local": "Parkharfe, Olympiapark",
+      "endereco": "Parkharfe, Sapporobogen, 80809 München; the stalls start at block 5",
+      "transporte": "U3, Olympiazentrum station",
+      "quando": "Fridays and Saturdays, 7am to 4pm",
+      "quandoNota": "The last one of 2026 is on 19 December, and the market returns on 5 February 2027",
+      "oQueE": [
+        "The Olympiapark market is run by the Bavarian Red Cross (BRK) on Fridays and Saturdays, from 7am to 4pm, on the Parkharfe, the park's fan-shaped car park on the Sapporobogen side.",
+        "It is a classic flea market, not a curated one: books, records, second-hand clothes, old bikes and bits and bobs. Many of the sellers are locals clearing out their cellars, and that is where the old pieces turn up.",
+        "Bargain hunters arrive at 7am, when the stalls open. If you just want to browse, you can come later and take your time: the site is big, and you only notice a lot of things on second glance.",
+        "Bring cash in small notes. At flea markets, many sellers can't take cards.",
+        "When there is a big event in the Olympiapark, the market doesn't take place. As the park's calendar changes, check the website before you set off."
+      ],
+      "criancas": [
+        "The market is in one of the park's car parks, so the ground is level and easy for pushchairs, which not every flea market can offer.",
+        "There are stalls and food trucks with snacks and drinks on site.",
+        "It starts at 7am, in the cold. If you come later, the market still runs until 4pm, and afterwards the whole park is right there for a longer outing."
+      ],
+      "horariosNota": "The market doesn't take place when there is a big event in the Olympiapark, so check the park's calendar before you go."
+    },
+    "de": {
+      "titulo": "Flohmarkt im Olympiapark: Termine, Öffnungszeiten und Anfahrt",
+      "descricao": "Der Flohmarkt des Roten Kreuzes im Olympiapark: freitags und samstags 7 bis 16 Uhr, Eintritt frei, erster Termin 2027 und Anfahrt mit der U-Bahn.",
+      "local": "Parkharfe im Olympiapark",
+      "endereco": "Parkharfe, Sapporobogen, 80809 München, die Stände beginnen bei Block 5",
+      "transporte": "U3, Haltestelle Olympiazentrum",
+      "quando": "Freitags und samstags, 7 bis 16 Uhr",
+      "quandoNota": "Letzter Termin 2026 ist der 19. Dezember, weiter geht es am 5. Februar 2027",
+      "oQueE": [
+        "Den Flohmarkt im Olympiapark veranstaltet das Bayerische Rote Kreuz (BRK), freitags und samstags von 7 bis 16 Uhr auf der Parkharfe, dem fächerförmigen Parkplatz am Sapporobogen.",
+        "Es ist ein klassischer Flohmarkt ohne kuratiertes Angebot: Bücher, Schallplatten, Secondhand-Kleidung, alte Fahrräder und Krimskrams. Viele Verkäufer wohnen in der Gegend und räumen ihren Keller aus, und genau da tauchen die alten Stücke auf.",
+        "Schnäppchenjäger kommen um 7 Uhr, wenn die Stände öffnen. Zum Bummeln kannst du später kommen und dir Zeit lassen: Das Gelände ist groß, und vieles entdeckst du erst auf den zweiten Blick.",
+        "Nimm Bargeld in kleinen Scheinen mit. Auf Flohmärkten haben viele Verkäufer kein Kartengerät.",
+        "Bei Großveranstaltungen im Olympiapark fällt der Flohmarkt aus. Der Kalender des Parks ändert sich, schau also vorher auf die Website."
+      ],
+      "criancas": [
+        "Der Flohmarkt ist auf einem Parkplatz: Der Boden ist eben, und der Kinderwagen rollt gut, was nicht jeder Flohmarkt bietet.",
+        "Auf dem Gelände gibt es Stände und Foodtrucks mit Snacks und Getränken.",
+        "Los geht es um 7 Uhr in der Kälte. Wenn ihr später kommt, ist noch bis 16 Uhr offen, und danach liegt der ganze Park vor euch."
+      ],
+      "horariosNota": "Bei Großveranstaltungen im Olympiapark findet kein Flohmarkt statt, schau deshalb vorher in den Kalender des Parks."
+    }
   },
   "antik-flohmarkt-daglfing": {
     "titulo": "Antik- & Flohmarkt Daglfing: dias, horários e como chegar",
@@ -885,7 +1421,7 @@
     "entrada": "Gratuita",
     "entradaNota": "O estacionamento de visitantes custa 4 euros aos sábados; às sextas o organizador está deixando de graça",
     "quando": "Sextas, das 7h às 15h; sábados, das 6h às 16h",
-    "quandoNota": "Todo fim de semana, menos feriados: isso tira 25 e 26 de dezembro e 1º de janeiro",
+    "quandoNota": "A última de 2026 é em 19 de dezembro e a feira volta na sexta, 8 de janeiro de 2027. Não acontece em feriado",
     "oQueE": [
       "A feira acontece no terreno aberto ao lado da pista do hipódromo de Daglfing, às sextas e aos sábados. É ao mesmo tempo feira de pulgas e de antiguidades, com mais de dois mil lugares de estacionamento no próprio terreno.",
       "O sábado começa às 6h da manhã, mais cedo que qualquer outra feira grande de Munique, e vai até as 16h. Na sexta é das 7h às 15h.",
@@ -932,7 +1468,50 @@
       "2026-12-26",
       "2027-01-01",
       "2027-01-02"
-    ]
+    ],
+    "en": {
+      "titulo": "Daglfing antiques and flea market: dates, hours, directions",
+      "descricao": "The antiques and flea market at Munich's Daglfing trotting track: Fridays and Saturdays, free entry, how to get there by bus and what to do if it rains.",
+      "local": "Daglfing trotting track (Trabrennbahn)",
+      "transporte": "Bus 183, Trabrennbahn stop",
+      "transporteNota": "The 183 runs every 20 minutes and connects with the S8 at Daglfing, the U4 at Arabellapark and the U2 at Messestadt West",
+      "entradaNota": "Visitor parking costs €4 on Saturdays; on Fridays the organiser is currently not charging for it",
+      "quando": "Fridays, 7am to 3pm; Saturdays, 6am to 4pm",
+      "quandoNota": "The last one of 2026 is on 19 December, and the market returns on Friday 8 January 2027. Not held on public holidays",
+      "oQueE": [
+        "The market is held on the open ground next to the Daglfing trotting track, on Fridays and Saturdays. It is a flea market and an antiques market in one, with more than two thousand parking spaces on site.",
+        "Saturday starts at 6am, earlier than any other big flea market in Munich, and runs until 4pm. Friday is 7am to 3pm.",
+        "This is the one to choose when rain is forecast: there is an indoor antiques hall and a restaurant with a café on site, where you can wait out a shower without going home.",
+        "Besides the second-hand stalls, there are traders selling new goods and food."
+      ],
+      "criancas": [
+        "The organiser says there are always plenty of children's and baby clothes, toys and baby equipment, even though it isn't a children's market as such.",
+        "The antiques hall and the restaurant are indoors. With small children, that can decide whether you stay or give up when it starts to rain.",
+        "You don't need to be there at 6am. The market runs until 4pm on Saturdays, and with children mid-morning works better."
+      ],
+      "horariosNota": "There is no market on public holidays. The organiser's own website gives 3pm for Saturdays on one page and 4pm in the calendar of dates; we use the 4pm from the calendar, which is the part updated every week."
+    },
+    "de": {
+      "titulo": "Antik- und Flohmarkt Daglfing: Termine, Zeiten und Anfahrt",
+      "descricao": "Der Antik- und Flohmarkt an der Trabrennbahn Daglfing: freitags und samstags, Eintritt frei, Anfahrt mit dem Bus und was du bei Regen machst.",
+      "transporte": "Bus 183, Haltestelle Trabrennbahn",
+      "transporteNota": "Der 183er fährt alle 20 Minuten und hat Anschluss an die S8 in Daglfing, die U4 am Arabellapark und die U2 in Messestadt West",
+      "entradaNota": "Der Besucherparkplatz kostet samstags 4 Euro, freitags verlangt der Veranstalter zurzeit nichts",
+      "quando": "Freitags 7 bis 15 Uhr, samstags 6 bis 16 Uhr",
+      "quandoNota": "Letzter Termin 2026 ist der 19. Dezember, weiter geht es am Freitag, 8. Januar 2027. An Feiertagen kein Markt",
+      "oQueE": [
+        "Der Markt findet freitags und samstags auf dem Freigelände neben der Trabrennbahn Daglfing statt. Er ist Flohmarkt und Antikmarkt zugleich, mit mehr als zweitausend Parkplätzen direkt am Gelände.",
+        "Samstags geht es schon um 6 Uhr los, früher als bei jedem anderen großen Flohmarkt in München, und bis 16 Uhr ist geöffnet. Freitags ist von 7 bis 15 Uhr Markt.",
+        "Das ist der richtige Flohmarkt, wenn Regen angesagt ist: Auf dem Gelände gibt es ein überdachtes Antikhaus und ein Restaurant mit Café, wo du den Schauer abwarten kannst, ohne heimzufahren.",
+        "Neben den Ständen mit Gebrauchtem gibt es auch Händler mit Neuware und Essen."
+      ],
+      "criancas": [
+        "Laut Veranstalter gibt es immer viel Kinder- und Babykleidung, Spielzeug und Babyausstattung, auch wenn das kein reiner Kinderflohmarkt ist.",
+        "Antikhaus und Restaurant sind überdacht. Mit kleinen Kindern entscheidet das oft, ob ihr bei Regen bleibt oder aufgebt.",
+        "Um 6 Uhr musst du nicht da sein. Samstags geht der Markt bis 16 Uhr, und mit Kindern lohnt sich der späte Vormittag mehr."
+      ],
+      "horariosNota": "An Feiertagen ist kein Markt. Auf der Website des Veranstalters steht für Samstag auf einer Seite 15 Uhr, im Terminkalender 16 Uhr. Hier gilt die Zeit aus dem Kalender, weil er jede Woche aktualisiert wird."
+    }
   },
   "neuhauser-weihnachtsmarkt": {
     "titulo": "Mercado de Natal de Neuhausen 2026: horários e programação",
@@ -976,6 +1555,44 @@
         "fechado": "Fechado (Totensonntag)"
       }
     ],
-    "horariosNota": "Os horários são os publicados pelo organizador. A abertura é na sexta, 20 de novembro, às 11h."
+    "horariosNota": "Os horários são os publicados pelo organizador. A abertura é na sexta, 20 de novembro, às 11h.",
+    "en": {
+      "titulo": "Neuhausen Christmas market 2026: opening hours and programme",
+      "descricao": "The Neuhauser Weihnachtsmarkt on Munich's Rotkreuzplatz: dates, opening hours, puppet theatre, St Nicholas, living nativity and how to get there.",
+      "entradaNota": "You pay for food and drink",
+      "quandoNota": "Closed on 22 November",
+      "transporte": "U1 and U7, Rotkreuzplatz station",
+      "transporteNota": "The exit is right at the market. Tram 12 stops in front of the square, and buses 53, 62, 63 and 144 stop there too",
+      "oQueE": [
+        "This is the Christmas market of the Neuhausen neighbourhood, on Rotkreuzplatz, right above the U-Bahn station. It is run by a local association, Neuhauser Weihnachtsmarkt e. V., and has a neighbourly feel, far from the crowds in the centre.",
+        "The stalls sell handmade crafts: tree decorations, nativity figures, beeswax candles and wood carvings. To eat and drink there is Glühwein, Feuerzangenbowle, Bombardino, crêpes, Bratwurst, Flammkuchen, Kässpatzen, Schupfnudeln and roasted almonds.",
+        "There is music at 5pm almost every evening, with groups such as the Schwabinger Turmbläser brass players, alphorn players and the Goaßlschnalzer whip-crackers. On Saturday 28 November at 4pm the Krampus figures from Moosburg appear. On 16 December at 6pm the Peace Light from Bethlehem arrives, and on 18 December at 5pm ten Christmas geese are drawn in the traditional raffle."
+      ],
+      "criancas": [
+        "The <strong>Kasperltheater</strong> puppet theatre has two shows, at 2pm and 3pm, on Sundays 29 November and 6, 13 and 20 December.",
+        "<strong>St Nicholas</strong> visits the market on Saturday 5 December at 5pm. On Sunday 6 December there is a <strong>living nativity</strong> at 3:30pm and 4:45pm.",
+        "There is Kinderpunsch for children and anyone who doesn't drink alcohol. With the U-Bahn station under the square, you can get there without a walk in the cold."
+      ],
+      "horariosNota": "These are the hours published by the organiser. The market opened on Friday 20 November at 11am."
+    },
+    "de": {
+      "titulo": "Neuhauser Weihnachtsmarkt 2026: Öffnungszeiten und Programm",
+      "descricao": "Der Neuhauser Weihnachtsmarkt am Rotkreuzplatz: Termine, Öffnungszeiten, Kasperltheater, Nikolaus, lebende Krippe und Anfahrt mit der U-Bahn.",
+      "entradaNota": "Essen und Getränke kosten extra",
+      "quandoNota": "Am 22. November geschlossen",
+      "transporte": "U1 und U7, Haltestelle Rotkreuzplatz",
+      "transporteNota": "Der Ausgang ist direkt am Markt. Die Tram 12 hält vor dem Platz, auch die Busse 53, 62, 63 und 144 halten dort",
+      "oQueE": [
+        "Das ist der Weihnachtsmarkt von Neuhausen, am Rotkreuzplatz direkt über der U-Bahn. Veranstalter ist ein Verein aus dem Viertel, der Neuhauser Weihnachtsmarkt e. V., und entsprechend nachbarschaftlich geht es zu, weit weg vom Trubel der Innenstadt.",
+        "An den Ständen gibt es Handgemachtes: Christbaumschmuck, Krippenfiguren, Bienenwachskerzen und Holzschnitzereien. Zu essen und zu trinken gibt es Glühwein, Feuerzangenbowle, Bombardino, Crêpes, Bratwurst, Flammkuchen, Kässpatzen, Schupfnudeln und gebrannte Mandeln.",
+        "Fast jeden Abend gibt es um 17 Uhr Musik, zum Beispiel mit den Schwabinger Turmbläsern, Alphornbläsern und den Goaßlschnalzern. Am Samstag, 28. November, kommen um 16 Uhr die Moosburger Krampusse. Am 16. Dezember trifft um 18 Uhr das Friedenslicht aus Bethlehem ein, und am 18. Dezember werden um 17 Uhr bei der traditionellen Tombola zehn Weihnachtsgänse verlost."
+      ],
+      "criancas": [
+        "Das <strong>Kasperltheater</strong> spielt zweimal, um 14 und um 15 Uhr, an den Sonntagen 29. November, 6., 13. und 20. Dezember.",
+        "Der <strong>Nikolaus</strong> kommt am Samstag, 5. Dezember, um 17 Uhr. Am Sonntag, 6. Dezember, gibt es um 15:30 und 16:45 Uhr eine <strong>lebende Krippe</strong>.",
+        "Für Kinder und alle, die keinen Alkohol trinken, gibt es Kinderpunsch. Die U-Bahn ist direkt unter dem Platz, der Weg durch die Kälte entfällt."
+      ],
+      "horariosNota": "Das sind die Öffnungszeiten des Veranstalters. Eröffnung war am Freitag, 20. November, um 11 Uhr."
+    }
   }
 }

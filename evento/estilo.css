@@ -23,13 +23,20 @@ a { color: inherit; }
 .top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px var(--pad); }
 .logo { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; font: 800 1.15rem var(--font-display); letter-spacing: -0.02em; text-decoration: none; }
 .logo svg { width: 30px; height: 30px; flex: none; }
-.top a.voltar { font: 600 0.95rem var(--font-body); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 12px; border-radius: 10px; }
+.top a.voltar { font: 600 0.95rem var(--font-body); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 12px; border-radius: 10px; white-space: nowrap; }
+@media (max-width: 411px) { .top a.voltar { padding: 8px 0 8px 4px; } .logo { font-size: 1.05rem; } }
+@media (max-width: 379px) { .top a.voltar { white-space: normal; line-height: 1.2; } }
 .top a.voltar:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
 
 .wrap { max-width: 860px; margin: 0 auto; padding: 8px var(--pad) 32px; }
+/* A mesma página nas outras línguas */
+.linguas { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 0 0 6px; font-size: 0.9rem; }
+.linguas a { display: inline-flex; align-items: center; min-height: 36px; color: var(--muted); text-decoration: none; }
+.linguas a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.linguas a[aria-current] { color: var(--ink); font-weight: 600; }
 .trilha { font-size: 0.9rem; color: var(--muted); margin: 0 0 14px; }
 .trilha a { text-decoration-thickness: 2px; text-underline-offset: 3px; }
-h1 { font: 800 clamp(2rem, 7vw, 3.1rem)/1.05 var(--font-display); letter-spacing: -0.04em; margin: 0 0 12px; text-wrap: balance; }
+h1 { font: 800 clamp(2rem, 7vw, 3.1rem)/1.05 var(--font-display); letter-spacing: -0.04em; margin: 0 0 12px; text-wrap: balance; overflow-wrap: anywhere; hyphens: auto; }
 h2 { font: 800 clamp(1.4rem, 4.5vw, 1.8rem)/1.1 var(--font-display); letter-spacing: -0.03em; margin: 34px 0 12px; }
 h3 { font: 700 1.05rem var(--font-display); margin: 0 0 8px; }
 p { margin: 0 0 14px; }
@@ -41,9 +48,9 @@ p { margin: 0 0 14px; }
 /* Cartão "o essencial": o que a pessoa quer saber antes de sair de casa */
 .essencial { background: var(--card); border: 1px solid var(--line); border-radius: 26px; padding: 20px; display: grid; gap: 16px; }
 @media (min-width: 620px) { .essencial { grid-template-columns: 1fr 1fr; padding: 24px 28px; gap: 20px 32px; } }
-.ess-item { display: grid; gap: 2px; align-content: start; }
+.ess-item { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; align-content: start; min-width: 0; }
 .ess-item dt { font-size: 0.82rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
-.ess-item dd { margin: 0; font-weight: 600; }
+.ess-item dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; } /* endereço longo de site quebra a linha */
 .ess-item dd small { display: block; font-weight: 400; color: var(--muted); font-size: 0.92rem; }
 .hoje { font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; letter-spacing: -0.02em; }
 

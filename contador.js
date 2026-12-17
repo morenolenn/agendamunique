@@ -3,6 +3,7 @@
    Quem recebe é a pasta relatorio/ do projeto, que soma só totais por dia. */
 (function () {
   "use strict";
+  if (document.documentElement.hasAttribute("data-saindo")) return; // passagem para a página na língua certa
   var URL_CONTADOR = "https://munichcalendar-numeros.agendamunique.workers.dev/c";
   var busca = location.search; // lido já: o site principal limpa o endereço logo depois
 
@@ -26,10 +27,11 @@
     var a = e.target.closest && e.target.closest("a[href]");
     if (!a || !/^https?:$/.test(a.protocol) || a.hostname === location.hostname) return;
     if (a.hostname === "apps.apple.com") return contar("appstore", "site");
-    var pagina = /^\/evento\/([a-z0-9-]+)\//.exec(location.pathname);
+    // As páginas de evento dizem o id em <html data-evento>, o mesmo nas três línguas; as antigas, só no endereço
+    var pagina = document.documentElement.getAttribute("data-evento") || (/^\/evento\/([a-z0-9-]+)\//.exec(location.pathname) || [])[1];
     var cartao = a.closest('[id^="ev-"]');
     var oficial = pagina ? !/(^|\.)(google\.com|openstreetmap\.org|apple\.com)$/.test(a.hostname) : cartao && a.classList.contains("act");
-    if (oficial) contar("oficial", pagina ? pagina[1] : cartao.id.slice(3));
+    if (oficial) contar("oficial", pagina ? pagina : cartao.id.slice(3));
   }
   document.addEventListener("click", aoClicar, true);
   document.addEventListener("auxclick", aoClicar, true);

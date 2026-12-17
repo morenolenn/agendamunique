@@ -1,15 +1,20 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-evento="pink-christmas">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pink Christmas 2026: horários, shows e programação no Stephansplatz</title>
 <meta name="description" content="O mercado de Natal queer de Munique, no Stephansplatz, em português: horários, programação de shows e o que esperar da praça.">
 <link rel="canonical" href="https://munichcalendar.com/evento/pink-christmas/">
+<link rel="alternate" hreflang="en" href="https://munichcalendar.com/event/pink-christmas/">
+<link rel="alternate" hreflang="de" href="https://munichcalendar.com/de/event/pink-christmas/">
+<link rel="alternate" hreflang="pt-BR" href="https://munichcalendar.com/evento/pink-christmas/">
+<link rel="alternate" hreflang="x-default" href="https://munichcalendar.com/event/pink-christmas/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Munich Calendar">
 <meta property="og:title" content="Pink Christmas 2026">
 <meta property="og:description" content="O mercado de Natal queer de Munique, no Stephansplatz, em português: horários, programação de shows e o que esperar da praça.">
@@ -19,7 +24,7 @@
 <meta name="theme-color" content="#a5d86a">
 <meta name="apple-itunes-app" content="app-id=6834726647">
 <style>:root{color-scheme:light}body{margin:0}[hidden]{display:none!important}</style>
-<link rel="stylesheet" href="/evento/estilo.css">
+<link rel="stylesheet" href="/evento/estilo.css?v=7eb863a9">
 </head>
 <body>
 
@@ -32,7 +37,12 @@
 </div>
 
 <main class="wrap">
-  <p class="trilha"><a href="/pt/">Munich Calendar</a> › <a href="/?lang=pt&tipo=natal">Mercados de Natal</a> › Pink Christmas</p>
+  <nav class="linguas" aria-label="Idioma">
+    <a href="/event/pink-christmas/" data-lang="en" hreflang="en" lang="en">English</a>
+    <a href="/de/event/pink-christmas/" data-lang="de" hreflang="de" lang="de">Deutsch</a>
+    <a href="/evento/pink-christmas/" data-lang="pt" hreflang="pt-BR" lang="pt-BR" aria-current="true">Português</a>
+  </nav>
+  <p class="trilha"><a href="/pt/">Munich Calendar</a> › <a href="/pt/?tipo=natal">Mercados de Natal</a> › Pink Christmas</p>
 
   <h1>Pink Christmas</h1>
   <div class="selos">
@@ -134,33 +144,60 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
-  "name": "Pink Christmas",
-  "startDate": "2026-11-20",
-  "endDate": "2026-12-20",
-  "eventStatus": "https://schema.org/EventScheduled",
-  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-  "description": "O mercado de Natal queer de Munique, no Stephansplatz, em português: horários, programação de shows e o que esperar da praça.",
-  "image": "https://munichcalendar.com/og.png",
-  "url": "https://munichcalendar.com/evento/pink-christmas/",
-  "location": {
-    "@type": "Place",
-    "name": "Stephansplatz, Glockenbachviertel",
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 48.1309886,
-      "longitude": 11.566642
+  "@graph": [
+    {
+      "@type": "Event",
+      "name": "Pink Christmas",
+      "startDate": "2026-11-20",
+      "endDate": "2026-12-20",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "description": "O mercado de Natal queer de Munique, no Stephansplatz, em português: horários, programação de shows e o que esperar da praça.",
+      "image": "https://munichcalendar.com/og.png",
+      "url": "https://munichcalendar.com/evento/pink-christmas/",
+      "location": {
+        "@type": "Place",
+        "name": "Stephansplatz, Glockenbachviertel",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "München",
+          "addressRegion": "Bayern",
+          "addressCountry": "DE"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 48.1309886,
+          "longitude": 11.566642
+        }
+      },
+      "organizer": {
+        "@type": "Organization",
+        "name": "Pink Christmas",
+        "url": "https://www.pink-christmas.de/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Munich Calendar",
+          "item": "https://munichcalendar.com/pt/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Pink Christmas",
+          "item": "https://munichcalendar.com/evento/pink-christmas/"
+        }
+      ]
     }
-  },
-  "organizer": {
-    "@type": "Organization",
-    "name": "Pink Christmas",
-    "url": "https://www.pink-christmas.de/"
-  }
+  ]
 }
 </script>
 
 <script>var EV = {"inicio":"2026-11-20","fim":"2026-12-20","abre":"20 de novembro","lat":48.1309886,"lon":11.566642,"horario":[[840,1320],[960,1320],[960,1320],[960,1320],[960,1320],[960,1320],[840,1320]],"excecoes":{"2026-11-22":null}};</script>
-<script src="/evento/pagina.js"></script>
+<script src="/evento/pagina.js?v=0ad079f2"></script>
 </body>
 </html>
